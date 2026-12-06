@@ -1,0 +1,95 @@
+# API: server status, maps, market and bot
+
+## Server status
+
+`GET /api/server/status` — public (no session). Returns real counts and nothing else sensitive. Legacy-family rate limits apply (120/min per client).
+Source: `src/features/server-status/server/status.ts`.
+
+## Maps
+
+| Method | Route                                 | Auth    | Notes                                                                                                                                                                                                                |
+| ------ | ------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/v2/map?map=`                    | session | `HaggaBasin` (default), `DeepDesert`, `Arrakeen`, or `HarkoVillage`; other values 400. The first two return map markers; the latter three return only the verified linked character's position and observation time. |
+| GET    | `/api/v2/map/realtime?map=`           | session | Realtime layer; `Cache-Control: private, no-store`                                                                                                                                                                   |
+| GET    | `/api/v2/map/player-live?map=`        | session | Inferred position for the freshly verified linked character only, or `null` when unavailable or ambiguous; 60 requests per account per minute, no-store.                                                             |
+| GET    | `/api/v2/map/player-live/stream?map=` | session | Server-sent `position` events for the linked character only (#33); off (404) unless `CONSOLE_REALTIME_STREAM=true`.                                                                                                  |
+| GET    | `/api/map`, `/api/map/realtime`       | session | Legacy equivalents                                                                                                                                                                                                   |
+| GET    | `/api/portal/world?map=`              | session | Briefing for the portal                                                                                                                                                                                              |
+
+## Market
+
+`GET /api/market` (items), `/api/market/listings`, `/api/market/config` — session required; the Console exchange routes are called with the
+member key. Prices keep full precision; seller IDs never reach the browser.
+
+## Changelog
+
+`GET /api/changelog` — public release notes parsed from `CHANGELOG.md`.
+
+## Release updates
+
+`POST /api/v2/updates/github` — the GitHub **Releases** webhook. Off (404) until `UPDATE_WEBHOOK_SECRET` is set; a
+delivery without a valid `X-Hub-Signature-256` gets 401, a body over 2 MB gets 413. Only published, non-draft releases
+of the bot and dashboard repositories with a `vX.Y.Z` tag are recorded; anything else answers 202 and is ignored.
+
+`GET /api/v2/updates/signal` — public and read-only:
+`{ "schemaVersion": 1, "releases": { "RealXKenny/Arrakis-Control-Bot": { "version", "prerelease", "publishedAt" } } }`.
+The update supervisors read it as a hint to check GitHub right away; see
+[instant updates](../deployment/automatic-updates.md#instant-updates).
+
+## Assets
+
+`GET`/`HEAD /api/assets/[...path]` — read-only, allowlisted paths under `src/assets` (terrain bundles at `/api/assets/terrain/*`); `/items/*`,
+`/maps/*` and `/favicon.ico` rewrite to it.
+
+## Bot world summary
+
+`GET /api/v1/bot/world[?map=<name>]` — for **your own bot**; a versioned, read-only, sanitized world summary.
+
+|             |                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------- |
+| Auth        | `Authorization: Bearer <BOT_API_TOKEN>` (token length 32 to 256; header ≤ 263 characters)               |
+| Disabled    | 503 `BOT_API_DISABLED` when `BOT_API_TOKEN` is unset                                                    |
+| Wrong token | 401 with `WWW-Authenticate: Bearer realm="arrakis-bot"`                                                 |
+| Limit       | 60 per minute shared; 429 `RATE_LIMITED` + `Retry-After`; 503 `RATE_LIMIT_UNAVAILABLE` if Redis is down |
+| Query       | At most one `map` parameter (else 400)                                                                  |
+
+```bash
+curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.com/api/v1/bot/world?map=HaggaBasin"
+```
+
+`GET /api/v1/bot/weekly-leaderboards` (same token, 30 per minute, no parameters) serves the weekly Solaris and dungeon runs races for the bot's `/leaderboard`: this week's top ten and last week's winners with each prize's payment status, character names only.
+
+`GET /api/v1/bot/hall-of-fame` (same token, 30 per minute, no parameters) serves the hall of fame for the bot's `/leaderboard halloffame`: the top three of each closed weekly Solaris race and dungeon runs race from the last eight weeks (newest first, weeks without winners left out) and the five characters with the most weekly wins per race, character names only.
+
+`GET /changelog/feed.xml` (public, cached ten minutes) is an RSS 2.0 feed of the 20 newest dashboard releases; `?project=bot` gives the bot's. `GET /api/v2/casino/transfers/readiness` (signed in, 20 per minute) tells the wallet's transfer form whether the member's character is linked and logged out and how much Solaris it carries; it never moves anything.
+
+The token is distinct from the Discord bot token, the Console credentials and the adapter token. There is no browser impersonation.
+Rotate by replacing it on both services and restarting the dashboard.
+
+## Bot reminders feed
+
+`GET /api/v1/bot/reminders` — the Discord reminders that are due now (see [Discord reminders](../features/guilds.md#discord-reminders)). Same auth and errors as the world summary; 30 per minute shared; no query parameters (else 400).
+
+```json
+{
+  "ok": true,
+  "apiVersion": "1",
+  "generatedAt": "2026-12-01T20:00:00.000Z",
+  "reminderWindowSeconds": 900,
+  "announceWindowSeconds": 7200,
+  "items": [
+    {
+      "id": "operation-reminder:<guild>:<operation>:<startsAt>:60",
+      "kind": "operation-reminder",
+      "delivery": { "mode": "dm", "channelId": null },
+      "recipients": ["123456789012345678"],
+      "title": "Guild operation: Spice run",
+      "text": "Starts <t:1764622800:F> (<t:1764622800:R>). Meeting point: Arrakeen gate.",
+      "startsAt": "2026-12-01T21:00:00.000Z",
+      "url": "https://dashboard.example.com/guild?tab=operations"
+    }
+  ]
+}
+```
+
+`kind` is one of `operation-reminder`, `operation-changed`, `operation-cancelled`, `poll-opened`, `poll-closed` or `event-reminder`. An item stays in the feed for the whole window, so the bot must remember the IDs it has sent.

@@ -1,0 +1,36 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+version: 1
+site:
+  title: Arrakis Control
+  structure:
+    - type: section
+      key: section-dashboard
+      title: Dashboard
+      path: dashboard
+      default: true
+      children:
+        - type: space
+          key: space-dashboard-docs
+          title: Dashboard documentation
+          path: docs
+          default: true
+          content:
+            directory: ./dashboard
+    - type: section
+      key: section-bot
+      title: Bot
+      path: bot
+      children:
+        - type: space
+          key: space-bot-guides
+          title: Bot guides
+          path: guides
+          default: true
+          content:
+            directory: ./bot
+        - type: space
+          key: space-game-guides
+          title: Dune game guides
+          path: game-guides
+          content:
+            directory: ./game-guides

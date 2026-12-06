@@ -1,0 +1,113 @@
+# Arrakis Control Bot 更新说明（简体中文）
+
+<!-- docs/changelog/bot.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
+
+## [2.0.19] - 2026-12-06
+
+### 新增
+
+- 满是 Dune: Awakening 攻略的攻略论坛。将 `GUIDES_CHANNEL_ID`、`GAME_TIPS_CHANNEL_ID`、`BUILDS_CHANNEL_ID`、`CRAFTING_CHANNEL_ID` 和 `RESOURCES_CHANNEL_ID` 设为你的论坛频道，机器人就会发布 57 篇完整攻略，适用于游戏 1.6.0 版本，每篇一个论坛帖子：guides 中有阿克尔试炼、Polar Sink 剧情、测试站、每位职业导师的任务线、深沙漠生存与路线、兰兹拉德议会和 Lasgun；game-tips 中有生存、沙虫、风暴、阵营、税收、PvP 和寒冷；builds 中有角色构筑、专精和基地建造；crafting 中有增强、最好的武器、护甲和工具以及每种载具；resources 中有水、香料、每种矿石、Polar Sink 材料和每种制作部件的获取地点。帖子包含步骤、地点和数据，带有标签，攻略更新时会原地编辑。被删除的帖子不会再次发布。
+- 机器人会持续寻找新攻略。每 6 小时（`GUIDE_SCOUT_HOURS`）它会在网上查找尚未发布的 Dune: Awakening 攻略，并在合适的论坛发布最多 3 篇（`GUIDE_SCOUT_POSTS_PER_RUN`），带 **New** 标签。开启机器人的 AI（`CHATBOT_AI`）时，每篇都是机器人用自己的话写成的完整攻略；未开启时，则是攻略内容摘要加链接。`GUIDE_SCOUT=off` 可关闭此功能。攻略帖会在末尾用一小行注明参考的网站；`GUIDE_SOURCES=off` 可隐藏这一行。
+- 翻译任意消息。右键（或长按）一条消息 → **应用** → **Translate**，即可看到它以你的 Discord 语言显示的私密副本。该选项也以你的语言命名（Übersetzen、Traduire、Traducir…）。机器人自己的帖子会立即从其目录翻译；成员的消息使用机器人的 AI 模型（`CHATBOT_AI`）。当 AI 关闭或繁忙时，你会收到一条简短说明和 **Open in Google Translate** 链接。翻译不会提及任何人。
+- Discord AutoMod 规则。设置 `AUTOMOD_RULES=on`，机器人会在你的服务器中创建并维护 AutoMod 规则：Discord 的辱骂和色情内容词表、垃圾信息检测、带防突袭保护的提及刷屏（`AUTOMOD_MENTION_LIMIT`，默认 6）、指向其他服务器的邀请链接（`AUTOMOD_BLOCK_INVITES`，你自己的邀请仍然允许，`AUTOMOD_INVITE_ALLOW` 可添加更多）以及你自己的 `AUTOMOD_BLOCKED_WORDS`。`AUTOMOD_ALERT_CHANNEL_ID` 会把 Discord 的警报发送到管理频道，管理员身份组（或 `AUTOMOD_EXEMPT_ROLE_IDS`）不受限制。管理员手动创建的规则永远不会被改动；`AUTOMOD_RULES=remove` 会删除机器人的规则。需要“管理服务器”权限。
+- 一键应用服务器设置。服务器信息面板中有一个 `crimson-skies-config.ps1` 文件：关闭游戏，右键点击它并选择 **使用 PowerShell 运行**。它会备份 `Game.ini` 和 `Engine.ini`（在旁边保存为 `.bak` 文件），把服务器的各个部分写入 `Game.ini`（替换旧副本），删除旧版面板要求添加的行，并从 `Engine.ini` 中删除 `Vehicle.MaxVehiclesPerPlayer`。它与面板显示的设置来自同一来源，因此两者始终一致。
+
+### 变更
+
+- 游戏内聊天在 Discord 中看起来就像真正的对话。现在每一行都显示在玩家自己的名字和发言地点下，例如 **Keane · Hagga Basin** 或 **Keane · Proximity**，并带有玩家专属的 Dune 图标，而不是机器人在每行前加上的粗体 `[Hagga Basin] Keane:` 前缀。同一玩家连续发送的行会像普通 Discord 消息一样分组。机器人为每个桥接频道使用一个 Webhook，因此请在那里授予它 **管理 Webhook** 权限；没有该权限或设置了 `CHAT_BRIDGE_WEBHOOKS=off` 时，机器人会以 ``**Keane** `Hagga Basin` text`` 的形式发布。每位玩家在第一次于游戏聊天中发言时，会随机获得 120 个原创 Dune 图标之一（沙虫、晶牙匕、扑翼机、双月、重击器、香料喷发等，共六种配色）。机器人会记住它，所以图标不会改变，也不会有两名玩家共用同一个。图标由仪表板（`DASHBOARD_URL`）提供，并记录在 PostgreSQL 中；缺少任一项时，玩家会使用普通的默认头像。
+- 来自 Polar Sink 地图（`PolarCap_1.0`）的聊天现在标注为 **Polar Cap**，而不是原始地图名。
+- Crimson Skies 现在在深沙漠开启了 PvP。FAQ 面板写明了这一点（“PvE + Deep Desert PvP”），“Crimson Skies 是 PvP 还是 PvE？”的回答说明在深沙漠中其他玩家可以攻击你，聊天机器人也会据此回答“这个服务器是 PvP 吗？”。
+- 服务器信息面板显示新的玩家设置：`Game.ini` 现在只包含 BuildingSettings（9 个领地段、Base Backup Tool 30 分钟限制、建造限制上限关闭）、InventorySystemSettings（80 格、500 容量）和 LandsraadSettings 部分。`Engine.ini` 步骤已移除，旧的 50 辆载具那一行也随之移除，因此适用游戏默认的载具上限。新的“服务器设置一览”部分用简单的话总结了这些设置，包括兰兹拉德议会（7 天周期、3 项法令、玩家投票和领地控制开启、每周期 2 个控制点、前 5 名公会、最多 3 个进行中的合同，每日奖励 70，任务目标 56,000）。
+
+### 修复
+
+- 风暴倒计时频道不再刷屏活动日志。以前机器人每次重命名 `STORM_COUNTDOWN_CHANNEL_ID` 频道时，都会有一条来自 Discord 审核日志的“ChannelUpdate”记录被转发到活动日志频道。现在机器人会跳过自己对该频道的重命名；其他人对该频道的更改以及所有其他频道更新仍会被记录。
+
+## [2.0.18] - 2026-12-05
+
+### 新增
+
+- PvP 排行榜。`/leaderboard pvp` 根据游戏控制台记录的战斗历史（与 `/profile` 显示的数字相同），按 PvP 击杀数为玩家排名，并显示他们的死亡数和 K/D 比。只计算玩家之间的战斗：死于风暴、沙虫或自身失误都不算，从未参加过 PvP 战斗的玩家不会列出。设置 `LEADERBOARD_PVP_CHANNEL_ID` 后，机器人还会在该频道维护一条实时 PvP 帖子，和其他实时排行榜一样，排名一变化就原地编辑。和机器人的其他部分一样会被翻译。
+- 机器人开箱即懂 Dune: Awakening。内置回答涵盖载具（Sandbike、Treadwheel、Buggy、Sandcrawler 以及 Scout、Assault 和 Carrier 扑翼机）、地区（Hagga Basin、深漠、Polar Sink、Arrakeen、Harko Village）、科里奥利风暴、沙虫、香料、水和蒸馏服、高温、护盾、Solari、阵营、兰兹拉德和五大专精，在 Discord 和游戏聊天中都适用。
+- 网络查询会先搜索 Dune: Awakening wiki（awakening.wiki），再搜索沙丘世界观 wiki 和维基百科，因此游戏问题会得到游戏里的答案。`CHATBOT_GAME_WIKI_URL` 可以更改它，设为 `none` 则关闭。
+- `/dune` 是 Dune: Awakening 速查命令。开始输入主题（载具、地区、科里奥利风暴、沙虫、香料、水、护盾、阵营、职业等），机器人会用其 AI 所用的相同内置资料回答。加上 `private` 则只有你能看到回答。
+- 抽奖。工作人员用 `/giveaway start` 开始抽奖，填写奖品、持续时间（最长 60 天）和获奖人数。成员点击 **参加** 即可参与，再点一次即退出。时间到后，机器人随机抽出获奖者，将帖子标为已结束并提及他们。`/giveaway end` 提前结束，`/giveaway reroll` 再抽一名获奖者，`/giveaway list` 显示进行中的抽奖。
+- 频道列表中的风暴倒计时。设置 `STORM_COUNTDOWN_CHANNEL_ID` 后，机器人每 10 分钟会用服务器语言把该频道改名为距下次科里奥利风暴的剩余时间，例如“🌪️ 风暴还有 2d 4h”。机器人需要该频道的管理频道权限。
+- 每周竞赛结果。设置 `WEEKLY_RECAP_CHANNEL_ID` 后，每当 Solaris 竞赛或地下城竞赛的一周结束，机器人会在那里发布一次该周的获奖者和奖品。`WEEKLY_RECAP_ROLE_ID` 可以在每次发布时提及一个身份组。
+- 在排行榜上找到自己。`/leaderboard solaris`、`playtime` 和 `pvp` 可填写 `player` 名字，打开该角色所在的页面，并显示一行说明其排名。输入部分名字即可。
+- `/leaderboard halloffame` 从仪表板新的名人堂中显示每周夺冠次数最多的角色以及最近四周的获奖者。
+
+### 修复
+
+- AI 不再从其他游戏和电影中编造答案。在游戏聊天中被问到"侦察扑翼机是什么？"时，它曾说那是星球大战的飞行摩托。聊天机器人、游戏内的 **Arrakis** AI 和工单助手现在会把每个问题都当作关于 Dune: Awakening 的问题，除非明显是在问别的东西；当没有依据时，它们会说不知道，而不是乱猜。
+- 斜杠命令在 2.0.17 中停止了更新：由于 `/player` 加上翻译后的描述超过了 Discord 每条命令 8000 字符的上限，Discord 以 "Command exceeds maximum size (8000)" 拒绝了整个命令列表。它的几条重复选项描述现在更短了（"Dune player ID."、"Confirm this action."、"Console confirmation phrase."），使其回到上限以内，并且现在有测试会检查每条命令在每种语言下的大小，确保这种问题不会再发布出去。
+
+## [2.0.17] - 2026-12-04
+
+### 新增
+
+- Discord 实时排行榜帖子，每个排行榜都有自己的频道。设置 `LEADERBOARD_SOLARIS_CHANNEL_ID`、`LEADERBOARD_DUNGEONS_CHANNEL_ID` 和 `LEADERBOARD_PLAYTIME_CHANNEL_ID` 后，机器人会把每个排行榜发到对应频道，并通过编辑同一条帖子保持更新，成员无需使用命令就能看到谁排在前面。Solari 帖子显示本周竞赛（奖品和上周获胜者）以及带有银行、随身和基地存放明细的历史前 10 名；地下城帖子显示每周通关竞赛和最快通关记录；游戏时长帖子显示游戏时间最长的十个角色。机器人每 2 分钟检查一次（`LEADERBOARD_REFRESH_MINUTES`，1 到 60），只有排名变化时才编辑帖子。未设置频道的排行榜处于关闭状态。帖子带有 Translate 按钮，被删除的帖子会在下次检查时重新发布。
+- `/leaderboard playtime` 按总游戏时长为所有角色排名，每页十个，和机器人的其他部分一样会被翻译。
+
+### 变更
+
+- AI 回答不再显示来源。聊天机器人、游戏内的 **Arrakis** AI 和工单助手仍会上网查找最新信息，但回答末尾不再附带"来源"一行或原网站的链接。天气、词典、Steam 和汇率回答也去掉了来源行，机器人从聊天中学到的回答也不再链接回原始消息。新闻标题仍然链接到对应文章。
+- 由于游戏聊天无法提及任何人，游戏内 AI 回答不再在玩家名字前加 **@**。现在回答在游戏内和地图的 Discord 桥接频道中都显示为"[Arrakis AI] 玩家名 …"。
+
+### 修复
+
+- 当机器人无法连接游戏时，绑定游戏角色不再卡住。无论是适配器令牌错误、适配器关闭还是服务器宕机，**绑定**、**验证**和**解除绑定**现在都会回复一条简短消息，说明游戏服务器的绑定服务暂时不可用，而不是通用的"此交互失败"错误。`ADAPTER_TOKEN` 在发送前也会被清理（去掉空格、多余的引号和误粘贴的 `Bearer ` 前缀），机器人启动时会检查一次令牌，如果 Console 拒绝，会记录一条指明 `DUNE_DISCORD_ADAPTER_TOKEN` 的清晰警告。新消息和机器人的其他部分一样会被翻译。
+
+## [2.0.16] - 2026-12-04
+
+### 新增
+
+- `/profile` 显示更多角色信息。新的**战斗与活动**部分会根据 Console 记录的战斗历史列出你的 PvP 击杀数、PvP 死亡数和 K/D 比，以及你的地下城通关次数和总游戏时长。**货币**新增你携带的加工冰（游戏更新 1.6.0），**生命体征**新增带**中暑**标记的热衰竭，以及在游戏开始保存后显示的寒冷条和冻伤阶段。新增的内容和机器人的其他部分一样会被翻译。
+- `/leaderboard solaris` 中的每周 Solaris 竞赛现在会说明银行、随身携带和基地存放的 Solaris 都计入，并且游戏中的玩家每 30 秒检查一次。仪表板现在每 30 秒重新读取所有在线玩家，因此每周排名能跟上玩家在两次完整更新之间赚到的钱。
+
+### 修复
+
+- 更新监督程序不再每隔几分钟就在控制台刷出 "Up to date"。它只在机器人启动时显示一次 "Up to date"，之后只在版本变化时再显示；没有发现新内容的检查保持安静。发现的更新、安装和失败的检查仍像以前一样记录。
+
+## [2.0.15] - 2026-12-04
+
+### 新增
+
+- 在游戏里直接向 AI 提问。在地图聊天中以 **Arrakis** 加上问题开头发送消息，例如"Arrakis 下一场风暴什么时候来？"，机器人的聊天机器人会在片刻后于同一地图聊天中回复你，并带有 **[Arrakis AI]** 标记。它知道 Discord 聊天机器人知道的一切：常见问题、工作人员教过的和学到的回答、命令列表、风暴、服务器状态、Solari 排行榜、网络搜索，以及在 `CHATBOT_AI` 开启时机器人自己的 AI 模型。问题和回答也会显示在该地图的 Discord 桥接频道中。它在 `CHAT_BRIDGE_ROUTES` 中的地图上工作，只要聊天桥接和聊天机器人开启就会开启；设置 `GAME_CHAT_AI=off` 可关闭。每位玩家每 15 秒可提问一次（`GAME_CHAT_AI_COOLDOWN_SECONDS`），每张地图每分钟最多 6 条回答（`GAME_CHAT_AI_PER_MAP_PER_MINUTE`）。`GAME_CHAT_AI_TRIGGER`、`GAME_CHAT_AI_TAG` 和 `GAME_CHAT_AI_MAX_LENGTH`（400 字符）可更改唤醒词、标记和回答长度。设置 `GAME_CHAT_AI_GUILD_CHAT=on` 后，它也会在公会聊天中回答（游戏中公会聊天和队伍聊天是同一个），只在该公会的聊天中回答，且绝不会把公会聊天发到 Discord；这需要 `chat.guild.*` 的写入权限和 `chat.intercept` 的读取权限。附近聊天和私聊永远不会回答。
+- 每个更新日志帖子都有 **Translate · Übersetzen · Traduire** 按钮。更新日志论坛中的版本帖子、其说明的每个部分以及 `/changelog` 现在都带有该按钮，按下后会以你的 Discord 语言单独显示整个版本的副本。说明来自控制面板的已翻译版本说明；控制面板尚未翻译的版本，会在 `CHATBOT_AI` 开启时由机器人自己的 AI 模型翻译（每个版本第一次按下可能在 CPU 上需要几分钟，之后即时显示），否则以英语显示并附一行说明。现有版本帖子会在机器人下次启动时通过原地编辑获得按钮，因此不会重新发布任何内容。
+- 机器人的 README 现在附上了我们的社区 Discord 链接：[discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU)。
+
+### 修复
+
+- 自动帖子上的 **翻译** 按钮现在会以你自己的语言在私人副本末尾附上说明。以前，使用西班牙语、日语等新语言的成员看到的这条说明是法语。
+
+## [2.0.14] - 2026-12-03
+
+### 新增
+
+- `/advent` 在 Discord 中显示控制面板的圣诞降临日历：今天的小门及其免费游戏礼物、下一扇门何时打开（12 月 1 日至 25 日，每天美国东部时间午夜 12 点）、仍可领取的往日礼物，以及一个去控制面板领取的按钮。礼物会在退出游戏后一两分钟内送达游戏。与 `/roadmap` 一样需要 `DASHBOARD_URL`。
+- 机器人新增 10 种语言。除英语、德语和法语外，现在还能用中文（简体和繁体）、意大利语、日语、韩语、波兰语、葡萄牙语（巴西）、俄语、西班牙语（西班牙和拉丁美洲）和土耳其语回复。Discord 的更多语言将在后续版本中加入。每位成员都会以其 Discord 设置的语言收到命令回复、按钮、菜单、表单和自动补全建议，斜杠命令的说明也会在 Discord 的命令选择器中以该语言显示。自动帖子上的 **翻译** 按钮同样支持所有这些语言。Discord 语言不在列表中的成员会收到服务器的语言，其次是英语。设置 `BOT_TRANSLATIONS=false` 仍会让所有回复保持英语。
+- 更快的自动更新。更新监督程序现在每 2 分钟检查一次 GitHub（`AUTO_UPDATE_INTERVAL_MINUTES` 取代 `AUTO_UPDATE_INTERVAL_HOURS`；在新设置未设定时，旧设置仍然有效）。没有 `AUTO_UPDATE_GITHUB_TOKEN` 时最多每 5 分钟检查一次，因为 GitHub 每台服务器每小时只允许 60 次匿名请求；有令牌时，未变化的响应不计成本。达到 GitHub 速率限制时，它会等到 GitHub 的重置时间，而不是再次请求。控制面板的版本信号改为每 10 秒读取一次，而不是 30 秒。
+- 机器人可以自己接收 GitHub 的版本发布 Webhook。在面板中为机器人服务器分配第二个端口，设置 `AUTO_UPDATE_WEBHOOK_PORT` 和 `UPDATE_WEBHOOK_SECRET`，并将机器人仓库的发布 Webhook 指向它：机器人会在发布后几秒内更新，无需经过控制面板。只有来自机器人自身仓库的已签名发布推送才会触发检查，发布内容仍会照常验证。
+- 更新支持 Pterodactyl 面板。有了 `PTERODACTYL_URL` 和应用 API 密钥（`PTERODACTYL_APPLICATION_KEY`，Servers 读写权限），监督程序会让服务器的启动命令和 Docker 镜像与所安装的每个版本的 egg 保持一致，其他设置一概不动。有了客户端 API 密钥（`PTERODACTYL_CLIENT_KEY`），它还会重启服务器一次让更改生效。由于 Pterodactyl 无法通过 API 编辑 egg，新版 egg 增加的变量会在控制台中列出。机器人本身永远看不到这些密钥。
+
+### 修复
+
+- 工单评价表单现在接受成员自己语言的"是"和"否"（"Ja"、"Nein"、"Oui"、"Sí"、"はい"等）。之前只接受英语单词，德语的"Nein"还放不进输入框。
+
+### 升级
+
+- 导入新的机器人 egg 以启用每 2 分钟的更新检查（它用 `AUTO_UPDATE_INTERVAL_MINUTES` 取代 `AUTO_UPDATE_INTERVAL_HOURS`），并设置 `AUTO_UPDATE_GITHUB_TOKEN`。新的监督程序会在本次更新后的下一次重启时开始运行。
+
+## [2.0.13] - 2026-12-02
+
+### 新增
+
+- 机器人支持德语和法语。它会以每位成员 Discord 设置的语言回复：命令回复、按钮、菜单、表单和自动补全建议以英语、德语或法语显示。使用其他 Discord 语言的成员，若服务器语言是德语或法语则收到该语言，否则收到英语。斜杠命令的说明在 Discord 的命令选择器中也有德语和法语版本，而命令名称对所有人保持不变。机器人自行发布的帖子保持英语（见下方的翻译按钮），版本发布帖和图片卡片也一样。设置 `BOT_TRANSLATIONS=false` 可让所有回复保持英语。
+- 机器人的自动帖子新增 **翻译** 按钮。面板（规则、常见问题、身份组、工单、音乐、语音等）、风暴警报和欢迎消息现在都有 **Translate · Übersetzen · Traduire** 按钮，会以你的 Discord 语言向你单独显示该帖子的副本。现有面板会在机器人下次启动时获得该按钮。
+- `/leaderboard dungeons` 和 `/leaderboard solaris` 在顶部显示本周竞赛：本周地下城通关次数最多（或赚取 Solaris 最多）的三个角色、每个名次的奖品，以及上周的获胜者、他们赢得的 Solaris 和是否已发放。与 Discord 提醒一样需要 `DASHBOARD_URL` 和 `DASHBOARD_API_TOKEN`。
+- AI **工单助手** 会在支持工单中率先回复成员。它会读取工单表单，并立即根据常见问题、工作人员教过的回答、命令列表和网络搜索作答，在 `CHATBOT_AI` 开启时使用聊天机器人自己的 AI 模型。每条回答都有 **联系工作人员** 按钮和 **已解决，关闭工单** 按钮。当它帮不上忙、成员要求真人（英语、德语或法语）、给出最后一条回答后（`TICKET_ASSISTANT_MAX_REPLIES`，默认 4），或工作人员一回复或认领工单时，它就会把工单交给工作人员：提及一次工作人员身份组，把工单卡片标记为 **等待工作人员**，之后即使重启也不会再在该工单中回复。玩家举报会直接交给工作人员（`TICKET_ASSISTANT_SKIP_CATEGORIES`）。默认关闭：设置 `TICKET_ASSISTANT=true`。助手开启期间，聊天机器人不再回复工单频道中的提及。
+
+### 变更
+
+- `/leaderboard solaris` 会计入玩家所拥有基地中存放的 Solaris 硬币，在银行和随身 Solaris 旁显示为"基地中"。共同拥有的基地只计入其所有者，因此不会重复计算。

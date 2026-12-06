@@ -1,0 +1,247 @@
+# Feature reference
+
+Detailed behaviour, configuration and limits of each bot feature. The [README](../README.md) has the overview; [commands](commands.md) lists every command group.
+
+## Languages
+
+The bot answers each member in their own Discord language: English, German or French. Replies, buttons, menus, forms and autocomplete suggestions follow the language set in the member's Discord settings (User Settings → Language). Members using another language get the server's community language when that is German or French, and English otherwise. Slash command and option descriptions also show in German and French in Discord's command picker; command and option names stay English so `/help`, the guides and the chatbot keep matching them.
+
+Posts the bot makes on its own (persistent panels such as rules, FAQ, roles, tickets, music and voice, storm alerts, and welcome and leave messages) are posted once in English with a **Translate · Übersetzen · Traduire** button. Pressing it shows that member a private copy of the post in their Discord language; text without a translation stays English. The bot control panel has no button, and a post that is already at Discord's component or text limit is left without one. Release posts, direct messages, picture cards (level, leaderboard and resource graphs) and the chatbot's own answers stay English. Set `BOT_TRANSLATIONS=false` to keep every reply in English.
+
+### Translate any message
+
+Every message has a **Translate** entry in Discord's Apps menu (right-click or long-press the message → **Apps** → **Translate**; the entry shows as Übersetzen, Traduire and so on in the member's Discord language). It shows that member a private copy of the message in their Discord language, and nobody else sees it. Posts the bot wrote come from the translation catalog straight away. Other members' messages are translated by the chatbot's AI model (`CHATBOT_AI`), which can take a few seconds and may get some wording off; the same message in the same language is kept in memory, so the next member gets it at once. When the AI model is off, busy or still starting, the member gets a short note and an **Open in Google Translate** link instead (left out when the message is too long for a link). The bot never pings anyone in a translation. It works on messages, embeds and panels, but not on pictures or attachments.
+
+Translations live in `src/shared/i18n/phrases/botPhraseRows.ts`, one row per English text with its German and French. Text that has no row is shown in English, so a missing row never breaks a reply.
+
+## Support tickets
+
+The ticket system is enabled when `DATABASE_URL` is configured. On startup, the bot creates and upgrades its ticket table and indexes automatically. Set `TICKET_PANEL_CHANNEL_ID` to the channel where members open tickets and `TICKET_CATEGORY_ID` to the category that should contain private ticket channels. Set `TICKET_TRANSCRIPT_CHANNEL_ID` to receive one persistent archive container per ticket with both `.txt` and structured `.json` records; the transcript is always retained in PostgreSQL. `DATABASE_SSL=true` enables TLS with certificate verification for hosted PostgreSQL services (`DATABASE_SSL_VERIFY=false` opts out for a trusted self-signed server). Ticket access is granted to the creator and any configured staff roles; members may have one active ticket per server. Configured staff can claim and release tickets, and the claimant is recorded as the handler. Other staff cannot close a claimed ticket until its handler releases it; closing an unclaimed ticket as staff automatically assigns the closer. The panel routes members through Account & Linking, Technical Support, Player Report, Guild & Community, Gameplay & Server, or General & Other. The selected category is stored with the full details, troubleshooting already attempted, and impact/urgency. When the Discord Adapter is available, linked Dune character identity and online status are recorded with the private ticket. Closing a ticket saves its conversation and attachment references, sends the creator a complete DM receipt with the transcript and review button, then deletes its Discord channel. Submitted ratings, resolution status, comments, and review timestamps are retained in PostgreSQL and update the original archive container and JSON record instead of creating a second message. Members who disable DMs cannot receive the receipt, but closure and database archival still complete.
+
+### AI ticket helper
+
+Set `TICKET_ASSISTANT=true` and the bot answers a new ticket first, before staff. It reads the ticket form and replies in the ticket channel with an answer from the FAQ, staff-taught chatbot answers, the command list and web lookups, using the chatbot's own AI model when `CHATBOT_AI` is on (without the model it only answers from a strong FAQ or taught match, never guesses). Every answer has **Talk to staff** and **Solved, close ticket** buttons. It hands the ticket to staff when it isn't sure, when the member asks for a person in words ("talk to a human", "this didn't help", German and French too) or with the button, after `TICKET_ASSISTANT_MAX_REPLIES` answers (default 4), or when staff reply in the ticket or claim it. A hand-off pings `TICKET_ASSISTANT_STAFF_ROLE_IDS` (or every configured staff role) once, except when staff already joined, and marks the ticket card **Waiting for staff** with the reason. After that the helper never answers in that ticket again; the state is kept in the ticket table, so a restart doesn't wake it. Ticket types listed in `TICKET_ASSISTANT_SKIP_CATEGORIES` (player reports by default) go straight to staff. While the helper is on, the chatbot leaves ticket channels alone. The helper needs the chatbot (`CHATBOT_ENABLED`, on by default) for its knowledge; with the chatbot off it hands every ticket to staff.
+
+Ticket transcripts require the Discord **Message Content Intent**. Enable it for the bot application in the Discord Developer Portal; the runtime now requests both `GuildMessages` and `MessageContent` gateway intents.
+
+## Message archive and edit/delete logs
+
+When `DATABASE_URL` is configured, every new guild message is archived in PostgreSQL with its author, channel, text, attachments, embeds, components, stickers, reply reference, flags, webhook identity, and Discord timestamps. Edits preserve before-and-after revisions, while deletions mark the stored message instead of removing its content. Individual edits, deletes, and bulk deletes are reported to `ACTIVITY_LOG_CHANNEL_ID`; generated log cards disable mentions and recover content from the database when Discord emits only a partial uncached message. Discord's message-delete event does not reliably include the person who performed the deletion, so the bot records the deleted message and its author without guessing the deletion actor.
+
+## Staff applications
+
+Configure `STAFF_APPLICATION_PANEL_CHANNEL_ID` and the private `STAFF_APPLICATION_REVIEW_CHANNEL_ID` together to enable the application system. Members complete a five-question Discord form; leadership receives a private review card with accept and deny controls. `STAFF_APPLICATION_REVIEWER_ROLE_ID` can grant review access in addition to the existing staff roles and server administrators. Optional pending and accepted roles are managed automatically, decisions are sent to the applicant by DM when possible, and `STAFF_APPLICATION_COOLDOWN_DAYS` controls reapplication timing. Applications and decisions are stored in PostgreSQL, so `DATABASE_URL` is required. See the [staff application setup guide](staff-applications.md).
+
+## Community leveling
+
+Community leveling is enabled automatically when `DATABASE_URL` is configured; set `LEVELING_ENABLED=false` to turn it off. Meaningful guild messages earn a variable 8–25 base XP based on their length, vocabulary, attachments, and reply context. An atomic short anti-spam window and recent-message fingerprint check prevent rapid or repeated farming without imposing a one-minute reward lock. Members also earn 15 XP per minute in a non-AFK voice channel when at least two eligible human members are participating; bots and members who are self-deafened, server-deafened, or suppressed do not count. Message and voice protections are stored independently in PostgreSQL.
+
+Level thresholds use a demanding `250 × level²` cumulative XP curve, so every promotion requires more activity than the last. The highest earned tier role is assigned automatically at milestone levels 1, 10, 20, 30, 40, 50, 60, and 70: **Arrakis Wanderer**, **Sietch Dweller**, **Desert Survivor**, **Sand Warrior**, **Spice Hunter**, **Fremen Initiate**, **Desert Master**, and **Chosen of Arrakis**. Create those roles in Discord, place their IDs in the eight `LEVEL_ROLE_*_ID` entries in `.env`, then restart the bot. An administrator with Manage Server can run `/level roles status` to inspect configuration, existence, and hierarchy. Keep all level roles below the bot's highest role and grant the bot Manage Roles.
+
+Server boosters always earn 2× message and voice XP. Manage Server administrators can schedule a persistent server-wide 2× window with `/level event schedule duration-minutes:<15–10080> [starts-at:<ISO date/time>]`, inspect it with `/level event status`, and cancel it with `/level event stop`. Booster and event bonuses stack multiplicatively for 4× XP. The optional start time may be up to 30 days ahead; omitting it starts the event immediately.
+
+Set `LEVEL_ANNOUNCEMENT_CHANNEL_ID` to the one server channel that should receive every progression celebration. Level-ups use a modern gradient banner and a plain “Level up” message whether the final XP came from chat or voice. Achievements use their own custom artwork: copper spice trails for **King of Spam** at 100/500/2,000 rewarded messages, moonlit cyan resonance for **Voice of the Sietch** at 60/300/1,200 rewarded voice minutes, and a violet celestial path for **Path of the Kwisatz** at levels 5/25/50. Each track awards Bronze, Silver, and Gold once; unlocks are stored atomically so restarts and multiple shards cannot announce the same achievement twice.
+
+Use `/level rank` to view the avatar-backed profile card with a member's tier, server rank, message/voice activity, current multiplier, progress, and XP. `/level leaderboard` uses its own night-desert artwork to render the server's top ten as a separate themed image with member avatars, tiers, levels, and XP. `/achievements` shows recorded Bronze, Silver, and Gold unlocks and progress for yourself or another member. Leveling uses the existing Message Content and Voice States intents and creates or upgrades its tables automatically; no manual SQL is required.
+
+## Self-assignable roles
+
+Set `ROLE_PANEL_CHANNEL_ID` and the `ROLE_*_ID` values from `.env.example` to publish the self-assignable role panel. Members can select their roles or choose **Clear all roles** to remove every self-assignable role. The bot must have Manage Roles and a role above the roles it assigns.
+
+## Discord ↔ game chat over RabbitMQ
+
+See the [complete RabbitMQ ↔ Discord setup guide](rabbitmq-discord.md) for remote-broker setup, TLS, authentication, database personas, seven-map routing and troubleshooting. The optional bridge supports one shared Discord channel or separate channels per map, plus opt-in, receive-only proximity chat.
+
+## Join-to-create voice rooms
+
+Configure `DATABASE_URL`, restart the bot, then run `/voice setup join:<voice channel> category:<category> panel:<text channel>` with **Manage Server** permission. Members joining the trigger receive a personal voice room; controls work only for the creator while inside their own room. Ownership and setup survive restarts, and empty rooms are automatically removed.
+
+See the [voice-room setup and control guide](voice-rooms.md) for permissions, commands, panel controls, and recovery behavior.
+
+## Lavalink music lounge
+
+Set `DATABASE_URL` and the optional `LAVALINK_URL`, `LAVALINK_PASSWORD`, and music channel values from `.env.example` to enable a permanent music voice channel. `MUSIC_IDLE_PLAYLIST_URL` plays a separate waiting-music album whenever the request queue is empty; member requests take priority immediately and the idle rotation is never persisted as a user's song. When a member leaves the music voice channel, their playing and queued requests are removed while other members' songs remain. The bot accepts Spotify, Apple Music, Deezer and traditional song links, and ranks searches for clean title/artist matches. The supplied LavaSrc profile searches Spotify metadata, mirrors playback through SoundCloud, and uses quality-focused encoding and buffering settings. The public panel and grouped `/music` commands provide queue controls, player-style progress and lyrics; queue checkpoints persist in PostgreSQL for restart recovery. See the [music setup guide](music.md).
+
+## Poker Activity
+
+`/poker` opens Arrakis Hold'em, a play-money Texas Hold'em table for up to four players that runs as a Discord Activity inside the channel. A player without a second person can add AI opponents from the table. Chips have no value and are never Solari. The game is served by the Arrakis Control Dashboard; the bot only asks Discord to launch it, so the bot needs no new configuration or open ports. Setup is in [guides/poker.md](poker.md).
+
+## Weekly Coriolis storm panel
+
+Set `STORM_CHANNEL_ID` in `.env` to enable one persistent Coriolis storm panel with a modern banner, clear status, start/end dates, and live Discord countdowns. Every minute, the bot reads `coriolisNextCycleAt` from `GET /api/map/markers`, uses it as the storm end, and calculates the start as exactly 24 hours earlier. It edits the same message when the cycle or storm phase changes, and recreates the panel if deleted.
+
+The Console API key needs read access to the `map` namespace. The bot accepts an ISO timestamp, Unix seconds, or Unix milliseconds from the API. When the reported cycle expires, the scheduled panel displays an awaiting-next-cycle state until a new schedule arrives.
+
+Users can also run `/storm` at any time to retrieve the current API-backed storm panel. This command works independently of `STORM_CHANNEL_ID`.
+
+### Storm alerts
+
+Set `STORM_ALERT_ROLE_ID` to a role and the bot pings it once in the storm channel `STORM_ALERT_MINUTES` before each storm starts (default 60, from 5 to 720). Give up to three times separated by commas, such as `60,10`, for a first and a last warning; a bot that starts late only sends the latest warning that is due. The storm panel and `/storm` then show a **Storm alerts** button that gives or removes the role, so members choose for themselves. Each warning is sent once, even across restarts, and the previous alert message is removed when a new one is posted. The bot needs Manage Roles with its own role above the alert role. A wrong value in either setting turns only the alerts off, with a warning in the console; the panel keeps working. This is the only mention the storm feature ever sends.
+
+Configure `DATABASE_URL` and grant View Channel, Read Message History, Send Messages, Attach Files, and Embed Links in the destination. The first publication imports the oldest recognized bot storm panel and removes duplicate bot storm announcements; subsequent checks fetch its saved PostgreSQL message ID directly. Other messages are preserved. Initial discovery is limited to 10,000 messages and pauses publication if that limit is exceeded. Failed database access, reads, edits, or sends retry on the next minute. Only shard 0 publishes, and a database lock prevents concurrent panel publication across deployments sharing the same database. No everyone mentions are sent, and the only role mention is the optional storm alert below. Restart after changing configuration. Leaving `STORM_CHANNEL_ID` unset disables the feature.
+
+### Storm countdown channel
+
+Set `STORM_COUNTDOWN_CHANNEL_ID` to a channel (a locked voice channel at the top of the server works well) and the bot renames it to the time left before the next Coriolis storm, such as "🌪️ Storm in 2d 4h", "🌪️ Storm now, clears in 5h", or "🌪️ Storm: waiting for schedule" between cycles. Discord allows a bot two renames per channel every 10 minutes, so the name is checked every 10 minutes, rounded up to the next 10 minutes, and only changed when the text is different. The name follows the server's primary language. The bot needs Manage Channels on that channel. Only shard 0 renames it, and a wrong value turns only this feature off, with a warning in the console.
+
+## Game guide forums
+
+The bot fills your guide forums with full Dune: Awakening guides, written for this server and current to game version 1.6.0 (Blood and Ice). Set any of these to a **forum** channel:
+
+| Setting | Forum | What it gets |
+| --- | --- | --- |
+| `GUIDES_CHANNEL_ID` | guides | Trials of Aql, the Polar Sink story, Testing Stations, class trainer quests, the Deep Desert, Landsraad, the Lasgun |
+| `GAME_TIPS_CHANNEL_ID` | game-tips | survival, worms and storms, classes, fast travel, taxes, factions, storage, research, PvP, treasure, cold |
+| `BUILDS_CHANNEL_ID` | builds | character builds, specializations and base building (where to build, power, circuits, moving, Deep Desert bases, building sets) |
+| `CRAFTING_CHANNEL_ID` | crafting | augments, best weapons, armor and tools, recycling and every vehicle |
+| `RESOURCES_CHANNEL_ID` | resources | water, spice, every ore, Polar Sink materials and where to farm each crafting component |
+
+Each guide is one forum post with steps, locations and numbers, split over several messages when it is long, and tagged (a topic tag such as **Guide** or **Resource** plus tags like **Quests** or **Farming**). The bot creates missing tags when it has Manage Channels; without it, posts are made untagged. A small line at the end credits the guide sites each post is based on; `GUIDE_SOURCES=off` hides it.
+
+The guides live in `data/forum-guides/<topic>/` as Markdown files, one per post, posted in file-name order. Edit a file and the bot edits its post on the next start; add a file and it posts it. A post a moderator deletes is never posted again. Needs `DATABASE_URL`, and the bot needs View Channel, Send Messages, Create Posts and Send Messages in Threads in each forum. Only shard 0 posts.
+
+### New guides from the web
+
+The guide scout keeps the forums growing. Every `GUIDE_SCOUT_HOURS` (default 6) it checks Method's Dune: Awakening guide list for guides it has not posted yet and posts up to `GUIDE_SCOUT_POSTS_PER_RUN` (default 3) of them, tagged **New**, in the forum that fits (or the guides forum when that topic's forum isn't set). Guides the written posts already cover are skipped, and the first checks work through older guides a few at a time instead of flooding the forums.
+
+- With the chatbot's AI on (`CHATBOT_AI`), each post is a full guide the bot writes in its own words from the page. While the model is still loading, guides wait for it.
+- Without it, the post says what the guide is about, lists what it covers and links to it.
+
+The scout only ever reads the guide site built into the bot, never a link someone posts. `GUIDE_SCOUT=off` turns it off and keeps the written guides.
+
+## Dune: Awakening quick reference
+
+`/dune topic:` shows the bot's built-in Dune: Awakening facts, the same ones the chatbot and the in-game **Arrakis** AI use: vehicles, regions, the Coriolis storm, sandworms, spice, water and stillsuits, heat, shields, Solari, factions, the Landsraad and the five disciplines. Start typing to pick a topic, or type a few words and the closest topic is shown. The answer is public unless `private` is set. The facts are in English, like the chatbot's answers; the rest of the reply follows the member's language.
+
+## Giveaways
+
+Staff (Manage Server, or any configured staff role) run giveaways with `/giveaway start prize: duration: [winners:] [channel:]`. The bot posts the prize, the end time, the host and an entry count with an **Enter** button; pressing it again leaves the giveaway. When time is up (checked every 30 seconds, by the shard that holds the server) the bot draws the winners at random, marks the post as ended and replies to it pinging the winners and the host. `/giveaway end id:` ends one early, `/giveaway reroll id:` draws one more winner who hasn't won it yet, and `/giveaway list` shows the running ones. A server can run up to 25 at once, from 1 minute to 60 days long, with 1 to 20 winners. Giveaways need `DATABASE_URL`; the `bot_giveaways` and `bot_giveaway_entries` tables are created on startup (no numbered migration, so a rollback still starts). Entry counts on the post update within 30 seconds.
+
+## Leaderboard command
+
+`/leaderboard solaris` shows the wealthiest Dune players. A player's total is their banked Solari Credit (`GET /api/players/{playerId}/currency`, the row labelled "Solari Credit"), plus the Solaris coins they carry (`GET /api/players/{playerId}/solaris-coin`), plus the Solaris coins stored at the bases they own (`GET /api/players/{playerId}/bases?access=owner`, then `GET /api/bases/{baseId}/inventory`; co-owned bases count only for their owner); each row shows the total and the split. A player whose bases cannot be read is counted as unavailable rather than shown short. The bot pages the Dune Console player directory (`GET /api/players`, up to 2,000 players; each row's id is `actor_id`) and reads both balances per player with bounded concurrency, since the Console has no bulk balance endpoint. A directory whose rows carry no usable id is reported as an error instead of an empty ranking.
+
+`/leaderboard playtime` ranks every character in the player directory by total time played (`total_playtime_seconds`, the same value `/profile` shows), cached for five minutes.
+
+`/leaderboard pvp` ranks players by PvP kills from the Console's recorded combat history (`GET /api/players/combat?leaderboardLimit=all`, the same source as the PvP line on `/profile`), then by fewest deaths, and shows each player's deaths and K/D ratio. Deaths count only deaths to other players; storms, sandworms and self-inflicted deaths are left out, and players with no PvP kill or death are not listed. It is cached for one minute. A Console that does not record combat yet gets a short notice instead of an empty board.
+
+`/leaderboard dungeons` shows the fastest run for every dungeon and difficulty from `GET /api/dungeons/leaderboard` (the same source as the dashboard's dungeon leaderboard): dungeon, difficulty, best time, party and how many runs were counted, cached for five minutes. Only character names are shown.
+
+With `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` set, both subcommands also show the dashboard's weekly race above the all-time board: the top three this week (most Solaris earned, or most dungeon runs cleared), the prize for each place, and last week's winners with their prize and whether it was paid. The dashboard runs both races and pays the prizes (`SOLARIS_WEEKLY_PRIZES`, `DUNGEON_WEEKLY_PRIZES`); the bot reads `GET /api/v1/bot/weekly-leaderboards`, cached for a minute. Without the dashboard the weekly section is simply left out.
+
+Solari balances are kept as decimal strings and sorted without precision loss. Both boards are shown ten per page with First, Previous, Next, and Last buttons. The optional one-based `page` argument sets the initial page. The ranking is cached process-locally for five minutes (simultaneous requests share one crawl), players whose balance cannot be read are counted as unavailable rather than ranked, and controls are bound to the requesting member and expire after 15 minutes. The output is public, and live Console behavior should be confirmed on a real server.
+
+`/leaderboard solaris`, `playtime` and `pvp` take an optional `player:` name. The board opens on the page holding that character, with a line saying where they rank; part of a name works, and accents and capitals don't matter. `/leaderboard halloffame` shows the characters with the most weekly race wins and the last four weeks' winners, from the dashboard's hall of fame (needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`).
+
+### Weekly race results post
+
+Set `WEEKLY_RECAP_CHANNEL_ID` and, each time the dashboard closes a week of the Solaris race or the dungeon runs race, the bot posts that week's podium and prizes in the channel once, with the Translate button. It checks every 15 minutes and uses the channel's recent history as the record, so a restart never posts a week twice; a week without a winner isn't posted. `WEEKLY_RECAP_ROLE_ID` optionally pings a role with each post. It needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`, and only shard 0 posts.
+
+### Live leaderboard posts
+
+Each board can have a post that the bot keeps up to date by editing it in place, in a channel of its own:
+
+| Setting | Post |
+|---|---|
+| `LEADERBOARD_SOLARIS_CHANNEL_ID` | Solari leaderboard: this week's race with prizes and last week's winners, then the all-time top 10 with the banked, carried and base-stored split |
+| `LEADERBOARD_DUNGEONS_CHANNEL_ID` | Dungeon records: this week's runs race, then the first ten records |
+| `LEADERBOARD_PLAYTIME_CHANNEL_ID` | Playtime leaderboard: the ten characters with the most time played |
+| `LEADERBOARD_PVP_CHANNEL_ID` | PvP leaderboard: the ten players with the most PvP kills, with deaths and K/D ratio |
+
+A board whose channel is empty is off, and two boards may share a channel. They use the same data as `/leaderboard`. The bot checks every `LEADERBOARD_REFRESH_MINUTES` (1 to 60, default 2) and edits a post only when what it shows changed; the post's "Updated" time is the last change. The all-time Solari and playtime boards are re-read from the Console at most every five minutes (their shared caches), and the weekly races follow the dashboard feed, which re-reads online players every 30 seconds. Moving a board to another channel leaves its old post behind for you to delete. Posts carry the Translate button, never mention anyone, and need `DATABASE_URL` like every persistent panel, plus View Channel, Read Message History, Send Messages, Attach Files and Embed Links in each channel. A board that cannot be read keeps its last post and retries on the next check. Only shard 0 publishes, the owner panel refresh re-publishes them, and a wrong setting turns only this feature off, with a warning in the console.
+
+## CHOAM market command
+
+Users can run `/market` to browse active CHOAM Exchange sell orders grouped by item and grade. Results show each item's lowest asking price, total stock, listing count, and a recommended listing price calculated from the Market Bot's saved buyback percentage. The interactive panel provides an All Categories/category menu and First, Previous, Next, and Last page buttons. Optional `search`, `category`, `seller`, and `page` arguments set the initial view; `seller` defaults to all sellers. Controls are bound to the requesting member and expire after 15 minutes.
+
+The command reads `GET /api/exchange/items` through the configured Dune Console API key and never changes exchange rows. Ensure that key is permitted to read the exchange endpoint. If the game database does not support the exchange schema, the command reports the capability as unavailable.
+
+## Interactive command help
+
+Run `/help` to open the public Arrakis Command Center. It catalogs all 89 grouped commands across 14 practical categories, shows Everyone, Staff, and Owner access badges, and provides category and page controls bound to the requesting member. The optional `category` argument opens a specific section immediately; interactive sessions expire after 15 minutes.
+
+## Owner server controls
+
+Members with the configured `OWNER_ROLE_ID` can run `/server start`, `/server stop`, `/server restart`, `/server fix-network`, `/server cleanup-images`, `/server cleanup-build-cache`, `/server services`, and `/server restart-service service:<name>`. Each owner-only subcommand calls the matching Dune Console endpoint and responds ephemerally. `/server services` lists current service status and provides the names accepted by `/server restart-service`. Storage cleanup requests include the Console's exact required confirmation phrase. The Console API key must have permission to execute server operations.
+
+Set `BOT_CONTROL_CHANNEL_ID` to a private staff channel to publish the persistent **Arrakis Control Center**. The Discord server owner and members with `OWNER_ROLE_ID` can inspect live bot health, update every persistent panel in place, reload command/component modules, resynchronize game chat, voice, leveling, and music controls, or restart every bot shard after confirmation. A panel refresh covers every configured guild voice panel plus both the music control and now-playing messages. Actions respond privately and are recorded in the configured activity log. Keep the channel hidden from regular members even though authorization is rechecked for every button press.
+
+`/server restart` and `/server restart-service` accept an optional `immediate` flag. Normal requests respect the Console Restart Queue and report queued `202` responses; `immediate:true` sends `restartQueue=immediate` to bypass its countdown. Concurrency-conflict `409` responses are shown in the ephemeral error panel.
+
+## Owner update controls
+
+Owners can use `/update game check`, `/update game apply`, `/update runtime fix-steamcmd`, `/update stack check`, `/update stack apply`, `/update game auto-status`, `/update game configure-auto`, and `/update runtime repair`. `/update game check` accepts the optional `fresh` flag. `/update game configure-auto` requires all documented automatic-update fields and forwards its `confirmation` value to the Console. All update responses are ephemeral.
+
+## Backup controls
+
+`/backup list` remains the read-only overview for the backup list and automatic-backup status. Owners can use `/backup create`, `/backup restore`, `/backup download`, `/backup delete`, `/backup delete-all`, `/backup import`, and `/backup configure-auto` for the remaining Console backup operations. Restore and deletion commands require an explicit `confirm:true`; responses are ephemeral.
+
+External imports require both the backup archive and its metadata as Discord attachments and are limited to 25 MB combined. Downloads are returned as ephemeral Discord attachments and are limited to 10 MB; larger archives must be retrieved directly through the Console.
+
+## Owner player administration
+
+Owners have 38 player administration subcommands covering every item/XP/skill, kick/ban/teleport, cleanup, progression, equipment, inventory-editing, and kick-all route. Examples include `/player items give-item`, `/player items add-xp`, `/player actions kick`, `/player actions ban`, `/player actions teleport`, `/player progression add-currency`, and `/player equipment repair-gear`. Player-scoped operations require the numeric Console `player-id`; disruptive operations also require `confirm:true`.
+
+Options ending in `-json` accept the documented structured value as JSON: `items-json` and `augments-json` require arrays, while `values-json` requires an object. Routes with a fixed Console confirmation phrase supply it automatically; routes whose confirmation phrase is operation-specific expose a required `confirmation` option. All responses are ephemeral.
+
+## Community FAQ panel
+
+Set `FAQ_PANEL_CHANNEL_ID` to publish the persistent Crimson Skies FAQ and banner. On startup, the bot updates its existing FAQ message in place or creates it when missing, keeping one current panel in the configured channel.
+
+## Release announcements
+
+Set `DASHBOARD_URL` to the HTTPS origin of the dashboard, `DATABASE_URL` for announcement receipts, and `ANNOUNCEMENT_CHANNEL_ID` to the changelog channel.
+
+A **forum channel** (recommended) gets one post per release, titled like `Bot v2.0.1 release notes`. The first message is a short card with the version, date, summary and links; the full notes follow inside the post, split across as many messages as needed, in order. Each post is tagged with its product (`Bot`, `Dashboard`) and release type (`Major`, `Minor`, `Patch`). On startup the bot creates any of these tags that are missing, matching existing tags by name so it never duplicates them, and stays within Discord's 20-tag limit. A **text or announcement channel** gets the short card in the channel and the full notes in a thread on it.
+
+Permissions in that channel: View Channel, Send Messages (Create Posts in a forum), Send Messages in Threads, Read Message History, Attach Files and Embed Links; in a text channel also Create Public Threads; in a forum also **Manage Channels** to create the tags. Without Manage Channels posts are still made, just untagged.
+
+On every start the bot checks each release it has posted: it moves notes out of older cards that held them (and may have been cut short) into the release's thread or post, sends any missing parts, edits parts that changed and removes surplus parts it posted itself. Posts that are already correct are left alone, and it never posts a second announcement for a release. The bot reads the dashboard’s public versioned changelog API at startup and every `VERSION_ANNOUNCEMENT_INTERVAL_MINUTES` minutes. The dashboard serves reviewed snapshots, which must be updated after each release; a successful API response does not guarantee that its snapshots are current. See [changelog synchronization](changelog-synchronization.md). Existing `GITHUB_TOKEN` settings are no longer used. Re-import the Pterodactyl egg and configure `DASHBOARD_URL` before enabling announcements.
+
+The HTTP client validates and bounds responses, uses a timeout and a five-minute cache, and retains a last-known-good result for up to 24 hours. Announcements and replay pause if the API fails or returns stale or incomplete data; replay forces a new check before resetting receipts. There is no GitHub fallback. PostgreSQL records each announcement by channel, project repository and version. The bot imports its own legacy messages once, keeps receipts for deleted posts, and serializes each channel with a database lock. Changelog posts do not ping roles or members. Discord sends and receipt writes are not atomic: a crash or failed write immediately after a successful send can leave an unrecorded post. Preserve the release tables when restoring the database.
+
+## Dashboard reminders
+
+When `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`) and `DATABASE_URL` are set, the bot sends the Discord reminders a guild leader turns on in the dashboard (**Guild → Operations → Discord reminders**): reminders before a guild operation (by DM to everyone signed up, or in a chosen channel mentioning them), notices when an operation's time or meeting point changes or it is cancelled, guild poll openings and closings (channel only), and DM reminders for members registered for a community event.
+
+The bot reads the dashboard's `GET /api/v1/bot/reminders` feed once a minute from the first shard. The dashboard decides what is due and who gets it; the bot records each item in `bot_dashboard_notices` before sending it, so it goes out once even after a restart, and keeps those records for three days. Reminders more than 15 minutes late are no longer in the feed, so a bot that was offline does not send stale ones. Channel posts go only to channels in servers the bot serves and mention only the listed members; closed DMs are skipped. A feed outage is logged once and then every 30 minutes.
+
+## Persistent panels
+
+Persistent public panels require `DATABASE_URL`. The bot creates `bot_persistent_panels` automatically using its shared PostgreSQL pool. Rules, roles, verification, FAQ, tickets, staff applications, account links, blueprints, control center, both server-information messages, music controls, now-playing, and storm panels save their message IDs by channel and stable panel key. Each panel imports existing bot-authored history once (up to 10,000 messages), then fetches its saved ID directly after restarts and during refreshes. Only a confirmed deleted message permits recreation; permission, network, history-import, or database errors pause publication. Locks prevent overlapping publishers sharing that database. Voice panels, ticket archives, and application reviews retain their existing database IDs. As with release announcements, sending and saving are separate operations, so an abrupt crash or failed database write immediately after a successful send can leave an unrecorded post. Back up the registry with the rest of PostgreSQL.
+
+## Panel artwork
+
+Every user-facing Discord panel shares one modern visual language: an indigo accent palette and semantic status colors (`src/shared/discord/panelStyle.ts`), sentence-case headings, and gradient-and-geometry artwork from `data/images/`. Regenerate the artwork with `node scripts/generate-panel-artwork.mjs`; the files keep their names, so no code or deployment changes are needed. The shared renderer selects a typed panel-specific background, applies consistent aspect-cover cropping and text-safe shading, then layers dynamic server names, counts, statuses, release versions, member avatars, and accessibility descriptions without baking live data into the source image. Persistent panels retain their unique backgrounds, welcome and goodbye cards use member-specific avatar banners, and short-lived Components V2 responses automatically receive the `panel-temporary.png` scene when they do not already provide art. Lyrics, voice-room information, and no-cover music cards also include dedicated image attachments. High-volume audit-log records intentionally remain compact and text-first.
+
+## Suggestion forum assistant
+
+Set `SUGGESTIONS_FORUM_CHANNEL_ID` (PostgreSQL required) to let the bot manage a suggestions forum without any paid AI service: it tags new posts, replies to the suggester, lists similar posts, summarizes long discussions and adds a staff-only status panel (Planned, Working on it, Back burner, Not doing, Added) to each post. It also follows the GitHub repositories by itself and moves matching suggestions to Planned, In Progress and Implemented as issues, pull requests and releases appear, while staff buttons stay as overrides. `/suggestions feature start` and `/suggestions feature done` do the same by hand. See [the setup guide](suggestions.md).
+
+## Chatbot
+
+The bot has its own homemade chatbot with no outside AI. Ping the bot, reply to one of its answers or use `/chat ask`. It answers from the FAQ panel, the `/help` command list, live levels, the level and Solari leaderboards, the Coriolis storm schedule, game server status and the latest release notes, does quick math and dice, and says so when it doesn't know. It learns questions and answers from public chat, answers questions by itself when it is confident (after giving members a head start), looks unknown topics up online (game wiki, DuckDuckGo instant answers and Wikipedia, with a source link), answers definitions, weather, news headlines, Steam prices and player counts and currency conversions, can run its own optional AI model inside the bot (`CHATBOT_AI`), and has a mood and per-member rapport that change with how it is treated. Learned answers, taught answers (`/chat teach`) and its mood are kept in PostgreSQL. Members can opt out with `/chat optout`, deleted messages are forgotten, and staff manage what it learned with `/chat learned`, `/chat unlearn` and `/chat purge`. See [the chatbot guide](chatbot.md).
+
+## Discord AutoMod rules
+
+Set `AUTOMOD_RULES=on` and the bot writes Discord AutoMod rules in your server at every start (Server Settings → AutoMod shows them, named `Arrakis Control: …`). Discord itself checks every message against them before it is posted, so they work even while the bot is offline. The rules are:
+
+- **Slurs and sexual content**: Discord's own word lists for slurs and sexual content.
+- **Suspected spam**: Discord's spam detection.
+- **Mention spam**: blocks a message with more than `AUTOMOD_MENTION_LIMIT` (default 6) unique mentions and turns on Discord's mention raid protection.
+- **Invites to other servers** (`AUTOMOD_BLOCK_INVITES`, on by default): blocks `discord.gg` and `discord.com/invite` links. Your server's vanity link and the invites the bot can see at startup stay allowed, plus any codes in `AUTOMOD_INVITE_ALLOW`.
+- **Blocked words**: only when `AUTOMOD_BLOCKED_WORDS` lists words (comma-separated, `*` as a wildcard).
+
+Blocked members see "Blocked by this server's AutoMod. If this was a mistake, open a ticket or ask a staff member." Set `AUTOMOD_ALERT_CHANNEL_ID` to get Discord's alert for each blocked message in a staff channel. The staff roles (or `AUTOMOD_EXEMPT_ROLE_IDS`) are exempt. The bot needs the **Manage Server** permission.
+
+The bot only manages rules it made itself. A rule staff created by hand is never edited or deleted, and because a server can have only one spam, one word-list and one mention spam rule, the bot leaves out its own when you already have one (it logs which). Changing a setting updates the rules at the next start; clearing `AUTOMOD_BLOCKED_WORDS` or turning `AUTOMOD_BLOCK_INVITES` off deletes that rule. `AUTOMOD_RULES=off` leaves the rules as they are, and `AUTOMOD_RULES=remove` deletes every rule the bot made.
+
+About the "Uses AutoMod" badge: Discord gives it to apps that have at least 100 active AutoMod rules across all the servers they are in. One server holds at most about 10 rules (up to 6 word rules and one of each other kind), and this bot stays in its own server only, so the badge is out of reach. The rules are still worth having for the protection they give.
+
+## Honeypot moderation
+
+Optional automatic spam traps are available through `HONEYPOT_CHANNEL_ID`, `HONEYPOT_LOG_CHANNEL_ID`, and `HONEYPOT_ACTION` (default `ban`). Leave the channel IDs empty to disable. The trap removes non-staff messages, applies the configured action, and logs outcomes. See [the setup guide](honeypot.md) for channel permissions, exemptions, and testing.
+
+The bot publishes a warning panel in the trap channel on startup. It explains the channel's purpose and the configured consequence, and updates through the owner's Refresh Panels control.
+
+Its Status button privately shows members caught and moderation totals. Counts persist with `DATABASE_URL`; otherwise they cover the current bot session.

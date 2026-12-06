@@ -1,0 +1,543 @@
+# Changelog
+
+All notable changes to Arrakis Control Dashboard are documented here.
+
+## [2.0.19] - 2026-12-06
+
+### New Features
+
+- **Cleaner navigation bar**: the top bar is down from eleven entries to eight: **Home**, **Portal**, **Assets**, **World**, **Community**, **Leaderboards**, **Casino** and **Personal**. **Assets** holds your bases (holdings, upkeep, storage, 3D preview) and fleet; **World** holds every live map, including Polar Sink, next to the Market and the Base Marketplace; **Community** is grouped into Guilds, Chat & help, Events & seasons, and News & status; the Solaris, dungeon runs, PvP and playtime boards and the Hall of fame have their own **Leaderboards** menu; **Personal** now starts with your Character and Progression. Every page is still one click from the bar, each menu is only as wide as its groups, and the pages have their own icons so they're easier to tell apart. On phones the menu folds each section into a tap-to-open row, and the section for the page you're on starts open. Translated into every dashboard language.
+
+## [2.0.18] - 2026-12-05
+
+### New Features
+
+- **PvP leaderboard**: a new **PvP** page under Community ranks players by PvP kills, then fewest deaths, with each player's deaths and K/D ratio, from the game console's recorded combat history (the same numbers as the Character page). Only fights between players count, so deaths to storms, sandworms or falls never do, and players who haven't been in a PvP fight aren't listed. It also shows the latest player kills and when the console started recording. One shared reading a minute serves every visitor. The bot's new `/leaderboard pvp` and its live PvP post use the same ranking. Translated into every dashboard language.
+- **Hall of fame**: a new **Hall of fame** page under Community shows the podium of every weekly Solaris race and dungeon runs race from the last eight weeks, and the characters with the most weekly wins. It reads the stored weekly results, so it costs the game server nothing. The bot's new `/leaderboard halloffame` uses the same results.
+- **Find a player on the leaderboards**: the **PvP** and **Playtime** pages have a search box. Type part of a character's name to see only matching rows, with their real rank; capitals and accents don't matter, and the result is a link you can share.
+- **Release notes by RSS**: the changelog now has an **RSS feed** link, with one feed for the dashboard and one for the bot (`/changelog/feed.xml` and `/changelog/feed.xml?project=bot`), so feed readers and Discord feed bots can follow new releases.
+- **Easier Solaris deposits for the casino**: the wallet's **Deposit and withdraw** box now checks everything before you start. It shows whether your game character is linked and whether you're logged out of the game (with a **Check again** button), and how much Solaris your character and your casino wallet hold. Deposit and Withdraw are two big buttons, one-tap amounts (1,000, 10,000, 100,000 and **All**) fill in the box, and an amount bigger than what you have is caught before you confirm. The casino lobby has a **Deposit Solaris** button that takes you straight there.
+
+## [2.0.17] - 2026-12-04
+
+### New Features
+
+- **Playtime leaderboard**: a new **Playtime** page under Community ranks every character by total time played, the same figure the Character page shows, fifty to a page next to the Solaris and dungeon boards. It's refreshed from the Console every five minutes and shared by every visitor, so opening it costs the game server nothing extra. The bot's new `/leaderboard playtime` and its live playtime post use the same ranking. Translated into every dashboard language.
+
+## [2.0.16] - 2026-12-04
+
+### New Features
+
+- **Weekly Solaris race checks players every 30 seconds**: everyone who is in the game has their Solaris read again every 30 seconds, between the 10-minute full updates, so the **This week** standings and the Solaris leaderboard keep up with what online players earn. Banked Solaris counts exactly like coins carried or stored at your bases, and the weekly table now shows what each character holds in the bank, on them and in base storage next to their gain. A character who couldn't be read for a moment now keeps their place instead of dropping off the week. `SOLARIS_LIVE_SECONDS` changes how often (30 at least) and `0` turns it off; only online characters are read, so the cost follows how many people are playing.
+- **More character stats**: the Character page has a new **Survival** panel with health, hydration, spice addiction, heat exhaustion (with a **Sunstroke** tag) and, once the game saves it, the cold bar from game update 1.6.0 with its frostbite stage. A new **Combat & activity** panel shows your PvP kills, PvP deaths and K/D ratio from the Console's recorded combat history, your dungeon runs, your total time played and the Processed Ice you carry.
+- **Deep Desert opens in 2D and remembers its terrain**: the Deep Desert map now opens on the flat map, which comes up much sooner than the 3D scene (the **3D map** button is still one click away). After the terrain has drawn once, your browser keeps a picture of it for the current Coriolis layout and shows it straight away on your next visit while the live terrain loads underneath. The terrain files themselves are now kept by your browser until a release changes them, instead of being downloaded again every hour.
+- **Deep Desert terrain on phones**: the flat Deep Desert terrain now draws on phones and tablets whose graphics chips lack the desktop texture formats, instead of failing with "EXT_texture_compression_bptc is not available". Those devices download the same textures uncompressed (about 3 MB more, once).
+
+### Fixes
+
+- **Clearer guild chat errors**: when the broker turns down a guild chat message, usually because the dashboard's broker user can't write to `chat.guild.*` yet, the log now says so and names the guild channel, such as `RabbitMQ refused a publish to chat.guild.16 … Give the broker user write permission on chat.guild.*`. Before, it blamed "checking chat.map", which had nothing to do with it. The message also shows as **failed** right away instead of "unknown", and it's no longer sent three times in a row to a broker that already said no.
+- **Guild chat says why a message reached no one**: RabbitMQ hands a guild chat message back when none of the guild's members is online in game, because nothing is listening on that guild's channel. The dashboard now tells you "Nobody in the guild is online in game to receive it" instead of a plain "could not be sent", logs it, and the first guild message after a restart waits a moment for the connection instead of failing.
+- **Quieter console**: the update supervisor no longer logs "Up to date" on every check. It says so once when the dashboard starts and again only after the version changes; updates found, installs and failed checks still show. The bot's reminders feed, which the bot reads every minute, no longer prints a `GET /api/v1/bot/reminders → 200` line every five minutes either; it shows at `LOG_LEVEL=DEBUG`, and failed requests still log a warning.
+- **Faster pages everywhere**: opening a live map made the dashboard server copy every map image and terrain file into text to work out a cache tag, which froze the whole server for about a quarter of a second per file. One person opening the Deep Desert held up every other page for several seconds. Files are now sent as they are, and a browser that already has one gets a quick "not modified" answer instead of the whole file again.
+- **Much smaller maps**: a fitted Hagga Basin or Deep Desert map now loads one 0.5 MB picture instead of four map tiles totalling 23 MB; the full-detail tiles load only once you zoom in far enough to need them, and never behind the drawn Deep Desert terrain. The 3D scene uses the small picture too. A first visit to the Deep Desert went from about 33 MB to about 10 MB, and later visits come from your browser's cache.
+- **Lighter fonts**: the site's two fonts are now sent compressed (WOFF2), 260 KB instead of 830 KB on a first visit.
+- **No waiting on Discord**: every 30 minutes your sign-in is re-checked with Discord. While your session is still well within its grace period, a page now waits at most 1.5 seconds for that answer and then carries on, instead of waiting as long as Discord takes. The portal's world summary is also shown from the last reading while a fresh one loads, rather than making a visitor wait for it every 30 seconds.
+
+## [2.0.15] - 2026-12-04
+
+### New Features
+
+- **Guild chat in Live Chat**: members with a linked character now get their guild's chat in the Live Chat picker, named **Guild chat · <guild name>**. You see what your guild says in game, with history, search and mute like map chat, and you can write back: your message reaches everyone in the guild in game. Guild and party chat are the same channel in game, so this covers both. Only members of a guild ever see its chat: the dashboard checks your character on the guild's roster in the Console, checks again every minute while the chat is open, and shows nothing when it can't check. Off by default: set `CHAT_GUILD_ENABLED=true`. The broker user needs read on `chat.intercept` and write on `chat.guild.*` (see the Live Chat guide). This finishes roadmap item #27.
+- **Version in the header**: the small badge next to the Arrakis Control logo now shows the dashboard version you're running, such as **v2.0.15**, instead of just "V2", so you can tell at a glance whether an update has arrived. Point at it to read "Dashboard version" and the number.
+- **Translated release notes for Discord**: the changelog API takes `?lang=` (any dashboard language) and returns each release's translated notes next to the English ones, so the bot's **Translate** button on changelog posts can show members the notes in their own language. Translations live in `docs/changelog/translations/<language>/bot.md` and `dashboard.md`, in the same format as the English notes. A translation that no longer matches the English notes item for item is left out until it's updated, and without `?lang=` the API answers exactly as before.
+- **Join our Discord**: the landing page and the sign-in page now link the community Discord, [discord.gg/UaFvK5ebGU](https://discord.gg/UaFvK5ebGU), and when sign-in turns you away because you're not in the server yet, the message links straight to the invite. `DISCORD_INVITE_URL` changes the link (a `discord.gg` or `discord.com/invite` address) and `off` hides it.
+
+## [2.0.14] - 2026-12-03
+
+### New Features
+
+- **Christmas advent calendar**: a new **Advent calendar** page under Community has 25 doors, one for each day from December 1 to Christmas Day, and a free in-game item behind each one, from Cups of Water and Healkits early on to Plastanium Ingots, Spiced Liquor on Christmas Eve and **The Emperor's Wings Mk6** on Christmas Day. A new door opens every day at 12:00 AM Eastern Time, with a countdown to the next one, and doors you missed stay open until the end of December. Press **Claim gift** any time, even while you're playing: the item is added to your linked character within a minute or two of logging out. One gift per door for each player.
+- **Christmas look**: from December 1 to New Year's Day a string of twinkling lights hangs along the top bar and the bar picks up some red and green. The lights hold still when your device asks for reduced motion.
+- **10 more languages**: besides English, German and French, you can now pick Chinese (Simplified or Traditional), Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish or Turkish from the language menu in the footer. Every page, the menus and the sign-in page are translated, and dates and numbers follow your language. On your first visit the dashboard picks your browser's language when it's one of these. More of Discord's languages follow in later releases.
+- **Polar Sink map**: game update 1.6.0's frozen south has its own live map under Maps, with the level's map image, the **Ice Shelf** layer (switch it off to see what's under the ice) and the **Regions** Ice Cap, Polar Tundra and Shakkad's Concession. Polar caves, the Facility dungeon, heat sources and the new Glacial Ice, Salvaged Plastic and Irradiated Parts resources show with their game icons. It's a flat map; the 3D view stays on Hagga Basin and the Deep Desert.
+- **1.6.0 item pictures**: 408 new item pictures from game update 1.6.0, and 49 existing ones whose art changed in it, so storage, vehicles and the market show the new gear.
+- **Sharper Deep Desert terrain**: the flat Deep Desert map is drawn with a newer renderer. Rock is painted with the game's own textures and lit with its own normals, cliff slits are closed, the shield walls and sand past the map edge are drawn, and small pieces draw faster. A new **Elevation Lines** layer marks changes in height, which shading alone can't show from straight above.
+- **Faster automatic updates**: the update supervisor now checks GitHub every 2 minutes (`AUTO_UPDATE_INTERVAL_MINUTES`, which replaces `AUTO_UPDATE_INTERVAL_HOURS`; the old setting still works while the new one is unset). Without `AUTO_UPDATE_GITHUB_TOKEN` it checks every 5 minutes at most, because GitHub allows only 60 anonymous requests an hour per server; with a token an unchanged answer costs nothing. When GitHub's rate limit is reached, it waits until GitHub's reset time instead of asking again. With the release webhook on `/api/v2/updates/github`, a new release now installs within about 10 seconds instead of 30.
+- **Pterodactyl panel support for updates**: with `PTERODACTYL_URL` and an application API key (`PTERODACTYL_APPLICATION_KEY`, Servers read and write), the supervisor keeps the server's startup command and Docker image in line with the egg of each release it installs, leaving every setting as it is. With a client API key (`PTERODACTYL_CLIENT_KEY`) it also restarts the server once so the change takes effect. Variables a newer egg adds are named in the console, because Pterodactyl can't edit eggs over its API. The dashboard itself never sees these keys.
+
+### Fixes
+
+- **Correct Deep Desert sectors**: the sector grid and every sector label now use the cells the game itself draws (about 269,650 by 269,217 units). The old 250,000 unit squares put anything more than a little way from the centre in the wrong sector, on the map, in expeditions and in waypoint links.
+- **Vehicles stay on their own map**: each map now shows only the vehicles whose row names that map, so a vehicle in the Deep Desert no longer appears on Hagga Basin.
+- **New marker types get their own legend row**: the map legend lists every kind of marker in the current reading, including ones the game adds later, instead of only the kinds it already knew.
+
+### Upgrade Notes
+
+- The advent calendar delivers items through the Console like season rewards, so it needs `DUNE_API_KEY` with players write access. Without it, claims are kept and the items arrive once delivery is set up. `ADVENT_CALENDAR=false` turns the calendar off, and `HOLIDAY_THEME` (`auto`, `on` or `off`) controls the Christmas look.
+- Polar Sink needs a Console that knows game update 1.6.0. An older Console shows "Polar Sink needs a Console updated for game update 1.6.0" on that page and nothing else changes. Positions come from the 1.6.0 test client and still need a real 1.6.0 server to confirm.
+- The new terrain needs a browser with WebGL2 and BC7 texture support, like before; otherwise the flat map image is shown. It downloads about 12 MB once and keeps it cached, and a Coriolis reset re-downloads only about 0.25 MB.
+- The dashboard egg now uses the `ghcr.io/ptero-eggs/yolks:nodejs_22` image (Node.js 22, from the maintained Pterodactyl eggs project) instead of `ghcr.io/pterodactyl/yolks:nodejs_22`. Import the new egg; servers on the old image keep working, and with the panel integration set up the supervisor switches them over and restarts once. Otherwise change the image under the server's Startup tab.
+- To get 2-minute update checks, import the new egg of both apps (it replaces `AUTO_UPDATE_INTERVAL_HOURS` with `AUTO_UPDATE_INTERVAL_MINUTES`) and set `AUTO_UPDATE_GITHUB_TOKEN` (a fine-grained token with no permissions is enough). The new supervisor starts after the next restart following this update.
+
+## [2.0.13] - 2026-12-02
+
+### New Features
+
+- **Weekly dungeon runs race with prizes**: the Dungeon leaderboard has a new **This week** tab. Every dungeon you clear during the week (Monday to Monday, UTC) counts as one run for each character in the party, at any difficulty. Most runs wins, and on equal runs whoever got there first ranks higher. Last week's winners are shown with their prize, and prizes are paid in Solaris. Set the amounts with `DUNGEON_WEEKLY_PRIZES`, for example `500000,250000,100000`.
+- **Coins in your base count**: the Solaris leaderboard now adds the Solaris coins stored at the bases you own to your total, in a new **In bases** column. Moving coins between your pockets and your base no longer shows up as a weekly gain or loss. Co-owned bases count only for their owner, so nothing is counted twice.
+
+### Fixes
+
+- **Weekly prizes are paid automatically**: winners no longer have to find a **Collect prize** button. Once a week closes, each winner's full prize is added to their bank the next time they're logged out of the game, usually within a minute or two. Last week's winners now show whether each prize is **Paid**, **Pays when offline** or **Being checked**. The number next to a winner, such as +1,624, is what they earned that week, not what they were paid.
+
+### Upgrade Notes
+
+- Prizes from earlier weeks that were never collected (up to eight weeks back) are paid automatically after the update, once each winner is offline. Payments need `DUNE_API_KEY` with players write access, as before.
+- `DUNGEON_WEEKLY_PRIZES` is new and empty by default (ranking only). The first dungeon reading after the update only marks where counting starts, so runs from before the update don't count.
+- The Solaris leaderboard reads each character's owned bases now, so its first refresh after the update takes a little longer. Base storage starting to count doesn't change anyone's weekly gain.
+
+## [2.0.12] - 2026-12-02
+
+### New Features
+
+- **The whole dashboard in German and French**: the text inside every feature page (tables, forms, cards, filters, buttons and messages) now follows the language you pick in the footer, not only page titles. Your browser only downloads the language you're reading.
+- **Roadmap tags**: each roadmap entry now shows whether it's a feature, an improvement or a bug fix, and how high its priority is (high, medium or low) until it's released. A new **Priority** filter sits next to the status and category filters, and work in progress is labelled **In progress**.
+
+### Fixes
+
+- **Smoother player activity graph**: the Server rhythm line on the Overview no longer breaks into spikes and seams when a reading is missed for a few minutes. Short gaps are bridged and the line is gently smoothed, while the caption still shows the true peak.
+- **Activity by day and hour**: the "Activity by hour" boxes are now a week grid of average players online by your local weekday and hour, shaded from quiet to busy, with the busiest and quietest times called out. Hours with no readings are marked instead of showing "No data, 0 samples".
+- **Shorter Service status page**: restarts show as one line each with a plain length such as "4 min 11 s", a summary of restarts, failures and typical length, and older restarts folded away. The health and restart timeline is compact too, ten entries at a time with **Show more**.
+
+### Upgrade Notes
+
+- Nothing to set up. The new roadmap tags come from the GitHub labels `priority: high|medium|low` and `type: feature|improvement|bug`, and appear right after the update.
+
+## [2.0.11] - 2026-12-02
+
+### Security
+
+- **Our own sign-in**: the dashboard no longer depends on the Auth.js beta. Signing in with Discord now uses the dashboard's own code with a one-time, browser-bound state and PKCE, so a sign-in link can't be replayed or started from another browser. Every sign-in gets a brand-new session, and sign-out only works from the dashboard itself. You stay signed in through the update: existing sessions keep working.
+
+### Upgrade Notes
+
+- Nothing to change: the Discord redirect address stays `<APP_URL>/api/auth/callback/discord`, and `AUTH_SECRET` is used as before. A sign-in that was in the middle of the Discord screen during the update has to be started again.
+
+## [2.0.10] - 2026-12-02
+
+### New Features
+
+- **More of the dashboard in German and French**: every page's title and introduction, the home page, the sign-in page, the error and "page not found" pages, and shared messages such as **Try again** now follow the language you pick in the footer. The text inside feature pages (tables, forms and cards) is still English for now.
+- **Follow your character live on the map**: with `CONSOLE_REALTIME_STREAM=true`, the map follows your own character from the Console's realtime stream, about five times a second, instead of checking every three seconds. The dashboard holds a single stream to the Console for everyone, sends each member only their own position, re-checks your session and character link every 30 seconds, and goes back to the normal three-second updates whenever the stream isn't available. It needs a Console key with Realtime Data and Players read.
+- **Faction reputation season objectives**: with `SEASON_REPUTATION_OBJECTIVES=true`, automatic season plans can include "Earn new faction reputation", filed under Faction. It's only offered when the Console confirms the reputation belongs to your linked character, and only reputation gained after tracking starts counts.
+- **Guild and party chat survey**: `npm run chat:survey` listens to the game's chat feed for a few minutes and reports how guild and party messages are routed and laid out, without recording any message text, names or IDs. Sharing that report is the next step towards showing guild and party chat in Live Chat.
+
+### Upgrade Notes
+
+- Everything new is off until you turn it on: `CONSOLE_REALTIME_STREAM` and `SEASON_REPUTATION_OBJECTIVES` both default to `false`. The language changes need no setup.
+
+## [2.0.9] - 2026-12-01
+
+### New Features
+
+- **An administrator area**: give one or more Discord roles administrator access with `ADMINISTRATOR_DISCORD_ROLE_IDS` and those members can open `/admin` (by its address; it's not in the menu). Access is re-checked with Discord on every page and action, so taking the role away removes it at once. Anything that changes data first needs a recent sign-in or, once an administrator turns it on, a code from an authenticator app (with ten single-use recovery codes). Set `ADMIN_REQUIRE_TWO_STEP=true` to make the app code mandatory. Every step is in the audit log.
+- **Fix stuck Solaris transfers**: administrators see every unfinished casino deposit or withdrawal on `/admin/transfers` and can settle one whose outcome is unknown as **completed** or **failed** after checking the player's Solaris in the Console, with a required reason. A failed withdrawal's Solaris go back to the wallet. Nothing is sent to the game and a transfer can never be settled twice.
+- **A health overview and fuller metrics**: `/admin/health` shows request rates and errors per page, Console and Redis response times, background jobs and caches at a glance. `/api/metrics` now also reports per-route requests and latency, Console calls, Redis command times and job runs.
+- **Scheduled Redis backups**: set `REDIS_BACKUP_DIR` and the dashboard writes a compressed, checksummed backup of its Redis every day (`REDIS_BACKUP_INTERVAL_HOURS`, keeping `REDIS_BACKUP_RETENTION`, default 14). Sessions, caches and other short-lived data are left out. `npm run redis:backup` creates, lists, verifies and restores backups (a dry run first; it only adds missing keys unless you say `--replace`). Status and files are on `/admin/backups`.
+- **Base listings can expire, be reported and be moderated**: set `MARKETPLACE_LISTING_DAYS` and listings leave the catalogue that many days after they were published or renewed; owners get an inbox reminder a week before and **Renew listing** puts it back. Any member can **Report listing**, which opens a moderator case, and moderators and administrators can **Hide**, **Remove** or **Restore** a listing on `/moderation/marketplace` with a reason the owner sees.
+- **Follow roadmap entries**: **Follow** an entry on `/roadmap` and you get an inbox alert when its status changes, for example to Testing or Released.
+- **The Solaris wallet updates live on every device**: a wager, payout, transfer or top-up now updates the balance in every open casino tab, on any device you're signed in on, within a moment. Only a "something changed" signal is sent; each tab reloads its own balance.
+- **Device notifications**: turn on **Device notifications** in the inbox settings and new inbox alerts appear as system notifications on that phone or computer, even when the dashboard isn't open. It follows your muted categories, cooldowns and quiet hours, says only which category has news (never the details) and stops when that device signs out. The server operator turns it on once with `npm run push:keys`.
+- **Search all of Live Chat and mute across browsers**: **Search all history** finds messages by name or text in everything the dashboard still stores for that map, 50 at a time going further back. Muted senders are now saved on your account, so the list follows you to every browser, and the server leaves them out of history, search and the live feed.
+- **Discord reminders for guild operations, polls and events**: guild leaders turn them on under **Operations → Discord reminders**: up to three reminders before each operation (by DM to everyone signed up, or posted in a channel mentioning them), notices when an operation's time or meeting point changes or it is cancelled, and poll openings and closings. Members registered for a community event get a DM before it starts (`EVENT_REMINDER_MINUTES`, default 60 and 10 minutes). The Arrakis bot sends them; the dashboard never contacts Discord itself.
+- **More varied season plans**: automatic season objectives now remember your last three seasons, so the same kinds come up less often, and targets grow a little when you finished most of last season's plan or shrink when you finished few of them.
+- **Your map marker glides**: your character's marker on the live map now moves smoothly between position readings instead of jumping, and still jumps straight there after a teleport, a world change or when you prefer reduced motion.
+- **Releases are checked before they're installed**: the installer and the automatic updater now confirm, from GitHub's signed build-provenance record, that a release archive was built by this repository's release workflow on `main` before installing it, on top of the checksum check. A release without a matching signed record is refused. Set `AUTO_UPDATE_ATTESTATION=off` only if your server can't reach the GitHub API.
+- **German and French**: pick **Deutsch** or **Français** from the new **Language** menu in the footer. Navigation, menus and the footer are translated, and the dashboard remembers the choice on your account. Without a choice it follows your browser's language. Feature pages are still in English for now.
+
+### Fixes
+
+- **The player activity graph is smooth now**: the "Server rhythm" chart on the portal no longer looks like a spiky barcode. Readings are averaged into 15-minute slots and drawn as a soft curve with a light fill and faint guide lines. The curve never bends above or below the readings it passes through, gaps in collection still show as breaks, and **Peak** still shows the highest single reading.
+
+### Upgrade Notes
+
+- Everything new is off or harmless until you set it up. Optional settings: `ADMINISTRATOR_DISCORD_ROLE_IDS` and `ADMIN_REQUIRE_TWO_STEP` for the admin area, `REDIS_BACKUP_DIR` (plus `REDIS_BACKUP_INTERVAL_HOURS` and `REDIS_BACKUP_RETENTION`) for backups, `MARKETPLACE_LISTING_DAYS` for listing expiry, and `EVENT_REMINDER_MINUTES` for event reminders (`0` turns them off).
+- Device notifications: run `npm run push:keys` once and set the printed `WEB_PUSH_PUBLIC_KEY`, `WEB_PUSH_PRIVATE_KEY` (keep it secret) and `WEB_PUSH_SUBJECT` (a `mailto:` or `https:` contact). `APP_URL` must be the public HTTPS address.
+- Discord reminders need the bot at 2.0.9 or later with `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`) set.
+- Build provenance is checked from this release on (`AUTO_UPDATE_ATTESTATION=check`, the default). The updater and installer need to reach `api.github.com`, which they already do to find releases.
+
+## [2.0.7] - 2026-11-28
+
+### New Features
+
+- **Dashboard links look better in Discord**: posting a link to the dashboard in Discord now shows a proper card instead of the plain preview: the Arrakis Control title and logo, a short description, what you can do (3D live maps, your bases, one workspace) and buttons for **Sign in**, **Open the map** and **What's new**. It uses Discord's new component link previews, and anything that can't show them still gets the normal preview.
+- **Metrics for server operators**: set `METRICS_TOKEN` and point Prometheus (or any scraper) at `/api/metrics` to track the dashboard's memory, uptime, event-loop delay and how well its shared cache is working. It's off until you set the token, needs that token on every request and never includes member data. See `docs/administration/monitoring.md`.
+- **Vote on the roadmap**: signed-in members can now vote for planned and in-progress entries on `/roadmap` (one vote each, click again to take it back), and everyone sees how many votes each entry has, so it's clear what the community wants most. Who voted is never shown.
+- **Install the dashboard as an app**: Chrome, Edge and Android can now install Arrakis Control from the address bar or menu (**Install app** / **Add to Home Screen**), and Safari on iPhone with **Share → Add to Home Screen**. It opens in its own window with the Arrakis icon and has shortcuts to the live map, your inbox and what's new. Nothing is saved for offline use, so it needs a connection like the website does.
+- **Search and mute in Live Chat**: search the loaded messages by name or text, and mute a sender to hide their messages in this browser (unmute any time from **Muted**). Muting only changes what you see: nothing is deleted and other members still see everything.
+- **Your Solaris wallet stays in sync across tabs**: a wager, payout, transfer or top-up in one tab now updates the balance in your other open tabs of the same browser right away, instead of waiting until you switch back to them. Only a "something changed" signal passes between tabs; each tab reloads its own balance from the server. Other devices still update when you open them.
+- **Signed releases you can check**: every release from 2.0.7 carries a signed build-provenance attestation for its archive, manifest and egg, so you can confirm a download came from this repository's release workflow with `gh attestation verify <file> --repo RealXKenny/Arrakis-Control-Dashboard`. The installer and automatic updater keep using the checksum check for now.
+- **Redis Cluster is tested on every change**: the full Redis integration suite now also runs against a six-node Redis Cluster on every pull request and must pass before a release, with the Redis image pinned to an exact version. Cluster deployments get the same coverage as a single Redis server.
+
+### Fixes
+
+- **The console clears on startup again and reads like the bot's**: the dashboard now clears the console and shows the Arrakis Control banner first, exactly like the bot, so a restart starts on a clean screen. Every line has one timestamp, level and coloured category: the dashboard's own lines are no longer wrapped in a second `NEXT` prefix (which doubled the timestamp and split detail lines off), and the Next.js startup banner is folded into a single `STARTUP` line ("Next.js 16.4.6 ready in 312ms"). Anything else Next.js prints still shows, under its own `NEXT` category.
+
+### Upgrade Notes
+
+- The Discord card needs `APP_URL` set to the dashboard's public address (it already is if sign-in works); without it Discord shows the normal preview. Discord keeps a preview for about 30 minutes, so a link posted before the update may show the old preview until then.
+- Optional: set `METRICS_TOKEN` (at least 32 random characters) to turn on `/api/metrics`.
+- Nothing to set up. Like the bot, the console is only cleared in a terminal or a Pterodactyl container, never when output is redirected or `NO_COLOR` / `LOG_COLOR=never` is set. Update lines printed before the restart are cleared with it.
+
+## [2.0.6] - 2026-11-28
+
+### New Features
+
+- **See where you're signed in**: a new **Signed-in devices** page (Personal → Privacy, and in the account menu) lists every browser and app signed in to your account, with a rough name like "Firefox on Windows", when it signed in and when it was last used. **Sign out** ends one device you don't recognise, and **Sign out everywhere** (type `SIGN OUT EVERYWHERE` to confirm) ends every sign-in at once, including the one you're on. Only that rough device name and the times are kept: no IP address or location.
+- **Progression in your personal data**: the **Personal data** page now includes your progression planner (goals, research and recipe lists, skill builds, journey pins, checklist and notebook) and your observation journal, so you can export them with the rest of your data or erase them. Both belong to your currently linked character; if no character is linked, or the link can't be confirmed right now, they show as unavailable and nothing is read or changed.
+
+### Upgrade Notes
+
+- Nothing to set up. Sign-ins made before 2.0.6 show in the device list once they're used again; **Sign out everywhere** ends them too.
+
+## [2.0.5] - 2026-11-27
+
+### New Features
+
+- **Weekly Solaris leaderboard with prizes**: a new **This week** tab on `/solaris` ranks characters by how much Solaris they earned since Monday 00:00 UTC, so everyone has a fresh shot every week. It runs by itself: the board is recorded every few minutes, the week closes automatically and last week's winners are shown. Set `SOLARIS_WEEKLY_PRIZES` (for example `500000,250000,100000`) to pay prizes to the top places; winners collect theirs on the page with **Collect prize** while logged out of the game, using the same checked Solaris payment as the casino (never paid twice, never resent when the game doesn't confirm it). Prizes are off until you set the amounts.
+- **Banked Solari on the Solaris leaderboard**: a character's total is now their banked Solari Credit (the Character page's "Personal reserves") plus the Solaris coins they carry, and the table shows bank, coins and total.
+
+### Fixes
+
+- **Proximity chat is picked up the way the game sends it**: the game redirects proximity chat to `chat.proximity`, and the Chat Bridge now taps the broker's `chat.intercept` feed through a private headers exchange that only lets copies headed for `chat.proximity` through, so whispers, guild and party chat never reach the dashboard. Proximity chat shows under a new listen-only **Proximity (nearby)** destination in Live Chat, each message is stored once, and the speaker comes from the broker-authenticated user. Turn it on with `CHAT_PROXIMITY_ENABLED=true`.
+- **The Solaris leaderboard showed 0 characters**: it looked for a `player_id` in the Console's player list, but the Console names the character id `actor_id`, so every character was skipped and an empty board was cached. It reads the right id now, and a player list without usable ids is rejected instead of being cached as an empty board.
+- **A stale Solaris board now refreshes when you open the page**, and the page checks back every minute until the new numbers arrive, instead of sitting on an old reading.
+
+### Upgrade Notes
+
+- **Proximity chat needs new RabbitMQ permissions**: the chat user needs configure, write and read on `arrakis-chat-filter-.*` and read on `chat.intercept`. The command is under "Proximity chat" in `docs/features/live-chat.md`. Without it, map chat keeps working and the bridge logs which step was refused.
+- Optional: set `SOLARIS_WEEKLY_PRIZES` to turn on weekly prizes. Paying prizes needs the Console API key to have write access to players and an HTTPS Console address, like season reward delivery. The first week starts counting as soon as 2.0.5 runs.
+
+## [2.0.4] - 2026-11-27
+
+### New Features
+
+- **Proximity chat in Live Chat**: set `CHAT_PROXIMITY_ENABLED=true` and nearby game chat heard on your chat servers shows in Live Chat with a Proximity badge. It is read-only and off by default; whispers, guild and party chat are never shown. Whether your game sends proximity chat through RabbitMQ still needs a live check (the bot's chat bridge logs which chat types it sees).
+
+### Fixes
+
+- **The dashboard's 2.0.3 changelog was never posted in Discord**: the bot posts dashboard releases from the dashboard's published changelog (`docs/changelog/dashboard.md`), and 2.0.3 was left out of it. It is added now, so the bot posts the 2.0.3 notes once this version is running, and a test makes sure every release carries its own notes.
+- **Updates no longer get stuck waiting for a ready line**: the update supervisor waited forever for a new version's ready line. A dashboard that went from 2.0.1 to 2.0.2 (which never printed it) kept running but stopped checking for updates. A version that has not printed its ready line after twice `AUTO_UPDATE_HEALTH_SECONDS` is now rolled back. The updater is shared with the bot.
+
+### Upgrade Notes
+
+- A dashboard that updated from 2.0.1 to 2.0.2 may still be waiting on that ready line and not updating. Restart the dashboard server once: it returns to 2.0.1 and then installs the newest release.
+
+## [2.0.3] - 2026-11-27
+
+### New Features
+
+- **Solaris leaderboard** (`/solaris`, under Community next to the dungeon leaderboard): characters ranked by the Solaris they hold, with headline numbers (characters ranked, Solaris on hand, wealthiest, median), a name search and your own rank. Balances come from the Console's player routes in one refresh every 10 minutes shared through the Redis cache, never one per viewer, and only character names and balances reach the browser. Balances that could not be read are left out and counted instead of shown as zero.
+- **Unwrapped** (`/unwrapped`, under Community): the year in review as swipeable cards, one set for the server (releases shipped, biggest release, dungeon runs and the fastest clear, Solaris held, roadmap items released) and one for you (your dungeon records and server records, your Solaris rank and, if your progression journal is tracking, the levels and experience you gained). It only uses data the dashboard already keeps: a card with nothing behind it is left out instead of shown as zero, and all-time or right-now figures say so on the card.
+
+### Fixes
+
+- **Updates no longer stop on `package-lock.json`**: npm rewrites the lockfile by itself (for example during an egg reinstall), and the updater called that a local change and refused to update. The updater, shared with the bot, now always replaces `package-lock.json` and `npm-shrinkwrap.json` with the release's copy. Files you edited are still protected as before.
+- **Startup is detected**: the dashboard never printed the `Arrakis Control Dashboard is listening` line that the update supervisor's health check and the Pterodactyl egg wait for, so the panel could stay on "Starting" and an installed update was never confirmed as healthy. The launcher's ready line now says exactly that.
+- **Every console line keeps the shared layout**: Next.js' own startup lines and the launcher's messages (including `.env` migration notes) are printed in the same style under `NEXT` and `STARTUP`, a message longer than the console (120 columns inside Pterodactyl) continues on indented lines under its own scope instead of wrapping under the timestamp, and scopes longer than the 12-character column print a short name.
+
+### Upgrade Notes
+
+- A server stuck on 2.0.1 with `Conflict: package-lock.json` still runs the old updater. Delete `package-lock.json` in the panel's File Manager and restart once; the update then installs the newest release.
+
+## [2.0.2] - 2026-11-27
+
+### New Features
+
+- **Instant updates**: the dashboard and the bot can now install a new release within about 30 seconds of it being published, instead of waiting for the next scheduled check. Add a GitHub webhook for release events to both repositories, pointing at `/api/v2/updates/github` and signed with `UPDATE_WEBHOOK_SECRET`; the dashboard checks the signature and keeps a note of the new version, and the update supervisors of the dashboard and the bot (`AUTO_UPDATE_SIGNAL_URL`) look at it every `AUTO_UPDATE_SIGNAL_SECONDS`. The note only starts a check early: the release is still fetched from GitHub and verified file by file, and the channel, pin, maintenance window, skipped versions and rollback all still apply. The scheduled check stays on as a fallback.
+- **Dungeon leaderboard highlights**: a row of headline numbers (dungeons with a record, runs counted, fastest clear, most run) and the characters holding the most server records.
+- **Party size filter** on the records and personal tabs: solo, duo or group (3+).
+- **Gap to the server record**: recent runs and personal bests show a "Server record" badge or how far behind the record they are, and the personal tab counts the server records you hold.
+
+### Fixes
+
+- **Moving a 2.0.0 server to automatic updates**: a 2.0.0 install has no updater, and its `package.json` lacks the release settings the updater reads, so it could never update itself. Reinstalling such a server from the panel now adds only the verified updater files and `.arrakis/bootstrap.json` (the release settings), changes no existing file, and prints the startup command to set. The updater then installs the newest release at the next start, keeping `.env`, certificates and your own files.
+
+### Upgrade Notes
+
+- On a server still running 2.0.0: back up Redis, import the new egg, choose **Reinstall Server**, then set the startup command under **Admin → Servers → Startup** to `cd /home/container && exec node scripts/deployment/updater/supervisor.mjs` and restart. Importing an egg does not change the startup command of an existing server. Steps are in `docs/deployment/automatic-updates.md`.
+- Servers already on 2.0.1 with the updater update by themselves.
+- To turn on instant updates, set `UPDATE_WEBHOOK_SECRET` (32 characters or more) on the dashboard, add a webhook to both GitHub repositories with the payload URL `https://<your dashboard>/api/v2/updates/github`, content type `application/json`, the same secret and only the **Releases** event, then set `AUTO_UPDATE_SIGNAL_URL=https://<your dashboard>/api/v2/updates/signal` on the bot. Without these, updates keep their usual schedule. Steps are in `docs/deployment/automatic-updates.md`.
+
+## [2.0.1] - 2026-11-26
+
+### New Features
+
+- **Dungeon leaderboard** (`/dungeons`, under Community): the fastest run for every dungeon and difficulty, recent runs with dungeon and difficulty filters and paging, and your own personal bests from your linked character. It reads only the Console's documented `/api/dungeons/leaderboard` and `/api/dungeons/runs` endpoints, shows when the data was last updated, refreshes automatically while the page is visible, and keeps the last good reading with a clear "Cached" label when the Console is unreachable. Party members who deleted their character stay unnamed.
+- **Public roadmap** (`/roadmap`): planned, in-progress, testing and released work from both Arrakis Control repositories. Only issues carrying the `roadmap` label appear; anything labelled security, private, internal, confidential or embargoed never does, pull requests are excluded, and a target version or due date is shown only when a maintainer set one on the issue's milestone.
+- **Automatic updates for Pterodactyl**: the egg now starts an update supervisor that installs verified releases at startup and on a schedule (stable or prerelease channel, version pin, interval, optional UTC maintenance window, optional read-only token). Every file is checked against the release's checksum, GitHub's digest and a new per-file manifest; the release is built in a staging folder before the dashboard is stopped; any file you changed or added is never overwritten, and a version that does not start is rolled back and skipped.
+
+### Improvements
+
+- A central Redis cache now backs Console reads shared by every viewer (map layers, online count, player totals, restart history, item catalog, hub points of interest, dungeon records and the roadmap): one upstream request per refresh no matter how many people are watching, background refresh of stale data, last-known-good readings during outages, distributed refresh locks across instances, versioned and validated entries, and Redis Cluster support. Security-sensitive operations never use cached data. See `docs/architecture/caching.md`.
+- Dune Console reads now have a configurable timeout (`DUNE_API_TIMEOUT_MS`, 20 seconds by default; the status probe stays at most 10 seconds), up to two jittered retries that honour `Retry-After`, and a circuit breaker that fails fast during an outage. Writes are never retried.
+- The `Provider network failure … /api/server/status duration ms=5001` warning is gone: individual recoverable failures are logged at DEBUG, a sustained outage produces one warning (plus a short summary at most every ten minutes) and recovery one info line. Failed writes are still warned about.
+- Pages that refresh in the background pause while the tab is hidden and no longer refetch data the server already rendered.
+- The Pterodactyl egg now offers every application setting (live chat, RabbitMQ TLS, casino, Poker Activity, event reviewers, Console timeout, dungeon and roadmap settings) and hides RabbitMQ and GitHub credentials from panel users. Tests keep the egg, `.env.example` and the environment schema in sync.
+
+- Redis connection problems are now logged with their reason, such as `ECONNREFUSED`, `ETIMEDOUT` or `WRONGPASS`: one warning when the connection drops and one info line when it recovers, instead of silence. Warnings like "Community event announcements are temporarily unavailable" and "Population sample unavailable" now include that reason too. Connection strings are scrubbed from these messages.
+- Starting the dashboard before a production build exists now stops with a clear message to run `npm run build` (or rebuild the Pterodactyl server) instead of a Next.js error.
+- Dependency updates: Next.js 16.4.6, React 19.3.1, amqplib 2.4.2, and patch releases of Vitest, Playwright, Tailwind CSS, Prettier and the Next.js ESLint config.
+- Code cleanup with no change in behaviour: removed unused code (an old Discord sign-in exchange, unused vehicle, market and base helpers, and test-only hooks nothing called), stopped exporting values only used in their own file, and dropped two unused packages, `@fontsource/jetbrains-mono` (the font is bundled locally) and `@types/amqplib` (amqplib ships its own types).
+- Background timers and event listeners no longer hand promises to callbacks that ignore them, and the release workflow starts only for CI runs on `main`, so pushes to pull requests and release branches no longer create a skipped release run.
+
+### Fixes
+
+- Automatic seasons now sort each member's generated objectives into the category the game tracks them in: XP and level goals under Levels, story under Story, contracts under Side quests, codex entries under Exploration, and other journey goals under Achievements. Before, all 100 sat under Achievements and the other cards read "0/0 No objectives configured". Categories a season does not use are hidden; Faction stays hidden because faction reputation is not verified game evidence.
+- Season progress sync no longer stops for good with an `Unexpected token '<'` JSON error when a proxy or restarting server answers with a web page, a timeout or a rate limit. It explains what happened, shows the HTTP status, and retries automatically after 30 seconds, then 1, 2 and up to 5 minutes. Definite refusals, such as a missing linked character, still stop with their reason.
+- Guild logos that are missing or fail to load now fall back to the guild's initials on the guild page and in the guild directory, even when the image failed before the page finished loading, instead of showing a broken image.
+
+### Upgrade Notes
+
+- Pterodactyl servers created from an older egg keep starting the dashboard directly. To get automatic updates, import the new egg (or change the startup command to `node scripts/deployment/updater/supervisor.mjs`) as described in `docs/deployment/automatic-updates.md`. **Reinstall** no longer overwrites an existing installation.
+- New optional settings: `DUNE_API_TIMEOUT_MS`, `DUNGEON_LEADERBOARD_REFRESH_SECONDS`, `ROADMAP_REPOSITORIES`, `ROADMAP_LABEL`, `ROADMAP_REFRESH_SECONDS`, `ROADMAP_GITHUB_TOKEN` and the `AUTO_UPDATE_*` settings. All have safe defaults.
+
+## [2.0.0] - 2026-11-25
+
+### New Features
+
+- Arrakis Hold'em: optional play-money Texas Hold'em that members open as a Discord Activity, launched from Discord or the bot's `/poker` command. Up to four players per lobby, with optional AI players for anyone who cannot find a second person. Chips are never Solaris. Off unless `POKER_ACTIVITY_ENABLED=true`.
+- Separate Arrakeen and Harko Village pages show game map images with approximate linked-character markers.
+- Arrakeen includes filterable, approximately aligned community location, service and contract markers with a keyboard-accessible list.
+- Arrakeen uses category-specific map marker icons from the supplied atlas.
+- Arrakeen and Harko Village maps can be dragged to pan and zoomed with the buttons or mouse wheel, like Hagga Basin.
+
+- Harko Village now shows the Console's points of interest (vendors, CHOAM Exchange, Bank, Imperial Consulate, house representatives) as map markers and can place the linked character.
+- Arrakeen community markers are re-aligned against the in-game map icons and measured positions, cutting the typical offset from about 8 m to about 4 m.
+- Live maps can use a fresh, unambiguous inferred agent position for the linked character, falling back to Console positions when realtime data is unavailable.
+- The portal's server rhythm panel can show seven days of observed aggregate population by local weekday and hour, including sample counts and missing-data states.
+- Service status shows the active Console restart queue with server-adjusted countdowns and an explicit unavailable state. Daily and IP-change restart schedules are not included in that queue.
+- Service status shows recent Console restart records when available, without treating restarts as confirmed incidents or inventing causes.
+- Members with a separately configured backup-viewer role can see sanitized scheduled-system-backup status and database/system inventories. Archive presence is not proof of success or restore rehearsal; per-archive results and restore-rehearsal evidence remain unavailable.
+- Service status includes an optional read-only report across 13 server, restart, population and backup capabilities, with permission, unsupported, outage and rate-limit states plus process-local stale last-success timestamps.
+- A community calendar brings scheduled published events, verified personal guild signups and active queued restarts together in local-time agenda, week and month views; missing sources remain visible.
+- Service status records seven days of sanitized health observations and separates observed degradation, outages and recovery from confirmed restart history. The actionable inbox adds scheduled-event and queued-restart categories with per-account notification controls.
+- Community events support private registration and cancellation with bounded attendee seats and waiting lists, atomic last-seat protection and automatic promotion, plus own-status calendar and inbox context.
+- Event galleries accept owner-managed evidence submissions with validated images, permission-aware review, and separately confirmed judging results under a dedicated event-reviewer Discord role.
+- Player assistance adds categorized help requests, volunteer availability and atomic matching, full assignment lifecycles, private participant chat, abuse reporting and active-assignment inbox alerts.
+- A least-privilege moderator workspace reviews direct player reports and assistance-abuse evidence snapshots with assignment, filtering/search, decisions, closure, bounded history and fresh moderator-role verification.
+- Navigation reorganized: the More menu is gone. Everything now sits in the top row as categories (Assets, Bases, Guilds, Casino, Community and Personal), and every dropdown uses the same Bases-style panel with an introduction card and titled groups. Narrower desktop widths place the row on its own line instead of hiding destinations.
+- Fleet tools on Vehicles: a maintenance inbox ranked by fuel and weakest component, private nicknames and tags, side-by-side component comparison, a trip cargo planner and a last-observed vehicle locator, all from permission-checked readings with unknowns kept explicit.
+- Expeditions page: private map bookmarks, saved routes with straight-line planning estimates, a scouting journal, a Deep Desert departure checklist using the reported Coriolis cycle, and opt-in expiring rescue request cards shared by unlisted member links.
+- Base upkeep tools at `/upkeep`: a base-care inbox with your own water and generator alert levels, observed water-usage charts with visible gaps, per-base stockpile minimums, private container aliases and zones, inspection checklists, recurring maintenance reminders, a private blueprint revision library with comparisons, and relocation checklists. Unknown readings stay unknown and nothing performs a game action.
+- Universal item finder searches your authorized backpack, base containers and vehicle cargo with permission checks, and private pinned item counters track the stacks you care about.
+- Storage adds a private equipment planner: saved harvesting, combat, building and exploration loadouts with readiness checks and resupply checklists, side-by-side gear comparison, a wear watchlist with your own thresholds, reusable inventory filters, storage suggestions from your container labels and verified free slots, and observed inventory-change history from snapshots you record.
+- A private market planner adds grade-specific watchlists with price alerts and cooldowns, observed price charts, a shopping basket with listed-cost and shortfall estimates, project shopping lists compared with your storage, a budget check against your read-only Solaris balance, saved filters and recent searches, player-versus-broker prices, and completed-order activity and ownership-verified sales where the Console records them.
+- Customizable portal widgets with a compact personal view, saved activity views for different activities, and a Console-default theme with 66 additional themes and a custom color studio.
+- Unified actionable inbox for asset needs, supply follow-ups and operation briefings, with per-feature notification preferences, quiet hours, cooldowns and snooze controls.
+- A private progression planner for your linked character: goals pinned to the portal, faction and Solari savings targets, skill builds compared with verified ranks, research and recipe checklists, pinned journey objectives, an opt-in observation journal, a notebook and a return-to-game briefing.
+- Private personal tasks and goals linked to items, vehicles, bases and projects, and a privacy center for voluntary profile, location, crafting and supply sharing with revocable links.
+- Mobile field quick actions, an authorized keyboard command palette (Ctrl or Command + K), and freshness and outage indicators with explicit last-success timestamps on monitoring panels.
+- Personal data export and erasure controls for dashboard-owned notes, plans and retained snapshots.
+- Guild projects and crafting: leader-defined construction budgets with milestones and responsible members, one-click shortage resource requests without duplicates, opt-in shared stockpiles with planning-only reservations, procurement assignments, a reviewed contribution journal with correction history, separate observed-estimate/manual/delivered cost summaries, an opt-in crafting directory and commission queue with requester-confirmed handover receipts.
+- Private guild collaboration tools: noticeboard, operations planner with role sign-ups, resource requests with delivery tracking, shared base directory, recruit onboarding and guild polls with verified-character voting.
+- Guild operations gain waitlists with explicit seat invitations, self-reported readiness cards, role-specific briefings, private waypoints linked to the live map, convoy plans and after-action reports with screenshots and reviewed follow-up tasks. A new Logistics tab adds recurring operation templates, a timezone-aware availability board, fleet dispatch bookings for owner-published vehicles with conflict checks, and Landsraad campaign targets linked to the objectives the server reports.
+- Community seasons offer a 100-level reward track, server-verified progression and permanent profile cosmetics.
+- Automatic seasons now use deterministic personal plans built from an immutable enrollment baseline. Objectives are based only on verified game data, never repeat or reroll, never complete instantly from existing progress, and report limitations instead of promising impossible completion. Level-200 characters receive journey objectives only.
+- Eight rotating seasonal themes drive season names, subtitles, descriptions and reward focus without repeating inside a cycle.
+- Catalog-backed reward economy: every one of the 100 levels carries a reward bundle of items, Solaris and House Credits generated from the Console item catalog within per-level, per-season and currency budgets. Developer, quest, entitlement-controlled and unclassified items are excluded and unsafe plans are rejected before publication.
+- Manual **Claim Reward** and **Claim All Available** deliver rewards directly with no administrator approval: server-side level, ownership, character-binding and offline checks, durable component-level claim records, a persisted send marker before every game call, exact balance and receipt verification, and no resend of uncertain or interrupted deliveries. Claims remain open after a season ends.
+
+- Simplified Console configuration: `DUNE_API_URL` and `DUNE_API_KEY` replace `CONSOLE_URL`, `CONSOLE_API_KEY` and `ADMIN_CONSOLE_API_KEY`, and `ADAPTER_TOKEN` is renamed `DUNE_ADAPTER_TOKEN` for the Console's Discord adapter, which accepts only its own token. Dashboard authorization, privileged HTTPS/loopback transport and the retired-setting startup error are unchanged in intent. Season automation and delivery toggles were removed.
+
+- Added illustrated objective categories, completion summaries and filtering inspired by Icehunter/dune-admin, with preserved MIT attribution and original vector artwork.
+
+- Private guild polls: leader-published single-choice questions, local closing times, current-character voting, vote changes/withdrawals, aggregate results and early closure. Immutable published choices, atomic revisions, commit-time deadlines, bounded retention and disband cleanup protect voting without exposing voter identities in member views.
+
+- Recruit onboarding: private guild welcome guides, rules acknowledgments, useful locations, mentor assignments and per-character checklist progress. Verified leaders review progress; changed rules/items require fresh acknowledgment/completion, with bounded storage, revision protection, retained drafts and disband cleanup.
+
+- Shared guild base directory: members can search private locations and filter by map, purpose and archive status; verified leaders maintain contact details, access instructions and notes. Bounded storage, revision conflicts, retained drafts and disband cleanup protect coordination without changing in-game permissions or publishing blueprints.
+
+- Guild resource requests: members can request materials, pledge exact quantities and report deliveries; requesters or leaders confirm receipt separately. Private views, partial-delivery tracking, quotas, revision conflicts and retained drafts protect coordination without moving items or currency automatically.
+
+- Guild operations planner: leaders can schedule runs with meeting points and role capacities, while members can join, switch roles or withdraw before the start. Local-time schedules, private team lists, conflict protection, draft preservation and leader cancellation/completion controls keep guild plans organized.
+
+- Guild noticeboard: current members can read a private daily message, priorities and pinned announcements on My guild. Freshly verified leaders can create, edit and remove posts, with conflict protection and drafts preserved after failed saves.
+
+- New Service status page embeds the HetrixTools hosting availability report with automatic sizing and a direct-report fallback. It requires sign-in.
+- New Community events page brings competitions, prize pools, schedules, entry instructions and rules together. Members can filter upcoming, current and past events; dates display in their own timezone.
+- The first Base Building Competition offers 500,000 Solaris coins and a couple of new in-game items. Dates, specific item prizes and entry or judging details remain to be announced; prize listings do not award currency or items automatically.
+- Arrakis Control has been rebuilt from the ground up as version 2 with a new "Modern Dune" look: deep obsidian backgrounds, muted desert-sand panels, Spice Melange amber for actions and active states, sharp corners and flat, hard shadows.
+- New landing page with a custom dune-ridge identity, a responsive hero, feature illustrations and dedicated sections for players, communities and server operators. The header has a circular V2 badge; the simplified footer shows the brand and Funcom disclaimer without a version badge.
+- New Market grid: a strict 5 × 5 board with 25 listings per page, search, sorting and a My listings filter. The old intelligence and buyback modules have been removed.
+- New Vehicles page: the Owned / Shared switcher only appears when you have both, and disappears entirely when you have no access. Container vehicles (BP_ContainerVehicle) show cargo capacity and no longer show a fuel bar.
+- New Base Marketplace: upload your own base layouts (JSON up to 2 MiB) with a title, description and required front picture, then browse, search and filter what the community has shared by map. Each base has a detail page with its pieces, a layout download and Import to my character. Owners can change the picture without changing the listing's position, or remove their listings.
+- New Holdings page with runtime, water and storage gauges for every owned and shared base, blueprint download and a full-screen 3D preview.
+- New Storage page: search your inventory, filter by container and switch between a grid and a list.
+- New Overview page with live field conditions for Hagga Basin and the Deep Desert, the Coriolis countdown, exchange totals, a 24-hour server population chart and the Landsraad balance of power.
+- New Character page with vitals, faction standing, specializations, journey progress and equipped gear.
+- Guilds and My Guild have been rebuilt: browse recruiting guilds, apply with the guild's own questions, chat privately with reviewers, manage your roster and ranks, edit joining requirements, upload a logo and review applications. Application questions support short text, paragraphs, dropdowns, timezones, checkboxes and decimal-number answers.
+- The Live Map now has its own page for Hagga Basin and the Deep Desert, with 2D and 3D views, searchable markers, bases, vehicles, and an optional realtime layer for online players and world objects. A 2D fallback remains available when WebGL2 is unavailable.
+- Optional automatic announcement of each newly deployed release, sent once even when several servers start together.
+- New public Changelog page that the announcement buttons link to, plus machine-readable release snapshots at `/api/v2/changelog` and the latest-release endpoint. Dashboard announcements link directly to that published release history.
+- You can now sign in with your email and a password as well as with Discord. Choose a password after your first Discord sign-in. Sessions stay open for 30 days.
+- Times are now shown in your own timezone and language, for example `Nov 7, 2026, 11:19 PM EST`, with daylight saving handled for you. Hover a time to see the full local and UTC readings. This covers the Overview "Last reading", base publish dates, guild chat and application times. Countdowns such as the Coriolis cycle and the Landsraad term still count down as durations.
+- The Changelog page and the release announcements understand the grouped Patch Notes format (New Features, Improvements, Fixes and so on).
+- Optional Live Chat connects the dashboard to Dune: Awakening through the existing bot-compatible game chat protocol. Choose a configured destination, read incoming player messages and send messages from your authenticated dashboard account without refreshing the page.
+- Live Chat combines game, dashboard and verified Discord-relay messages in one chronological conversation. Discord relays show the relayed sender's name and a Discord-blue badge; genuine player messages keep the Game badge, even when their text imitates a Discord prefix.
+- Chat history is stored in Redis Streams, with 50-message initial pages, older-message pagination, and configurable defaults of seven days and 10,000 messages per destination. Redis Pub/Sub and authenticated Server-Sent Events provide live updates and missed-message recovery.
+- The standard Node.js/Pterodactyl launcher automatically starts and supervises the Chat Bridge when chat is enabled. Incoming game messages are consumed before anyone opens Live Chat, and the worker exposes local health, readiness and non-content metrics endpoints.
+- RabbitMQ TLS accepts complete PEM certificates directly in `.env`, including multiline values and escaped newlines. Optional client certificates and private keys support mutual TLS; existing certificate-file settings remain supported.
+- Discord profile pictures are now stored as image bytes in Redis and served through authenticated dashboard URLs across navigation, profiles and chat. Browsers no longer load pictures from Discord's CDN; missing pictures are fetched by the server and saved before being served.
+- The Solaris Exchange adds a Dune-themed casino lobby, wallet, round history, fairness tools, rules. Its six game modules are The Emperor's Hand (Blackjack), The Spice Wheel (Roulette), Fate of Arrakis (Dice), Spice Harvest (Mines), Ornithopter Run (Crash) and The Great Houses (Coin Flip).
+- Casino wagers use real in-game Solaris through a Redis-backed wallet, with exact-integer balances, reserved wagers, idempotent settlement, committed server seeds and configurable wager and payout ceilings. Deposits, withdrawals and wagering remain disabled by default; live money movement requires deployment-specific verification before enabling it.
+
+### Community Contributions
+
+- The appearance studio includes 66 theme choices from PR #298, with its upstream MIT credit and separate swatch-data terms preserved.
+- Illustrated season objective categories and vector artwork were inspired by Icehunter/dune-admin and retain the upstream MIT attribution.
+- Restart, health and backup integrations use Red-Blink's Dune Console API documentation and structured response contracts; unsupported evidence remains explicitly unavailable.
+
+### Improvements
+
+- Live maps have separate navigation destinations and a legend that follows the layers present in each reading.
+- `npm run env:migrate` updates an existing `.env` automatically: it renames replaced variables, removes retired ones, appends new ones as commented placeholders, keeps a timestamped backup and never prints values. It also runs before `npm run dev` and `npm start`.
+- Console configuration simplified to `DUNE_API_URL`, `DUNE_API_KEY` and `DUNE_ADAPTER_TOKEN`, replacing `CONSOLE_URL`, `CONSOLE_API_KEY`, `ADMIN_CONSOLE_API_KEY` and `ADAPTER_TOKEN`. Production refuses to start on the retired names without replacements. The Pterodactyl egg exposes the new variables as hidden secrets.
+- Console-style desktop and mobile polish with shared button, card, menu and control helpers used across seasons and personalization.
+- Redis integration and Cluster recovery coverage expanded, including baseline, claim and delivery records on real standalone and six-node Cluster targets.
+- All coding-agent guidance now lives in one `AGENTS.md`; the per-tool rule folders and companion files were removed.
+- Component, accessibility and responsive coverage expanded across Chromium, Safari, iPhone and Android projects.
+
+- Redis Cluster verification runs on V2 pushes using three masters and three replicas, retaining test logs and final topology. Expanded real-Redis coverage exercises transfer concurrency, uncertainty/reconciliation, multi-page recovery and interrupted round settlement after reconnecting. Cluster pool connections no longer inherit a standalone database selection, and pool shutdown now closes every connection.
+
+- Final release-audit coverage checks 25 member routes at six desktop/tablet/mobile widths, WCAG 2.0/2.1/2.2 AA automation, keyboard navigation and reduced motion. Improved small-screen base upload and fairness forms, readable secondary text, loading announcements and unavailable gauge semantics. Added sanitized production-build screenshots for the landing page, overview, casino, Blackjack, sound settings and navigation.
+
+- Signed-in visitors now see Open dashboard actions instead of Discord sign-in prompts. Signed-out topbars show only the brand and Sign in, including mobile.
+- Discord release and progress announcements now use the main bot token and Components V2 containers instead of webhooks. Published community events announce automatically, update their existing posts, and report pending or uncertain outcomes accurately.
+- Large changelog announcements split complete notes and categories across numbered Discord messages instead of silently clipping the release. Oversized individual notes continue across parts, announcements exceeding the 50-message limit are rejected before sending.
+- Event announcements recover known failures through a non-overlapping background scan. Unpublishing replaces an existing announcement with a withdrawn notice without exposing private draft changes; event saves remain separate from Discord delivery outcomes.
+- Shared Discord announcement tracking uses Redis leases and persisted send intent. Unchanged messages are not reposted, rate limits back off, and an uncertain first creation is not blindly retried after a timeout or restart.
+- Console logs now use aligned severity and service columns, distinct Redis and Chat Bridge colors, and readable metadata rows instead of inline JSON. Audit console entries share that style, with clear sign-in/sign-out messages, colored outcomes and correlation IDs. Secret filtering and structured Redis audit records are preserved; console log shippers must adapt to the readable format.
+- Chat Bridge status is now one concise line: idle connections say they are waiting for messages; active summaries show received and saved totals, with exceptional counters only when present. Identical summaries stay quiet, outages and backpressure produce warnings, and full diagnostics remain available at DEBUG and the metrics endpoint.
+- Repeated Redis pool connection setup is now DEBUG-only, keeping routine startup output shorter. Setting `NO_COLOR` disables ANSI colors, and redirected startup output is no longer cleared like an interactive terminal.
+- The public Changelog now has a wider release journal, category cards, counts, search across all notes, category filters and expandable previews. Inline code and emphasis remain safely rendered as text-based React elements.
+- Existing signed-in sessions now fetch missing Discord server nicknames automatically, without signing out. Failed optional profile refreshes back off for five minutes; normal authorization checks and session revocation remain enforced.
+- The landing page now uses local dashboard, map and guild illustrations instead of presenting sample telemetry as live data. Feature descriptions link to their dashboard pages, and the hero and closing actions follow the current session.
+- Pages are now rendered on the server and shared data is cached briefly, so many members opening the same page cost one request to the game server instead of many.
+- Read limits protect the dashboard: 120 reads per minute per connection and 2,400 per minute overall (adjustable with `API_GLOBAL_READ_LIMIT`).
+- Prices, stock and other very large numbers are kept exact and formatted only when they are shown.
+- Search, sorting, filters and paging on the Market, Base Marketplace and Storage pages live in the address bar, so every view can be bookmarked and shared.
+- Better accessibility: a skip-to-content link, keyboard-friendly navigation, readable gauge values for screen readers and every animation switched off when your system asks for reduced motion.
+- Redis now uses ioredis and can run on a Redis Cluster by setting `REDIS_CLUSTER_NODES`. All multi-key storage operations use hash-tagged keys so they work on a cluster.
+- Link previews for the dashboard now come from the page metadata, using your public `APP_URL`.
+- Release notes use the new Patch Notes format, and the release workflow publishes the section that matches the package version.
+- Signed-in pages now use up to 1,600 pixels of width instead of a narrow centred column, and the Overview is a responsive grid: spice conditions and your character, the four summary cards, then server population and the Landsraad. Summary numbers line up in columns and small labels were enlarged for readability.
+- The spice conditions card now shows the Coriolis countdown and the last reading as two clear figures, and the Server rhythm card says in words when nobody was online instead of drawing a flat line.
+- The footer is now just the Arrakis Control mark and "Fan-made. Not affiliated with Funcom." with no links.
+- The code is now organised by feature (`src/features/…`) with shared pieces in `src/components`, `src/server` and `src/lib`, and automated tests enforce the layout, the browser/server boundary and the root-file list. The guides for this are in `docs/architecture/`.
+- Many more automated tests now cover the market, vehicles, sign-in, client addresses, Redis Cluster behaviour and session re-checks.
+- Live Chat uses a responsive message layout with your messages on the left and other senders on the right. Dashboard account IDs determine dashboard authorship. Game, Discord-relay and legacy messages are grouped visually using your linked character name and Discord username, display name or server nickname; name matches affect presentation only and never authorize account operations. Profile photos, source badges, date separators, timestamps and a clearer composer make conversations easier to follow on desktop and mobile.
+- Chat keeps your place when older history is loaded, offers a jump to new messages when you have scrolled up, and bounds the messages retained by a long-running browser tab. Destination switches discard stale history, sends and subscriptions from the previous destination.
+- Public chat publication status now reads `Sent`, `Sending`, `Not sent` or `Unconfirmed`, with infrastructure names kept out of the page. Sent means the submission was accepted; it does not claim that the game displayed it.
+- Confirmed chat publish failures receive up to three total attempts with short delays and one stable message ID. After the final failure, the message leaves the shared conversation and appears only to its sender in a private `Not sent` notice with a `Dismiss message` button.
+- RabbitMQ publisher connections and channels are reused. Broker and worker recovery use bounded backoff, restore consumer bindings after reconnecting, and shut down with the dashboard on SIGINT or SIGTERM.
+- The dashboard consumer uses its own broker-generated exclusive queue, matching the existing game broker's permissions without competing with the Discord bot or requiring named dead-letter exchanges. Queue count, message age, prefetch and processing retries are bounded.
+- Discord avatar storage uses a Cluster-compatible, bounded cache of up to 512 images, least-recently-used eviction and a 30-day inactivity expiry. Retained images remain available during Discord outages, and avatar hash changes select a new image automatically after account re-verification.
+- Marketplace ownership now supports HMAC-based owner keys, with a migration tool for older listings. Publishing, deletion, storage accounting and quota checks are atomic in Redis.
+- Full-screen base previews and map models share their building catalogue, terrain and native transforms, including material layers and pentashield coverage. Rendering is limited to nearby models, with disposal when views or selections change.
+- Documentation is consolidated under `docs/`, covering setup, configuration, features, APIs, integrations, security, operations, migration and troubleshooting. Repository inventories, placement rules and AI-tool adapters share one authoritative project contract.
+- GitHub Actions now validates quality, documentation, assistant configuration, workflow security and dependencies. Browser verification runs across four CI shards, production smoke runs alongside it, and separate disposable Redis suites cover standalone and Cluster behaviour.
+- Release automation requires successful CI for a stable version already on `main`. It publishes the exact source archive, a SHA-256 checksum and a Pterodactyl egg; the installer validates the archive and fails closed on missing or invalid integrity information by default.
+- Solaris transfers require a fresh linked-character check and an offline character. A Console adjustment must confirm the exact currency, amount, offline state and expected resulting balance before wallet settlement; unclear outcomes are quarantined rather than automatically retried. Recovery handles interrupted reservations and round settlement without granting duplicate balance.
+
+### Fixes
+
+- Participant counts in season totals now start at a member's first recorded activity instead of when tracking creates an empty record.
+- Existing character levels and completed journeys no longer complete a new season immediately.
+- Inventory readings reset when the account context changes, tablet actions wrap, viewed chat receipts are verified, and command navigation stays inside desktop breakpoint bounds.
+- Base upload grids and labels no longer overflow on narrow screens, and the storage grid fits phone screens.
+- Seven-tab guild navigation fits its width and season browser fixtures are isolated across CI shards and retries.
+
+- Changelog counters distinguish release updates from their individual changes, so version 2 is shown as one update. Selected text uses a visible blue highlight for copying.
+- Restored the shared Obsidian, Sand and Spice CSS color variables so primary buttons, focus rings and feature styles consistently resolve their intended colors.
+- Header controls and branding now adapt to narrow screens while retaining usable touch targets. Navigation adapts to narrow screens without horizontal overflow.
+- Fixed Redis Cluster node lists written with IPv6 addresses being read with the wrong host and port.
+- A Discord outage or rate limit while re-checking a password login is no longer treated as a revoked Discord connection.
+- The Market loading grid now scrolls inside the mobile workspace instead of pushing the whole page wider than the screen.
+- Chat delivery updates no longer try to append an existing Redis Stream ID. Separate expiring delivery-state records are overlaid on history, so a state change cannot collide with a stored message or leave it permanently pending.
+- Browser network failures and lost publish confirmations now remain `Unconfirmed`, rather than being reported as a definite failure. Uncertain sends are never retried automatically; a deliberate status check reuses the original idempotency key.
+- Retried or concurrent requests for the same chat message no longer start another publish sequence. Redelivered incoming events are deduplicated atomically before live notification.
+- SSE reconciliation refreshes unresolved delivery states, protects against stale events overwriting newer states, subscribes before loading history and cleans up listeners when clients leave. Streams remain the durable recovery source when Pub/Sub notifications are missed.
+- Invalid, expired or cross-destination Stream records are rejected on history and reconciliation reads, while pagination cursors still advance past them. Late events from a previous destination cannot leak into the newly selected conversation.
+- The receive worker no longer fails while attempting to declare a custom dead-letter exchange that the existing game broker does not permit. Its outgoing envelope, exact case-sensitive routing keys and AMQP properties remain compatible with the reference bot.
+- Authenticated profile images now use a consistent initials fallback if Redis storage or image loading is unavailable, instead of leaving a broken image in navigation, profiles or chat.
+
+### Security
+
+- Only the poker Activity page may be framed, and only by Discord; every other page stays unframeable. Activity sign-in verifies the member role and the Activity instance with Discord.
+- Season progress, claims and deliveries are bound to canonical pawn and controller IDs, use atomic CAS records, and never accept client-supplied evidence, amounts or recipients.
+- The Discord adapter token is separate from the Console API key, and privileged Console transport requires HTTPS or loopback.
+- Moderator, event-reviewer and backup-viewer roles are independently verified against current Discord guild membership and fail closed. Case evidence, event judging and backup evidence never inherit guild-leader, administrator or each other's permissions.
+
+- Members who leave the Discord server or lose the required role are now signed out within 30 minutes. If Discord cannot be reached, a session stays valid for up to 6 hours after its last successful check.
+- Password sign-in re-checks the Discord guild and role every time. Passwords are hashed with scrypt, Discord refresh tokens are encrypted before they are stored, and only a Discord-verified email can be linked to an account.
+- Password sign-in is limited per email, per connection and per email-and-connection pair.
+- Rate limits now trust only the address your reverse proxy appended to `X-Forwarded-For`, so a forged header can no longer pick a different limit bucket. Set `TRUSTED_PROXY_COUNT` to the number of proxies in front of the dashboard (default 1, use 0 when exposed directly).
+- Uploads are counted while they stream in, pictures are identified by their contents rather than their file name, and every new change request checks that it comes from the dashboard itself.
+- Discord announcement requests disable automatic mentions, use a fixed HTTPS Discord API origin, refuse redirects and verify that configured channels belong to the dashboard's Discord guild. Bot tokens and raw provider errors never enter the browser or announcement previews.
+- Guild settings, roster changes and application decisions require freshly verified linked-character leadership. Review leases, generation checks and idempotency protect concurrent decisions and reapplications; private conversations remain restricted to their intended participants.
+- Chat history, send and SSE endpoints independently require a session and a configured destination. Sends enforce same-origin checks, bounded text and per-member and per-destination rate limits; chat content is rendered as text.
+- RabbitMQ certificate-chain and hostname verification remain enabled. Inline PEM takes precedence over file paths; malformed certificates, incomplete client identities and incompatible keys fail safely without logging certificate contents, private keys, passwords or credential-bearing connection URLs.
+- Avatar downloads use a fixed HTTPS Discord endpoint with no redirects, no forwarded session credentials, a five-second timeout, strict PNG checks and bounded image sizes. Authenticated cache misses have per-member and deployment-wide limits, and concurrent downloads are capped.
+- The browser Content Security Policy no longer allows Discord's CDN as an image origin. Profile image responses are private, no-store, protected by `nosniff` and restricted to same-origin use.
+- Security audit events are redacted and bounded, and session indexes support revocation without exposing raw session tokens. Workflow permissions, action pins and release-source checks limit privileged automation to trusted release paths.
+- Casino routes derive wallet ownership from the session and keep unrevealed game state on the server. Uncertain currency adjustments are never automatically repeated, and uncertain transfers are quarantined.
+- Startup warns when `DUNE_API_URL` uses plain HTTP on a public host, because the Console API key would travel unencrypted. Poker Activity sign-in is limited per Activity as well as per address, so players behind Discord's proxy do not share one small budget. The 2026-11-26 launch audit is in `docs/security/audit-2026-11-26.md`.
+
+### Privacy
+
+- Marketplace ownership uses an opaque publisher key rather than exposing the account ID as the listing's owner key.
+- Your email address stays on the server and is never sent to your browser.
+- Loading a profile picture no longer connects the member's browser directly to Discord's CDN. The dashboard server downloads a missing image once for its cache and serves subsequent requests from Redis while it remains retained.
+- Pending, failed and uncertain dashboard chat payloads are excluded from shared history and SSE. Final failures remain local to the sender's open conversation; dismissing a notice does not send a deletion or retry request. Bounded internal records remain for idempotency and reconciliation.
+- Chat operational logs, health checks and metrics omit message bodies and broker credentials. Inline TLS private keys are never written to temporary certificate files.
+- Community event drafts are excluded from member pages and read APIs. The Discord bot token stays server-side.
+
+### Removed
+
+- The dashboard no longer posts changelogs to Discord; the Arrakis Control bot is the only changelog publisher and reads `/api/v2/changelog`. `CHANGELOG_CHANNEL_ID` and `CHANGELOG_AUTO_ANNOUNCE` were removed. Community event announcements are unchanged.
+- The Overland map page, navigation entry and image: the Console reports neither points of interest nor a live position for it.
+- The administrator workspace, administrator APIs, associated configuration and manual reconciliation interfaces. Scoped server-side workers handle recovery and quarantine uncertain outcomes.
+- The tool-specific project guide and its validation; shared coding-agent instructions live in `AGENTS.md`.
+- The More navigation menu, the per-tool agent rule folders (Cursor, Windsurf, Cline, Roo, Continue, Codex, Copilot), the Codex, Kimi and Gemini companion files and the retired `CONSOLE_*`, `ADMIN_CONSOLE_API_KEY` and `ADAPTER_TOKEN` variables.
+
+- Root Docker build, Compose and ignore files, container entrypoint scripts and the custom application image. Releases use the standard Pterodactyl Node.js runtime, and optional chat starts through the existing Node.js launcher without an additional required process manager.
+- The second navigation row that used to sit under the top bar.
+- Seasonal calendar themes and the Announcify announcement widget.
+- The Discord link-preview card module, replaced by standard page metadata.
+- The single-page portal with its `?view=` switcher, replaced by separate pages with their own addresses.
+- Technical broker names and routing keys have been removed from the public chat presentation, and failed sends no longer remain as shared conversation entries or offer an automatic resend action.
+- Changelog webhook delivery and its URL setting have been replaced by the shared Discord bot token and configured channel IDs. Existing webhook-owned posts are not claimed or edited by the bot.
+- Casino demo credits and refill flows have been removed; the Exchange uses real Solaris and its explicit server-side enablement gate.
+
+### Upgrade Notes
+
+- Set `MODERATOR_DISCORD_ROLE_IDS` only for the moderator case workspace and `EVENT_REVIEWER_DISCORD_ROLE_IDS` separately for event-submission review and judging. Each requires current Discord guild-role verification and grants no other privileges.
+- Set `BACKUP_VIEWER_DISCORD_ROLE_IDS` to the separate Discord roles permitted to view backup status, and grant the Console key the `backups:read` scope. The configured Discord bot must be able to read guild members.
+- Set `AUTH_SECRET` to at least 32 random characters. It is required in production.
+- In the Discord developer portal, change the OAuth2 redirect URI to `<APP_URL>/api/auth/callback/discord`.
+- With the dashboard stopped, run `npm run redis:rekey` for a dry run and `npm run redis:rekey -- --apply` to rename existing Redis keys, then start version 2. Move data to a cluster only afterwards.
+- Everyone is asked to sign in again once after the upgrade.
+- To enable Discord announcements, set the server-only `DISCORD_BOT_TOKEN`, `CHANGELOG_CHANNEL_ID` and `COMMUNITY_EVENTS_CHANNEL_ID`. The existing main bot can be reused; no additional bot process or Gateway session is required. Remove the obsolete `CHANGELOG_WEBHOOK_URL` setting. Optionally set `CHANGELOG_AUTO_ANNOUNCE=true`; its first run records the current release as a baseline rather than replaying old releases.
+- Give the bot View Channel, Send Messages and Read Message History in the configured text or announcement channels. Both channels must belong to `DISCORD_GUILD_ID`; a public HTTPS `APP_URL` supplies announcement links. Keep the token out of Git and logs and enter it through the hidden secret setting when using the Pterodactyl egg.
+- Every stable release now attaches a ready-made Pterodactyl egg (`egg-arrakis-control-dashboard.json`) to its GitHub Release. The egg downloads the latest release and builds it in `/home/container`; the host supplies `SERVER_PORT`.
+- Use Node.js 22 or newer. Build with `npm run build` and start with `npm start`; `npm run dev` retains the development launcher. Docker is not required.
+- Keep `OWNER_KEY_SECRET` stable and separate from other credentials before retaining published marketplace listings. Review `npm run marketplace:rekey` and the migration guide before changing existing owner keys; legacy keys remain accepted until migrated.
+- To enable Live Chat, configure `CHAT_ENABLED=true`, `RABBITMQ_URL`, `CHAT_BRIDGE_FUNCOM_ID` and `CHAT_SERVERS` with exact case-sensitive map keys. The launcher starts the worker automatically; `npm run chat:bridge` is a standalone diagnostic command and must not run beside that supervised worker.
+- The chat broker account needs the existing `chat.map` exchange and permissions for broker-generated `amq.gen-*` queues, bindings and publishes. `CHAT_BRIDGE_QUEUE` is retained only for compatibility and is ignored; no named dashboard dead-letter resources need to be created.
+- For RabbitMQ TLS, use `amqps://` with inline `RABBITMQ_TLS_CA`, optional paired `RABBITMQ_TLS_CERT` and `RABBITMQ_TLS_KEY`, or their `_PATH` alternatives. `RABBITMQ_CA_FILE` remains a legacy CA-file fallback. Trust the issuing CA, or an explicitly trusted self-signed server certificate; a server certificate is not a client identity. Use a hostname matching the certificate and keep verification enabled.
+- Set `CHAT_DISCORD_BOT_FUNCOM_ID` only to the trusted relay bot's exact Funcom ID to enable Discord attribution. Quote environment values containing `#`. Redis supplies the existing avatar cache automatically; no image directory or new avatar environment settings are required.
+- Existing Redis chat history survives dashboard restarts while retained, but the exclusive RabbitMQ receive queue does not collect an offline backlog. Messages sent while no dashboard consumer is connected cannot be recovered from Redis unless they were previously persisted. Publisher confirmation is not proof of in-game delivery.
+- Community events initialize the first competition once per Redis store and retain edits across restarts. Published events are considered for automatic Discord announcements at startup and after saves; configure the bot and channel before enabling this behavior in production.
+- Keep `CASINO_SOLARIS_ENABLED=false` until the transfer and reconciliation workflow has been independently verified for your deployment. Review `CASINO_MAX_WAGER` and `CASINO_MAX_PAYOUT` before enabling real wagers; there is no demo-money fallback.
+- These notes describe the implemented code, not a claim that every integration is production-verified. Live game delivery, disposable standalone/Cluster Redis scripts, Discord channel permissions and real Solaris transfers require their respective infrastructure checks. See the feature and progress guides under `docs/` for remaining limitations.

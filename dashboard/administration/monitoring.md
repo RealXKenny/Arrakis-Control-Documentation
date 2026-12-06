@@ -1,0 +1,84 @@
+# Monitoring
+
+The dashboard has a Prometheus metrics endpoint (below) and an administrator [health overview](#health-overview) at
+`/admin/health`, but no built-in alerting. Monitoring means scraping that endpoint and watching the process, its logs,
+Redis and the Console from outside.
+
+## Metrics endpoint
+
+Set `METRICS_TOKEN` (32 to 256 random characters) and scrape `GET /api/metrics` with `Authorization: Bearer <token>`. Without the
+variable the endpoint answers 404; a wrong or missing token gets 401. Responses are never cached and contain no member data:
+
+| Metric                                                                                                        | Meaning                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `arrakis_info{version}`                                                                                       | Running version (always 1)                                                                               |
+| `arrakis_process_uptime_seconds`, `arrakis_process_resident_memory_bytes`, `arrakis_process_heap_used_bytes`  | Process health                                                                                           |
+| `arrakis_event_loop_delay_seconds{quantile}`                                                                  | Event loop delay since start (0.5, 0.99, max); rising values mean the server is overloaded               |
+| `arrakis_shared_cache_{hits,stale_hits,misses,refreshes,refresh_failures}_total{family}`                      | Shared upstream cache per reading family (Console, roadmap, leaderboards)                                |
+| `arrakis_http_requests_total{route,method,status}`, `arrakis_http_request_duration_seconds{route,method}`     | API requests and latency per route template (identifiers become `:id`; status as `2xx`…`5xx`)            |
+| `arrakis_upstream_requests_total{provider,method,route,outcome}`, `arrakis_upstream_request_duration_seconds` | Console and Discord adapter calls and latency                                                            |
+| `arrakis_redis_command_duration_seconds{command,outcome}`                                                     | Redis latency per command name (never keys)                                                              |
+| `arrakis_job_runs_total{job,outcome}`, `arrakis_job_duration_seconds{job,outcome}`                            | Background jobs: seasons, casino recovery, reward recovery, Solaris weekly, health observations, backups |
+
+Prometheus example:
+
+```yaml
+scrape_configs:
+  - job_name: arrakis-dashboard
+    scheme: https
+    metrics_path: /api/metrics
+    authorization: { credentials: '<METRICS_TOKEN>' }
+    static_configs: [{ targets: ['dashboard.example.com'] }]
+```
+
+Counters are per process and reset on restart. Histograms use the buckets 5 ms to 10 s. Each metric keeps at most 200
+label combinations; anything beyond collapses into `other`, so unusual paths cannot grow memory. The Chat Bridge and the
+updater run as separate processes and are not in these numbers; watch their log lines.
+
+## Health overview
+
+Administrators (see [administrators](administrators.md)) open `/admin/health` for the same numbers without Grafana:
+version, uptime, memory, event loop delay, request and server-error totals, the busiest API routes, Console and adapter
+calls and Redis commands (median and 95th percentile, from the histogram buckets), background job state from the
+shared worker health records (last run, failures, back-off), and shared-cache hit rates. It refreshes every 15 seconds
+while open. It reads only process memory and worker health keys; no member data is shown.
+
+## What to watch
+
+| Signal                    | How                                                                                      | Alert when                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Process up                | `GET /` returns 200 (any uptime monitor)                                                 | non-200 or timeout                         |
+| Readiness line            | Console/log line `Arrakis Control Dashboard is listening` after each start               | missing after a restart                    |
+| Fail-closed configuration | Log line `Production configuration is invalid; refusing to start`; HTTP 500 on all pages | any occurrence                             |
+| Rate limiter storage      | Audit event `security.control_failure`; HTTP 503 `RATE_LIMIT_UNAVAILABLE`                | any occurrence (Redis unreachable)         |
+| Failed sign-ins           | Audit `auth.login_failed` (`reason` in `data`)                                           | many from one `ip`, or many `rate_limited` |
+| Administrator denials     | `admin.access_denied`, `admin.reauth_required`                                           | bursts, or unknown actors                  |
+| Rejected origins          | `security.origin_rejected`                                                               | bursts (a probing client)                  |
+| Administrator changes     | `admin.operation`, `admin.sessions_revoked`                                              | outside expected change windows            |
+| Console reachability      | Log lines `Provider network failure`, `Console API request failed`                       | repeated                                   |
+| Overload                  | HTTP 503 `SERVER_BUSY`                                                                   | sustained                                  |
+| Redis                     | memory, evictions, connection errors, replication lag (Redis tooling)                    | evictions > 0, memory near `maxmemory`     |
+| Startup warnings          | `REDIS_URL carries no password`, `unencrypted redis://`                                  | present in production                      |
+
+## Log shipping
+
+Ship stdout (Pterodactyl console, `journalctl`, or your process manager's log) to external storage. Audit events are single lines
+beginning `AUDIT ` followed by JSON; parse those separately. The Redis copy of the audit trail is bounded and is not an archive
+([logging](../configuration/logging.md)).
+
+## Health check script (example)
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 https://dashboard.example.com/)
+[ "$code" = 200 ] || { echo "dashboard returned $code" >&2; exit 1; }
+[ "$api" = 401 ] || { echo "unexpected admin API status $api" >&2; exit 1; }
+```
+
+`401` on the admin API when signed out confirms authentication is enforced and the app is serving real routes.
+
+## Performance
+
+Compare latency and error rate with the previous release for a day after each update. Tune `API_MAX_CONCURRENCY` and
+`API_GLOBAL_READ_LIMIT` only after load testing ([common issues](../troubleshooting/common-issues.md#performance)).
