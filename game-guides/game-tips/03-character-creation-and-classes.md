@@ -1,9 +1,10 @@
 ---
-title: Character creation: homeworld, caste and starting class explained
+title: "Character creation: homeworld, caste and starting class explained"
 tags: Beginner, Classes
-source: https://www.method.gg/dune-awakening/dune-awakening-best-character-creation-options-for-caste-mentor-and-homeworld
-source: https://www.method.gg/dune-awakening/can-you-respec-in-dune-awakening-and-change-your-classes
-source: https://www.method.gg/dune-awakening/dune-awakening-all-trainer-locations-how-to-unlock-each-secondary-class-fast
+source:
+  - https://www.method.gg/dune-awakening/dune-awakening-best-character-creation-options-for-caste-mentor-and-homeworld
+  - https://www.method.gg/dune-awakening/can-you-respec-in-dune-awakening-and-change-your-classes
+  - https://www.method.gg/dune-awakening/dune-awakening-all-trainer-locations-how-to-unlock-each-secondary-class-fast
 updated: 2026-12-06 (game version 1.6.0)
 ---
 You make three choices at the start. **None of them can be changed later**, but only the last one really matters.
