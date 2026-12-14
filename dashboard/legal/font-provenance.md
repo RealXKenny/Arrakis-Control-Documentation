@@ -6,9 +6,9 @@ Source: [google/fonts revision 5bb28733cec313b63fbd415b574b5ae35c8aa8b8](https:/
 
 | Bundled file                                                                    | Upstream path                               | Upstream TTF SHA-256                                               |
 | ------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------ |
-| [Archivo variable](../../src/assets/fonts/archivo-variable.woff2)               | `ofl/archivo/Archivo[wdth,wght].ttf`        | `0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053` |
-| [Archivo license](../../src/assets/fonts/archivo-OFL.txt)                       | `ofl/archivo/OFL.txt`                       | `108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b` |
-| [JetBrains Mono variable](../../src/assets/fonts/jetbrains-mono-variable.woff2) | `ofl/jetbrainsmono/JetBrainsMono[wght].ttf` | `48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda` |
-| [JetBrains Mono license](../../src/assets/fonts/jetbrains-mono-OFL.txt)         | `ofl/jetbrainsmono/OFL.txt`                 | `b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d` |
+| [Archivo variable](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/src/assets/fonts/archivo-variable.woff2)               | `ofl/archivo/Archivo[wdth,wght].ttf`        | `0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053` |
+| [Archivo license](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/src/assets/fonts/archivo-OFL.txt)                       | `ofl/archivo/OFL.txt`                       | `108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b` |
+| [JetBrains Mono variable](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/src/assets/fonts/jetbrains-mono-variable.woff2) | `ofl/jetbrainsmono/JetBrainsMono[wght].ttf` | `48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda` |
+| [JetBrains Mono license](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/src/assets/fonts/jetbrains-mono-OFL.txt)         | `ofl/jetbrainsmono/OFL.txt`                 | `b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d` |
 
 Archivo: Copyright 2020 The Archivo Project Authors. JetBrains Mono: Copyright 2020 The JetBrains Mono Project Authors. Both are distributed under SIL Open Font License 1.1; the complete original licenses accompany the files. See [third-party licenses](THIRD_PARTY_LICENSES.md#archivo-and-jetbrains-mono-fonts).

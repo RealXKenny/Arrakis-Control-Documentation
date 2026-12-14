@@ -23,7 +23,7 @@ The sample IDs above are placeholders. Use actual Discord IDs. Leave `LAVALINK_U
 
 ### Lavalink profile, Spotify and audio quality
 
-Copy [`guides/lavalink/application.yml.example`](lavalink/application.yml.example) to the Lavalink host as `application.yml`, then provide the variables shown in [`guides/lavalink/lavalink.env.example`](lavalink/lavalink.env.example) through that container or service. Do not copy Spotify credentials into the bot's `.env`; they belong to Lavalink. The template pins LavaSrc 4.8.3 and uses `spsearch`, so ordinary text requests search Spotify's catalog while SoundCloud supplies playable audio.
+Copy [`guides/lavalink/application.yml.example`](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/lavalink/application.yml.example) to the Lavalink host as `application.yml`, then provide the variables shown in [`guides/lavalink/lavalink.env.example`](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/lavalink/lavalink.env.example) through that container or service. Do not copy Spotify credentials into the bot's `.env`; they belong to Lavalink. The template pins LavaSrc 4.8.3 and uses `spsearch`, so ordinary text requests search Spotify's catalog while SoundCloud supplies playable audio.
 
 Create a Spotify application at the [Spotify developer dashboard](https://developer.spotify.com/dashboard), set `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` on Lavalink, and restart Lavalink. No redirect URI or user login is needed for catalog search. Keep `MUSIC_SEARCH_SOURCE=spsearch` on the bot. Without Spotify credentials, use `MUSIC_SEARCH_SOURCE=scsearch` instead.
 

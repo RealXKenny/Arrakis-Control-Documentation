@@ -1,0 +1,79 @@
+# Leaderboards, bank and market
+
+## Leaderboard command
+
+`/leaderboard solaris` shows the wealthiest Dune players. A player's total is their banked Solari Credit (`GET /api/players/{playerId}/currency`, the row labelled "Solari Credit"), plus the Solaris coins they carry (`GET /api/players/{playerId}/solaris-coin`), plus the Solaris coins stored at the bases they own (`GET /api/players/{playerId}/bases?access=owner`, then `GET /api/bases/{baseId}/inventory`; co-owned bases count only for their owner); each row shows the total and the split. A player whose bases cannot be read is counted as unavailable rather than shown short. The bot pages the Dune Console player directory (`GET /api/players`, up to 2,000 players; each row's id is `actor_id`) and reads both balances per player with bounded concurrency, since the Console has no bulk balance endpoint. A directory whose rows carry no usable id is reported as an error instead of an empty ranking.
+
+`/leaderboard playtime` ranks every character in the player directory by total time played (`total_playtime_seconds`, the same value `/profile` shows), cached for five minutes.
+
+`/leaderboard pvp` ranks players by PvP kills from the Console's recorded combat history (`GET /api/players/combat?leaderboardLimit=all`, the same source as the PvP line on `/profile`), then by fewest deaths, and shows each player's deaths and K/D ratio. Deaths count only deaths to other players; storms, sandworms and self-inflicted deaths are left out, and players with no PvP kill or death are not listed. It is cached for one minute. A Console that does not record combat yet gets a short notice instead of an empty board.
+
+`/leaderboard ice` ranks players by Processed Ice (the game 1.6.0 item currency): what they carry (`GET /api/players/{playerId}/processed-ice`, the same number `/profile` shows) plus what is stored in the bases they own (`GET /api/players/{playerId}/bases?access=owner`, then `GET /api/bases/{baseId}/inventory`; co-owned bases count only for their owner). Each row shows the total and the carried / in bases split. A Console that cannot read Processed Ice gets a short notice instead of an empty board.
+
+`/leaderboard builders` ranks the top base builders by building pieces (`piece_count`) across the bases each player owns, from the same `bases?access=owner` reply, then by placed objects (`placeable_count`: machines, storage, furniture); each row also shows how many bases they own. Only players who own a base are listed, and a base counts for its owner only. Both boards come from one shared crawl of the player directory, cached for five minutes.
+
+`/leaderboard dungeons` shows the fastest run for every dungeon and difficulty from `GET /api/dungeons/leaderboard` (the same source as the dashboard's dungeon leaderboard): dungeon, difficulty, best time, party and how many runs were counted, cached for five minutes. Only character names are shown.
+
+With `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` set, `/leaderboard solaris`, `dungeons`, `pvp` and `playtime` (and their live posts) also show the dashboard's weekly race above the all-time board: the top three this week (most Solaris earned, most dungeon runs cleared, most PvP kills, or most time played), the prize for each place, and last week's winners with their prize and whether it was paid. The dashboard runs the races and pays the prizes (`SOLARIS_WEEKLY_PRIZES`, `DUNGEON_WEEKLY_PRIZES` in the game once the winner logs out; `PVP_WEEKLY_PRIZES`, `PLAYTIME_WEEKLY_PRIZES` into the winner's player bank, collected on the dashboard's PvP or Playtime page, so their status reads "in their bank" or "not collected yet"); the bot reads `GET /api/v1/bot/weekly-leaderboards`, cached for a minute. Without the dashboard the weekly section is simply left out.
+
+`/leaderboard pvp` and the live PvP post also show the dashboard's guild wars scoreboard under the weekly race: the top five guilds this week by the PvP kills their members got (each member's kills and deaths count for the guild they are in at the time), with deaths, K/D and top fighter, the three biggest rivalries between guilds, and last week's top guilds. The dashboard keeps the scoreboard; the bot only shows it.
+
+Solari balances are kept as decimal strings and sorted without precision loss. Both boards are shown ten per page with First, Previous, Next, and Last buttons. The optional one-based `page` argument sets the initial page. The ranking is cached process-locally for five minutes (simultaneous requests share one crawl), players whose balance cannot be read are counted as unavailable rather than ranked, and controls are bound to the requesting member and expire after 15 minutes. The output is public, and live Console behavior should be confirmed on a real server.
+
+`/leaderboard solaris`, `playtime`, `pvp`, `ice` and `builders` take an optional `player:` name. The board opens on the page holding that character, with a line saying where they rank; part of a name works, and accents and capitals don't matter. `/leaderboard halloffame` shows the characters with the most weekly race wins and the last four weeks' winners, from the dashboard's hall of fame (needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`).
+
+Every board lists everyone ranked, ten to a page, with First, Previous, Next and Last buttons. The member who ran the command pages their reply in place; anyone else who presses a button, or anyone after the reply's 15-minute controls have lapsed, gets their own private copy at the page they asked for.
+
+### Weekly race results post
+
+Set `WEEKLY_RECAP_CHANNEL_ID` and, each time the dashboard closes a week of the Solaris, dungeon runs, PvP or playtime race (or the guild wars scoreboard), the bot posts that week's podium and prizes in the channel once, with the Translate button. It checks every 15 minutes and uses the channel's recent history as the record, so a restart never posts a week twice; a week without a winner isn't posted. `WEEKLY_RECAP_ROLE_ID` optionally pings a role with each post. It needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`, and only shard 0 posts.
+
+### Live leaderboard posts
+
+Each board can have a post that the bot keeps up to date by editing it in place, in a channel of its own:
+
+| Setting | Post |
+|---|---|
+| `LEADERBOARD_SOLARIS_CHANNEL_ID` | Solari leaderboard: this week's race with prizes and last week's winners, then the all-time top 10 with the banked, carried and base-stored split |
+| `LEADERBOARD_DUNGEONS_CHANNEL_ID` | Dungeon records: this week's runs race, then the first ten records |
+| `LEADERBOARD_PLAYTIME_CHANNEL_ID` | Playtime leaderboard: the ten characters with the most time played |
+| `LEADERBOARD_PVP_CHANNEL_ID` | PvP leaderboard: the ten players with the most PvP kills, with deaths and K/D ratio |
+| `LEADERBOARD_ICE_CHANNEL_ID` | Processed Ice leaderboard: the ten players with the most Processed Ice, carried plus stored in the bases they own |
+| `LEADERBOARD_BUILDERS_CHANNEL_ID` | Top base builders: the ten players with the most building pieces across the bases they own, with base and placed-object counts |
+
+Every post shows the first page and, when a board has more than ten entries, Previous, Next and Last buttons. Those open a private copy of the full board for the member who pressed them, at the page they asked for, with its own page buttons, so everyone ranked can be seen without one member's paging moving the shared post. A board whose channel is empty is off, and two boards may share a channel. They use the same data as `/leaderboard`. The bot checks every `LEADERBOARD_REFRESH_MINUTES` (1 to 60, default 2) and edits a post only when what it shows changed; the post's "Updated" time is the last change. The all-time Solari and playtime boards are re-read from the Console at most every five minutes (their shared caches), and the weekly races follow the dashboard feed, which re-reads online players every 30 seconds. Moving a board to another channel leaves its old post behind for you to delete. Posts carry the Translate button, never mention anyone, and need `DATABASE_URL` like every persistent panel, plus View Channel, Read Message History, Send Messages, Attach Files and Embed Links in each channel. A board that cannot be read keeps its last post and retries on the next check. Only shard 0 publishes, the owner panel refresh re-publishes them, and a wrong setting turns only this feature off, with a warning in the console.
+
+## CHOAM market command
+
+Users can run `/market` to browse active CHOAM Exchange sell orders grouped by item and grade. Results show each item's lowest asking price, total stock, listing count, and a recommended listing price calculated from the Market Bot's saved buyback percentage. The interactive panel provides an All Categories/category menu and First, Previous, Next, and Last page buttons. Optional `search`, `category`, `seller`, and `page` arguments set the initial view; `seller` defaults to all sellers. Controls are bound to the requesting member and expire after 15 minutes.
+
+The command reads `GET /api/exchange/items` through the configured Dune Console API key and never changes exchange rows. Ensure that key is permitted to read the exchange endpoint. If the game database does not support the exchange schema, the command reports the capability as unavailable.
+
+## Trade rates panel
+
+Set `TRADE_RATES_CHANNEL_ID` and the bot keeps one live post there: the CHOAM Exchange right now (active listings, how many come from players, different items for sale and the Market Bot's buyback rate) and the ten most listed items with their lowest ask, stock, listings and buyback price, plus how to price-check anything else with `/market` and `/market-history`. It reads the same Console routes as `/market` (`GET /api/exchange/items` sorted by listing count, `/api/exchange/stats` and `/api/exchange/market`), GETs only, every `TRADE_RATES_REFRESH_MINUTES` (5 to 120, default 15) on shard 0, and edits the post only when what it shows changed; the post's "Updated" time is the last change. A failed item read keeps the last post; missing totals or buyback rate are simply left out. It never mentions anyone and needs `DATABASE_URL` like every persistent panel.
+
+## Import Base panel
+
+Set `BASE_IMPORT_PANEL_CHANNEL_ID` to publish a persistent **Import Base** panel. A member presses **Import Base**, uploads one `.json` file (a base download from the Console's Download base, or a base backup, 64 MiB at most) and gets a private answer. The bot only checks that the file is JSON from Discord's CDN and passes it to the dashboard (`POST /api/v1/bot/base-backups`); the dashboard rebuilds it from its learned pieces exactly like its **Base Backups** page and sends it to the member's own linked character. Storage boxes and other containers come back empty and no items are copied. The website and Discord share the limits: five tries a minute and three imports per member per UTC day; an import the server did not confirm tells the member to check the in-game base backup tool before trying again. It needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`) and dashboard 2.0.39 or later; with an older dashboard members are told it needs a newer one.
+
+## Player bank
+
+`/bank` gives members their dashboard player bank in Discord. It needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`), and the dashboard must have the bank switched on (`BANK_ENABLED=true`, egg "Player Bank Enabled"); while it is off, members can still see what they stored but cannot take anything out. Every answer is private.
+
+- `/bank balance` shows the member's stored Solaris, up to 15 stored items, their five newest transfers and a link to the dashboard's bank page.
+- `/bank withdraw solaris amount` and `/bank withdraw item item [quantity]` move Solaris or an item from the bank to the member's linked character. The item option suggests the member's own stored items as they type. Withdrawals work only while the character is logged out, exactly as on the dashboard, and are waiting in the inventory at the next login. Deposits stay on the dashboard, where the member picks the backpack item.
+
+The dashboard does all the work (`POST /api/v1/bot/bank`): the bot names only the member who ran the command, and the dashboard finds their character through the game link, checks it is offline, and moves the Solaris or item with the same rules as its own bank page (one record per transfer, never sent twice; a reply from the game server that cannot be confirmed waits for an administrator on the dashboard's Admin → Transfers page). Each `/bank withdraw` is keyed by its Discord interaction, so the bot never sends a second withdrawal for one command. The bank only answers on the dashboard's own Discord server (`DISCORD_GUILD_ID`) and refuses members whose dashboard access is restricted.
+
+## Bounty board
+
+`/bounty` gives members the dashboard's bounty board in Discord (dashboard 2.0.36 or later). It needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`), and posting or collecting needs the dashboard's player bank switched on (`BANK_ENABLED=true`). Every answer is private.
+
+- `/bounty board` shows the open bounties (highest first, up to 10), which ones have a recorded kill and who made it, and the member's own bounties.
+- `/bounty post target amount` puts Solaris from the member's player bank on a player's character (at least 1,000). The target option suggests characters with recorded PvP history as the member types. The Solaris stay reserved in the poster's bank until the target is killed in PvP or the bounty runs out after 7 days and comes back.
+- `/bounty cancel bounty` takes down one of the member's own open bounties and returns the Solaris. Once a kill is recorded only dashboard administrators can remove it.
+- `/bounty collect` collects every bounty the member's linked character earned with a recorded PvP kill into their player bank, and says why any was refused.
+
+The dashboard does all the work (`POST /api/v1/bot/bounties`): it reads kills from the game's recorded PvP history every minute and applies Kenny's strict rules: nobody collects their own bounty, nobody in the target's guild collects one on them, and each hunter collects one kill of the same player per day. A refused claim puts the bounty back on the board. A recorded kill that is not collected within 24 hours goes back on the board too. Each `/bounty post` is keyed by its Discord interaction, so one command never posts two bounties. The poster gets a DM, in their language, when their bounty is collected, runs out or is taken down (`bounty` items in the reminders feed).
+

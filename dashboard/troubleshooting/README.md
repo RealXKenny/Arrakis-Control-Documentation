@@ -22,4 +22,4 @@ Game-server problems (containers, ports, game updates) belong to RedBlink Dune D
 2. The log lines around the failure (redact secrets; the app already redacts most).
 3. The `requestId` from legacy API error bodies or the `X-Request-ID` header.
 4. Relevant audit events ([audit logs](../features/audit-logs.md)).
-5. Never include `.env` contents, tokens, cookies or Redis dumps. Security issues: [SECURITY.md](../../SECURITY.md).
+5. Never include `.env` contents, tokens, cookies or Redis dumps. Security issues: [SECURITY.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/SECURITY.md).

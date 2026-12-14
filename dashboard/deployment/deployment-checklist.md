@@ -131,7 +131,7 @@ Releases created before checksums were published (no archive assets) do not inst
 ### 2.3 Environment configuration
 
 Fill every required Startup variable in the panel (section 1.1), including the strongly recommended ones. Keep secrets
-hidden from subusers. The egg hides all credentials (`AUTH_SECRET`, `REDIS_URL`, `DUNE_API_KEY`, `DUNE_ADAPTER_TOKEN`, `DISCORD_CLIENT_SECRET`, `BOT_API_TOKEN`, `OWNER_KEY_SECRET`, `DISCORD_BOT_TOKEN`), so a **panel administrator** must enter them under Admin > Servers > Startup. Hidden is not encrypted: anyone with file, process or console access to the running server can still read them. `NEXT_TELEMETRY_DISABLED=1` is set by the egg, installer and launcher.
+hidden from subusers. Every egg variable, credentials included (`AUTH_SECRET`, `REDIS_URL`, `DUNE_API_KEY`, `DUNE_ADAPTER_TOKEN`, `DISCORD_CLIENT_SECRET`, `BOT_API_TOKEN`, `OWNER_KEY_SECRET`, `DISCORD_BOT_TOKEN`), is viewable and editable in the server's Startup tab, so only give Startup access to people you trust with them. Anyone with file, process or console access to the running server can also read them. `NEXT_TELEMETRY_DISABLED=1` is set by the egg, installer and launcher.
 
 ### 2.4 Startup
 
@@ -173,7 +173,7 @@ that, already-migrated listings become unmanageable by their owners until it is 
 
 ### 3.1 Health checks
 
-- `GET /` returns 200. `GET /portal` anonymously redirects (307). `GET /.env` returns 404.
+- `GET /` anonymously redirects to `/login?next=%2F` (307). `GET /portal` redirects to `/` (308). `GET /.env` returns 404.
 - A `POST` to any `/api/v2/**` mutation with a foreign `Origin` header is refused (403).
 - Responses carry `Content-Security-Policy` with a nonce, `X-Content-Type-Options: nosniff`, and no `X-Powered-By`.
 

@@ -1,6 +1,6 @@
 # Incident response
 
-Keep this open during an incident. Report vulnerabilities in the dashboard itself via [SECURITY.md](../../SECURITY.md).
+Keep this open during an incident. Report vulnerabilities in the dashboard itself via [SECURITY.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/SECURITY.md).
 
 ## First 15 minutes (any incident)
 

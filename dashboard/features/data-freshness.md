@@ -1,5 +1,4 @@
-# Data freshness and outage indicators (N098)
-
+# Data freshness and outage indicators
 The actionable inbox, pinned item counters, universal item finder and command-palette asset lookup show explicit successful-read and attempted-read timestamps. These are dashboard read observations, not a guarantee that every game field was sampled simultaneously or that upstream providers have no internal cache.
 
 ## Reading the indicators

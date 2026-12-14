@@ -1,5 +1,4 @@
-# Moderator case workspace (N079)
-
+# Moderator case workspace
 Members can submit player reports at `/reports` with a 120-character subject, 1,000-character summary and 4,000-character text evidence. Intake is limited to three reports/account/hour. Reporters see only their own subject, summary, status, decision and timestamps; internal evidence/history, assignee details and other members' cases are not exposed.
 
 `MODERATOR_DISCORD_ROLE_IDS` is required for `/moderation` and every case API. Current guild membership and role are verified directly with Discord on every privileged page, read and action. Missing, revoked, malformed or unverifiable authorization denies access before evidence is loaded. Moderator roles grant no backup, event-review, guild-leadership or other privileges, and no administrator workspace or `/api/admin/*` route exists.

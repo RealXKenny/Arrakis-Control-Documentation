@@ -1,5 +1,4 @@
-# Player assistance (N077)
-
+# Player assistance
 The `/help` board connects new players with community volunteers. Requests use six categories: getting started, base building, survival, crafting, vehicles and guilds. A request has a 3–120 character title and 10–2,000 character details. Members can keep three active requests, with at most 200 total records and three new requests/account/hour.
 
 Open requests show only their public title, category, details, requester display name and timestamps. Assigned/closed history is visible only to the requester and assigned volunteer. Account IDs are never returned. Availability is private to its owner except for the display name attached to an accepted assignment; there is no public volunteer roster.

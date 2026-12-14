@@ -1,6 +1,5 @@
-# Customizable portal widgets (N091)
-
-The portal at `/portal` supports private widget visibility, order and density. It reuses the existing field conditions, character, Solari credit, exchange, holdings, fleet, server rhythm and Landsraad panels. No additional provider endpoint or dependency is introduced.
+# Customizable portal widgets
+The portal at `/` (old `/portal` links redirect there) supports private widget visibility, order and density. It reuses the existing field conditions, character, Solari credit, exchange, holdings, fleet, server rhythm and Landsraad panels. No additional provider endpoint or dependency is introduced.
 
 ## Defaults and customization
 
@@ -9,6 +8,12 @@ Without a saved layout, a character with no reported guild receives a compact pe
 Choose **Personal view** or **Full overview** to preview a preset. **Customize widgets** exposes visibility checkboxes, keyboard/touch **Move up/down** buttons and panel density. Changes preview immediately but persist only with **Save layout**. Hiding every widget is supported; the editor and preset controls remain available. **Discard changes** restores the last loaded layout. **Reset to recommended** previews the current recommended default, which must be saved. **Reload saved layout** explicitly discards the local preview and reads the latest saved revision.
 
 Compact density reduces panel padding and suppresses character faction/rank rows. A character without a guild is presented as an independent traveller. A saved layout persists when navigating between briefing maps and remains attached to the dashboard account if the linked character changes. Density and widget visibility affect presentation, not authorization or the underlying bounded profile/world data loads. Hidden panels are not a security boundary.
+
+## Live updates
+
+An open Portal re-renders its server panels once a minute while the tab is visible and online (`features/portal/live.ts`, `components/portal-live-refresh.tsx`), using `router.refresh()`. A hidden tab makes no requests; returning after a minute or more refreshes once. Panels are reconciled in place, so an open layout editor or typed input survives. Each refresh reads through the existing caches (world summary 30 s, member profile 30 s fresh with stale-while-revalidate) and spends one read from the normal per-client read budget, so it never reaches the Console more often than a page view would.
+
+Countdowns tick in the browser: the Deep Desert wipe and the next Coriolis step every second, other countdowns every 15 seconds. The field conditions panel shows **Live** with the reading's age, or **stale** once the world reading is more than three minutes old. The character card shows online state, level, time played, faction, guild rank (both hidden in compact density), K/D ratio, dungeon runs and a link to Progression when skill points are unspent; missing readings show an em dash, never zero.
 
 ## Persistence and API
 

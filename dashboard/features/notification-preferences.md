@@ -1,5 +1,4 @@
-# Notification preferences (N093)
-
+# Notification preferences
 Open **Notifications → Actionable inbox → Notification preferences**. Preferences apply to the inbox's Assets, Supply, Market, Operations, Events, Maintenance and Assistance categories, including urgent alerts. They do not change existing chat/support notifications, sound settings, game state or source permissions. Unsupported market/stockpile/generator monitoring remains unsupported; a preference does not enable those engines. Existing records without newer feature fields receive enabled, zero-cooldown defaults when read.
 
 ## Controls

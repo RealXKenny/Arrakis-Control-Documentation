@@ -18,4 +18,4 @@ This policy does not prohibit uses permitted by applicable trademark law, includ
 
 Do not assume that game artwork, screenshots, logos, fonts, or other media are covered by the project's MIT License. Check the rights and applicable terms for each asset before including or redistributing it.
 
-For copyright and upstream-source information, see [NOTICE.md](../../NOTICE.md) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+For copyright and upstream-source information, see [NOTICE.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/NOTICE.md) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

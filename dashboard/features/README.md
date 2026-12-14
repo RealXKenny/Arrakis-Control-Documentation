@@ -1,82 +1,106 @@
-# Features
+# All features
 
-- [Automatic seasons](automatic-seasons.md): numbered three-month seasons, deterministic 100-level generation, verified progress, automatic cosmetic claims and archived history.
+Every page of the dashboard, grouped by what you want to do. Members see the pages for their own character once their
+Discord account is [linked to a character](#linking-your-character); staff pages need a staff role.
 
-| Feature                                                                                                                                                                  | Who uses it             | Page                                     |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------- |
-| [Dashboard (portal, market, status)](dashboard.md)                                                                                                                       | Every member            | `/portal`, `/market`, landing `/`        |
-| [Character, holdings and storage](player-management.md)                                                                                                                  | Every member            | `/character`, `/holdings`, `/storage`    |
-| [Vehicles](vehicles.md)                                                                                                                                                  | Every member            | `/vehicles`                              |
-| [Maps](maps.md)                                                                                                                                                          | Every member            | `/map`                                   |
-| [Service status](dashboard.md#service-status)                                                                                                                            | Every member            | `/status` (always under More)            |
-| [Live game chat](live-chat.md)                                                                                                                                           | Every member            | `/chat`                                  |
-| [The Solaris Exchange](solaris-exchange.md)                                                                                                                              | Every member            | `/casino`, `/casino/games/[game]`        |
-| [Poker Activity](poker-activity.md)                                                                                                                                      | Verified members        | Discord Activity (`/activity/poker`)     |
-| [Guilds](guilds.md)                                                                                                                                                      | Members; leaders manage | `/guilds`, `/guild`                      |
-| [Guild recruitment and applications](guild-recruitment.md)                                                                                                               | Applicants, leaders     | `/guilds`, `/guild`                      |
-| [Base marketplace](marketplace.md)                                                                                                                                       | Every member            | `/bases`, `/bases/upload`, `/bases/[id]` |
-| [Notifications](notifications.md)                                                                                                                                        | Every member            | Top navigation                           |
-| [Sessions](sessions.md)                                                                                                                                                  | Members; administrators | Sign-in, sign-out, revocation            |
-| [Appearance studio](appearance.md) provides the Console default, all 66 upstream theme choices and custom role colors with shared helpers and browser-local persistence. |
+## Your character and the world
 
-[Saved activity views](activity-views.md) preserve named portal widgets, inbox/task filters and planning context across workspaces, with private per-account configuration at `/activity-views`.
+| Feature | Where | What it does |
+| --- | --- | --- |
+| [Portal, status and market](dashboard.md) | `/`, `/status`, `/market` | The Portal home page, the service status board and the CHOAM market. |
+| [Portal widgets](portal-widgets.md) | `/` | Arrange the Portal cards the way you like. |
+| [Character, holdings and storage](player-management.md) | `/character`, `/holdings`, `/storage` | Your character's stats, gear, bases and every storage box. |
+| [Progression planner](progression.md) | `/progression` | Goals, research lists, skill builds and a notebook. |
+| [Personal tasks](personal-tasks.md) | `/tasks` | A private checklist tied to items, bases and vehicles. |
+| [Vehicles](vehicles.md) | `/vehicles` | Every vehicle you own, its fuel, parts and where it is. |
+| [Fleet tools and expeditions](vehicle-expeditions.md) | `/expeditions` | Plan trips and keep your fleet ready. |
+| [Live map](maps.md) and [live map stream](live-map-stream.md) | `/map` | Hagga Basin, the Deep Desert, the Polar Sink and the social hubs, with players, worms, spice and storms. |
+| [Live game chat](live-chat.md) | `/chat` | Read and write map and guild chat from the browser. |
+| [Notifications](notifications.md), [preferences](notification-preferences.md) and the [inbox](actionable-inbox.md) | Top bar, `/inbox` | Alerts about your bases, supplies and events, with quiet hours. |
+| [Saved activity views](activity-views.md) | `/activity-views` | Save Portal and inbox layouts by name. |
+| [Command palette](command-palette.md) | `Ctrl` + `K` | Jump to any page or look up a base or vehicle. |
+| [Mobile quick actions](mobile-quick-actions.md) | `/` on a phone | Shortcuts for the things you do most on the go. |
+| [Appearance studio](appearance.md) and [languages](languages.md) | Account menu, footer | Themes, colours and 30 languages. |
 
-[Personal data controls](personal-data.md) export or erase private notes, plans and retained sharing snapshots at `/personal-data`, with explicit scope review and stale-save protection.
+## Bases
 
-[Data freshness and outages](data-freshness.md) distinguish successful source observations, attempted reads, stale/partial data and failures across the inbox and inventory/asset lookup panels.
+| Feature | Where | What it does |
+| --- | --- | --- |
+| [Base upkeep](base-upkeep.md) | `/upkeep` | Water, power and upkeep alerts for every base, plus Discord DMs when something runs low. |
+| [Base backups](base-backups.md) | `/base-backups` | Turn a base download into a game base backup and import it to your character. |
+| [Base marketplace](marketplace.md) | `/bases` | Share and import base blueprints with preview pictures. |
 
-[Market planner](market-planner.md) keeps a private watchlist with price alerts, observed price charts, a shopping basket and budget, project shopping lists, saved filters and search history, plus completed-order activity and verified sales where the Console records them, at `/market/planner`.
+## Bank, trading and Solaris
 
-[Keyboard command palette](command-palette.md) searches authorized navigation and explicitly looks up accessible bases/vehicles, with keyboard and mobile entry.
+| Feature | Where | What it does |
+| --- | --- | --- |
+| [Player bank, trades and guild bank](bank.md) | `/bank`, `/guild` | Store Solaris and items off your character, trade with other players and share a guild vault. Off until `BANK_ENABLED=true`. |
+| [Bounty board](bounties.md) | `/pvp` → **Bounties** | Put Solaris on another player; whoever kills them in PvP collects it. |
+| [Market planner](market-planner.md) | `/market/planner` | Watchlists, price alerts, price history and shopping lists. |
+| [The Solaris Exchange](solaris-exchange.md) | `/casino` | Play-money casino games paid in Solaris. |
+| [Poker Activity](poker-activity.md) | Discord, `/poker` | Texas Hold'em inside Discord. |
 
-[Mobile quick actions](mobile-quick-actions.md) prepare supply searches, open owned/shared bases and take members directly to operation briefings from `/portal`.
+## Leaderboards and rewards
 
-[Privacy center](privacy-center.md) controls reviewed, expiring member-link publication of profile, location, crafting and supply cards at `/privacy`.
+| Feature | Where | What it does |
+| --- | --- | --- |
+| [Solaris leaderboard](solaris-leaderboard.md) | `/solaris` | The richest players and the weekly Solaris race. |
+| [Dungeon leaderboard](dungeon-leaderboard.md) | `/dungeons` | Fastest dungeon runs and the weekly runs race. |
+| [Weekly PvP and playtime races](weekly-races.md) | `/pvp`, `/playtime` | Weekly races with prizes paid to the bank. |
+| [Guild wars scoreboard](guild-wars.md) | `/pvp` → **Guild wars** | Weekly guild-vs-guild PvP standings and rivalries. |
+| [Achievements](achievements.md) | `/achievements` | Milestones that pay a one-time Solaris reward. |
+| [Daily login streaks](login-streaks.md) | `/playtime` → **Daily streak** | Play several days in a row to earn Solaris. |
+| [Unwrapped](unwrapped.md) | `/unwrapped` | Your year in review. |
 
-[Progression planner](progression.md) keeps private character goals (pinned to the portal), research and recipe lists, skill builds, journey pins, an opt-in observation journal, a notebook and a return briefing at `/progression`.
+## Guilds
 
-[Personal tasks](personal-tasks.md) link private checklist entries to items, bases, vehicles, personal projects and goals at `/tasks`.
+| Feature | Where | What it does |
+| --- | --- | --- |
+| [Guilds](guilds.md) | `/guilds`, `/guild` | The guild directory and your guild's home page. |
+| [Recruitment and applications](guild-recruitment.md) | `/guilds`, `/guild` | Post openings and review applicants. |
+| [Projects, crafting and shared supplies](guild-projects.md) | `/guild` → **Projects** | Plan builds, stockpiles and crafting orders together. |
+| [Operations and logistics](guild-logistics.md) | `/guild` → **Logistics** | Briefings, waypoints, convoys and after-action reports. |
 
-[Guild projects, crafting and shared supplies](guild-projects.md) plan guild construction budgets, shared stockpiles, procurement, reviewed contributions and crafting commissions at `/guild?tab=projects` and `/guild?tab=crafting`.
+## Community
 
-[Notification preferences](notification-preferences.md) add inbox category controls, timezone quiet hours, cooldowns, dismiss and snooze.
+| Feature | Where | What it does |
+| --- | --- | --- |
+| [Community events](community-events.md), [registration](event-registration.md) and [submissions](event-submissions.md) | `/events` | Events with sign-ups, waiting lists, entries and judging. |
+| [Community calendar](community-calendar.md) | `/calendar` | Every event on a calendar, with an `.ics` feed. |
+| [Community seasons](community-seasons.md) and [automatic seasons](automatic-seasons.md) | `/seasons` | A free season pass with levels and cosmetic rewards. |
+| [Advent calendar](advent-calendar.md) | `/advent` | A free in-game gift every day in December. |
+| [Roadmap](roadmap.md) | `/roadmap` | What is planned, in progress and released. |
+| [Public changelog API](public-changelogs.md) | `/changelog` | Release notes for the dashboard and the bot. |
+| [Ko-fi donations](kofi-donations.md) | Every page | The **Support me** button and Discord thank-you posts. |
 
-[Base upkeep](base-upkeep.md) combines base-care alerts, water history, stockpile minimums, container zones, inspections, reminders, blueprint revisions and relocation plans at `/upkeep`.
+## Account and privacy
 
-[Guild operations and logistics](guild-logistics.md) add waitlists, readiness, briefings, waypoints, convoys and after-action reports to guild operations, plus templates, an availability board, fleet dispatch and Landsraad campaign targets at `/guild?tab=logistics`.
+| Feature | Where | What it does |
+| --- | --- | --- |
+| [Sessions](sessions.md) | `/sessions` | See and sign out the devices you are signed in on. |
+| [Privacy center](privacy-center.md) | `/privacy` | Choose what you share through member links. |
+| [Personal data controls](personal-data.md) | `/personal-data` | Export or erase what the dashboard keeps about you. |
+| [Data freshness and outages](data-freshness.md) | Everywhere | How pages show old or missing data. |
+| [Terms of Service and Privacy Policy](legal-pages.md) | `/terms`, `/privacy-policy` | The rules for the dashboard and the bot. |
 
-The [actionable inbox](actionable-inbox.md) combines authorized asset, supply and operation alerts at `/inbox`, with explicit coverage for unsupported monitoring sources.
+## Staff tools
 
-| Feature                                                    | Who uses it                          | Page                                     |
-| ---------------------------------------------------------- | ------------------------------------ | ---------------------------------------- |
-| [Dashboard (portal, market, status)](dashboard.md)         | Every member                         | `/portal`, `/market`, landing `/`        |
-| [Customizable portal widgets](portal-widgets.md)           | Every member, including solo players | `/portal`                                |
-| [Character, holdings and storage](player-management.md)    | Every member                         | `/character`, `/holdings`, `/storage`    |
-| [Vehicles](vehicles.md)                                    | Every member                         | `/vehicles`                              |
-| [Maps](maps.md)                                            | Every member                         | `/map`                                   |
-| [Service status](dashboard.md#service-status)              | Every member                         | `/status` (always under More)            |
-| [Live game chat](live-chat.md)                             | Every member                         | `/chat`                                  |
-| [The Solaris Exchange](solaris-exchange.md)                | Every member                         | `/casino`, `/casino/games/[game]`        |
-| [Poker Activity](poker-activity.md)                        | Verified members                     | Discord Activity (`/activity/poker`)     |
-| [Guilds](guilds.md)                                        | Members; leaders manage              | `/guilds`, `/guild`                      |
-| [Guild recruitment and applications](guild-recruitment.md) | Applicants, leaders                  | `/guilds`, `/guild`                      |
-| [Base marketplace](marketplace.md)                         | Every member                         | `/bases`, `/bases/upload`, `/bases/[id]` |
-| [Notifications](notifications.md)                          | Every member                         | Top navigation                           |
-| [Sessions](sessions.md)                                    | Members; administrators              | Sign-in, sign-out, revocation            |
-| [Advent calendar](advent-calendar.md)                      | Every member                         | `/advent` (December)                     |
-| [Languages](languages.md)                                  | Everyone                             | Footer language menu                     |
-
-Public pages: `/` (landing) and `/changelog`. Every page in the signed-in workspace calls `requireSession()` itself; anonymous
-visitors are redirected to `/login`. Which data you see depends on your linked in-game character, resolved through the Console.
-
-## Common requirements
-
-A working [Console connection](../configuration/dune-console.md), Redis in production, and a member who holds the
-configured Discord role. Features that read the Console show an "unavailable" state, without stacks or credentials, when it
-cannot be reached ([Console connection troubleshooting](../troubleshooting/console-connection.md)).
+| Feature | Who | What it does |
+| --- | --- | --- |
+| [Staff backends](../administration/staff.md) | Moderators, administrators, owners | The `/mod`, `/admin` and `/owner` workspaces. |
+| [Discord bot page](bot-control.md) | Administrators | Pause bot modules, refresh panels, post announcements and change the bot's settings. |
+| [Owner database viewer](../administration/database-viewer.md) | Owners | Browse Redis and the bot's PostgreSQL read-only. |
+| [Moderator case workspace](moderator-cases.md) | Moderators | Cases, notes and evidence for member reports. |
+| [Player assistance](player-assistance.md) | Staff | Help a player with a stuck transfer or a lost item. |
+| [Audit logs](audit-logs.md) | Administrators | Who did what, and when. |
+| [Service status board](service-monitoring.md) | Everyone, staff detail | Uptime of the game server, the Console and the bot. |
 
 ## Linking your character
 
-Character-specific pages require that your Discord account is linked to a character through the Console's Discord adapter
-(RedBlink's link flow: `players/link` + `players/link/verify`, which whispers a verification code to the online player).
-The dashboard displays the link; it does not create it. See [RedBlink integration](../integrations/redblink-dune-docker.md).
+Character pages need your Discord account linked to a character through the Console's Discord adapter: press **Link
+Account** in the bot's link channel, then enter the code the game whispers to you. The dashboard shows the link; it
+does not create it. See [RedBlink integration](../integrations/redblink-dune-docker.md).
+
+Every feature that reads the game server needs a working [Console connection](../configuration/dune-console.md) and,
+in production, Redis. When the Console cannot be reached, pages show the last data they have or an "unavailable"
+notice ([Console connection troubleshooting](../troubleshooting/console-connection.md)).

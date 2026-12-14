@@ -1,5 +1,4 @@
-# Event submission gallery and judging (N076)
-
+# Event submission gallery and judging
 Each published event has a member submission gallery at `/events/<eventId>`. Signed-in members can submit one entry while the event is `open` and its reported end time is in the future. Unscheduled events and events without an end time do not receive an invented submission deadline.
 
 An entry contains a 3–120 character title, 10–2,000 character evidence note, and one PNG, JPEG or WebP image up to 700 KiB. The server verifies the file signature, decodes a single static image with bounded input pixels, applies orientation, resizes to at most 1280 × 1280, strips metadata and re-encodes WebP. Processed images over 256 KiB are rejected. Raw uploads, SVG, arbitrary URLs, scripts and attachments are not stored or served.

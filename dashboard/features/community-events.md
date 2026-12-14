@@ -10,12 +10,14 @@ Initialization is atomic and runs once per Redis store. Editing or deleting this
 
 ## Administrator workflow
 
+Administrators manage events on **Admin → Events** (`/admin/events`, `/api/v2/admin/events`). Every change needs the administrator step-up (see [administrators](../administration/administrators.md)) and is written to the audit log.
+
 1. Choose **New event** and enter a title, short description and full description.
-2. Set an optional Solaris prize, other prizes, entry instructions and rules.
+2. Set an optional Solaris prize, other prizes, an optional **Solaris per attendee** reward (see below), entry instructions and rules.
 3. Optionally select start and end times in your local timezone. An end time must follow the start time when both are provided.
 4. Choose the event’s status and whether to feature it. Status changes are manual; passing a scheduled date does not change it automatically.
 5. Save as a **Draft** to keep it private, or choose **Published** to make it visible to all signed-in members.
-6. Select an existing event to edit it. Deletion requires confirmation. Members see changes on their next page load or refresh.
+6. Select an existing event to edit it. Deletion requires confirmation, and an event whose attendance rewards were paid cannot be deleted (set it to Completed or Draft instead). Members see changes on their next page load or refresh.
 
 The editor preserves unsaved details on a failed save and does not retry uncertain writes automatically. Each new draft uses one stable ID so a repeated request cannot create a second copy. Conflicting edits return a conflict rather than overwriting newer work; reload the page and open the latest record before editing again.
 
@@ -25,11 +27,21 @@ The editor preserves unsaved details on a failed save and does not retry uncerta
 - `arrakis:{community-events}:records` is a single hash holding up to 50 events and a one-time seed marker. Its hash tag works on standalone Redis and Redis Cluster.
 - Atomic Lua writes enforce the count limit and expected revision. Event records do not expire automatically.
 - Titles allow 120 characters; summaries 300; descriptions and rules 4,000 each; participation instructions 2,000; and other-prize details 500. Mutation bodies are bounded to 24 KiB.
-- Solaris amounts are whole numbers from zero to one trillion, for display only. They never enter the Console currency APIs or casino wallets.
+- The prize pool is a whole number from zero to one trillion, for display only; organizers hand it out. The attendance reward (zero to 100 million per attendee) is the only amount the dashboard pays, and only into the player bank (below). Neither enters the Console currency APIs or casino wallets.
 
 ## Access and safety
 
-All event content is rendered as text. There are no arbitrary HTML embeds, image URLs, payouts or inventory grants. Redis outages show an unavailable state rather than an unsaved, invented announcement.
+All event content is rendered as text. There are no arbitrary HTML embeds, image URLs or inventory grants; the only payout is the attendance reward below. Redis outages show an unavailable state rather than an unsaved, invented announcement.
+
+## Attendance rewards
+
+An event's **Solaris per attendee** (`attendeeSolaris`, 0 = none) is paid into the player bank of each member staff confirm attended. Signing up alone is never paid (Kenny's choice, 2026-12-12).
+
+1. **Mark who attended.** On **Admin → Events**, open the event: its attendance list shows every member who signed up (seat or waiting list) with their best known name, tick who attended and choose **Save attendance**. Or a moderator or higher runs the bot's `/server event-attendance` while everyone is in the event voice channel (optionally naming the channel or the event id): the bot sends who is in the channel to `POST /api/v1/bot/events/attendance`, the dashboard re-checks the presser's staff tier with Discord and ticks every signed-up member in it (shown as **Seen in voice**). Without an event id it picks the latest event that started in the last day (or starts within 30 minutes). Only signed-up members can be marked; the bot reports how many in the channel were not signed up.
+2. **Pay.** Once the event has started (and was not cancelled) and with `BANK_ENABLED=true`, an administrator chooses **Pay attendees**. Each marked, unpaid attendee gets the reward credited to their bank as the idempotent vault step `event:<event id>`, so paying again after a timeout, a crash or a second press never credits anyone twice. The amount is locked at the first payout, so later edits to the event do not change what its attendees get. A bank too full to hold the reward is skipped and paid on a later run; a paid member can no longer be unmarked. One payout runs per event at a time (a two-minute lock).
+3. **Tell them.** Each payment queues an `event-payout` DM for the bot's reminders feed (`/api/v1/bot/reminders`, with a `payout` object so the bot writes it in the member's language). Notices are dropped after a day; older bots skip the kind.
+
+Attendance lives in `arrakis:{community-events}:attendance:<id>` (`a:<member>` marks, `p:<member>` payments, `amount`; kept 365 days after the last change), next to the event and its sign-ups. Marks and payouts are audited (`community.event_attendance`, `community.event_payout`).
 
 ## Discord announcements
 
@@ -37,8 +49,30 @@ Set `DISCORD_BOT_TOKEN` and `COMMUNITY_EVENTS_CHANNEL_ID` to reuse the main bot.
 
 A background scan starts with the dashboard and retries known failures once per minute without overlapping runs. The editor distinguishes confirmed announcements from pending or unknown outcomes. An uncertain first creation is never automatically resent. Announcement state and temporary locks use Redis; see [Discord announcements](../integrations/webhooks.md) for permissions, retention, migration, and recovery limits. No separate bot process is required.
 
+### Discord Events tab
+
+Published events with a start time are also listed in the Discord server's **Events** tab, kept in step with every edit and removed when the event is unpublished, cancelled, completed or deleted. The bot needs the **Create Events** server permission; see [Discord announcements](../integrations/webhooks.md#discord-events-tab).
+
+### Sign-ups from Discord
+
+While an event takes sign-ups (published, scheduled, not started, status Coming soon or Open for entries), its post carries **Join**, **Leave** and **My status** buttons and a **Going** line with the aggregate counts (never names). The post is sent with the main bot's token, so Discord delivers the presses to the bot (2.0.24 or later), which calls `POST /api/v1/bot/events/rsvp` with `BOT_API_TOKEN` and the presser's Discord user ID. Registrations are keyed by Discord user ID on the dashboard too, so a Join press and **Register for event** are the same seat, capacity and waiting list ([event registration](event-registration.md)). Every sign-up change, from either place, re-syncs the post; a busy or rate-limited edit is caught up by the minute scan. The buttons disappear when sign-ups close. The bot answers privately in the member's Discord language with their status and calendar links.
+
+Reminders before the start are the bot's DMs at `EVENT_REMINDER_MINUTES` (with a **Leave event** button). Set `EVENT_REMINDER_CHANNEL_ID` to also post each reminder in a channel, mentioning the signed-up members.
+
+## Calendar apps
+
+- `GET /api/v2/events/calendar.ics`: an iCalendar feed of every published event that has a start time (two hours long when no end is set; cancelled events are marked cancelled). Calendar apps fetch it without a sign-in, so it carries only what the Discord post already shows, never drafts, sign-ups or names. 30 requests per address per minute, cached five minutes.
+- `GET /api/v2/events/<id>/calendar.ics`: one event as a downloadable file for Apple Calendar, Outlook and others.
+- Google Calendar links are prefilled "add event" pages; the subscribe link passes the feed as `webcal:` to Google, Apple Calendar and Outlook.
+
+**Community events** shows a Subscribe row and per-event **Google Calendar** / **Apple / Outlook (.ics)** links; **Community calendar** shows the Subscribe row. The Discord post has the same two per-event links.
+
 ## APIs and verification
 
 - `GET /api/v2/events`: published events for members.
+- `GET /api/v2/events/calendar.ics`, `GET /api/v2/events/<id>/calendar.ics`: public calendar feed and file (see above).
+- `GET`/`POST /api/v2/admin/events`, `GET`/`POST /api/v2/admin/events/<id>/attendance`: administrators only, step-up before every write; list, save, delete; mark attendance, pay.
+- `POST /api/v1/bot/events/attendance`: bot only (`BOT_API_TOKEN`); body `{ eventId (or null for the current event), staffUserId, present: [Discord user ids] }`; answers counts only, never names.
+- `POST /api/v1/bot/events/rsvp`: bot only (`BOT_API_TOKEN`); body `{ eventId, userId, action: "join" | "leave" | "status" }`; answers the member's own status, aggregate counts and calendar links.
 
 Unit and API tests cover validation, privileges, publication boundaries and conflict handling. Browser tests exercise the member page and the create/draft/publish/edit/delete workflow through the real API handlers with an isolated Redis protocol fixture. `tests/integration/redis-events.test.ts` exercises the Lua scripts against an explicitly configured disposable loopback Redis; use the existing `npm run test:integration` setup, never production storage.

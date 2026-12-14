@@ -3,10 +3,24 @@ site:
   title: Arrakis Control
   structure:
     - type: section
+      key: section-home
+      title: Home
+      description: Start here
+      path: home
+      default: true
+      children:
+        - type: space
+          key: space-home
+          title: Welcome
+          path: welcome
+          default: true
+          content:
+            directory: ./home
+    - type: section
       key: section-dashboard
       title: Dashboard
+      description: Install, configure and use the website
       path: dashboard
-      default: true
       children:
         - type: space
           key: space-dashboard-docs
@@ -18,6 +32,7 @@ site:
     - type: section
       key: section-bot
       title: Bot
+      description: Install, configure and use the Discord bot
       path: bot
       children:
         - type: space
@@ -27,9 +42,20 @@ site:
           default: true
           content:
             directory: ./bot
+    - type: section
+      key: section-game-guides
+      title: Game guides
+      description: "Member how-tos and Dune: Awakening guides"
+      path: game-guides
+      children:
         - type: space
           key: space-game-guides
           title: Dune game guides
           path: game-guides
+          default: true
           content:
             directory: ./game-guides
+    - type: external-link
+      key: link-discord
+      title: Discord
+      url: https://discord.gg/UaFvK5ebGU
