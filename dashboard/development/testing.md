@@ -16,6 +16,21 @@ Config: `vitest.config.mjs`; includes `tests/**/*.test.ts`, audit output off, in
 `TEST_REDIS_CLUSTER_NODES` is set. Architecture tests enforce import boundaries, API boundaries, acyclic dependencies, naming, retired
 directories and the root-file allowlist. Add the smallest test that proves a fix. Do not skip or weaken tests to get green.
 
+### Bot API contract
+
+`tests/api/bot-api-contract.test.ts` checks every `/api/v1/bot/*` route the bot calls against the shared examples in
+`tests/fixtures/bot-api/`. The bot keeps a byte-identical copy and parses it with its dashboard clients, so a change on either
+side that breaks the other fails a test. Change an example here first, then copy the folder to the bot; set `ARRAKIS_BOT_DIR` to a
+bot checkout to compare the copies. The daily Updater Sync workflow also compares them (`npm run updater:sync:check`). See the [fixture README](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/tests/fixtures/bot-api/README.md).
+
+### Game chat contract
+
+`tests/unit/chat/chat-map-contract.test.ts` checks the chat.map codec (`features/chat/server/protocol.ts`) and the Discord relay
+parser (`features/chat/discord-relay.ts`) against the shared examples in `tests/fixtures/chat-map/`: exact encoded bodies, messages
+to accept or refuse, and the bot's `[Discord] Name: text` lines. The bot keeps a byte-identical copy and tests its own codec and relay
+line against it. Change an example here first, then copy the folder to the bot; set `ARRAKIS_BOT_DIR` to compare the copies. See the
+[fixture README](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/tests/fixtures/chat-map/README.md).
+
 ## Browser (Playwright)
 
 `playwright.config.ts`: Chromium plus focused season Android/WebKit/iPhone projects, one worker, base URL `http://127.0.0.1:3100`, CI retries 1. Install both engines with `npx playwright install chromium webkit`. It starts `tests/helpers/browser-server.mjs`,
@@ -58,7 +73,7 @@ PowerShell: set the variable with `$env:TEST_REDIS_URL = 'redis://127.0.0.1:6391
 (`redis-cluster.test.ts`) checks slot placement and performs a live `CLUSTER FAILOVER` of the marketplace shard (with `FORCE` as a fallback). It
 is skipped on standalone Redis. The re-key CLI is executed from an empty temporary directory so it can never read a developer's `.env`.
 
-In CI, `CI / Redis Integration` uses a disposable `redis:7.4-alpine` service. The separate [Redis Cluster Integration workflow](../../.github/workflows/redis-cluster.yml) runs on `v2` pushes, weekly and on manual dispatch. It starts three masters and three replicas, runs the full integration suite, records final topology after failover, retains logs as the `redis-cluster-results` artifact for seven days and removes its containers. It remains outside the stable required PR gate. Manual dispatch is available once the workflow exists on the default branch.
+In CI, `CI / Redis Integration` uses a disposable `redis:7.4-alpine` service. The separate [Redis Cluster Integration workflow](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/.github/workflows/redis-cluster.yml) runs on `v2` pushes, weekly and on manual dispatch. It starts three masters and three replicas, runs the full integration suite, records final topology after failover, retains logs as the `redis-cluster-results` artifact for seven days and removes its containers. It remains outside the stable required PR gate. Manual dispatch is available once the workflow exists on the default branch.
 
 Coverage includes real Lua for casino wallets, transfer intents and orchestration, seeds and rounds, chat history/delivery states, event revisions, guild collaboration, sessions, rate limits, audit and marketplace scripts. Transfer tests use real Redis with a fake Console port: concurrent starts, duplicate/replayed operations, uncertain withdrawals with explicit reconciliation, client-restart recovery, and a 201-intent recovery sweep spanning multiple pages. Round recovery interrupts final-state persistence after wallet settlement, reconnects, and verifies no duplicate payout. Cluster-only tests additionally verify full slot coverage, script placement, distributed sessions and graceful marketplace-shard failover under live traffic with counter invariants. Unit regressions ensure Cluster pool options never forward `db` (and therefore never issue `SELECT`) and that pool shutdown closes every connection. These checks do not verify a deployed Redis authentication/TLS setup or real Console transfers.
 

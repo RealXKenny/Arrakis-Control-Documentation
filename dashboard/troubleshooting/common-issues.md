@@ -39,4 +39,4 @@ provider quotas before a big launch (k6 script: `tests/load/dashboard.k6.js`).
 
 ## Still stuck
 
-[Troubleshooting index](README.md#collecting-information-for-a-report) explains what to collect. Security problems: [SECURITY.md](../../SECURITY.md).
+[Troubleshooting index](README.md#collecting-information-for-a-report) explains what to collect. Security problems: [SECURITY.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/SECURITY.md).

@@ -68,11 +68,11 @@ The inspected schema has encrypted account fields, `character_state = 'Active'` 
 
 ### New installation
 
-Use [create-chat-persona.sql](sql/create-chat-persona.sql) as an editable template for this inspected schema. Set the unused hex ID, Funcom ID, display name, existing server ID, matching partition/map/dimension and three reserved actor IDs before execution. Coordinate actor ID allocation with the server operator; checking that an ID is unused today does not reserve it against future game allocation. Account and player-state row IDs use their database sequence defaults; if previous manual inserts left sequences behind, have the operator reconcile them before creation.
+Use [create-chat-persona.sql](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/sql/create-chat-persona.sql) as an editable template for this inspected schema. Set the unused hex ID, Funcom ID, display name, existing server ID, matching partition/map/dimension and three reserved actor IDs before execution. Coordinate actor ID allocation with the server operator; checking that an ID is unused today does not reserve it against future game allocation. Account and player-state row IDs use their database sequence defaults; if previous manual inserts left sequences behind, have the operator reconcile them before creation.
 
 Run the whole transaction together. The template aborts on an existing persona, occupied actor IDs or missing server/partition. It supplies synthetic platform metadata and keeps the persona `Offline` with an `Active` character. SQL-only creation is specific to this schema and must be checked against future releases. The template was derived from the inspected schema and existing persona repair; it has not been executed against a fresh live game database.
 
-If the persona already exists, skip creation. Inspect its lookup and fix only missing fields. [repair-arrakis-control-persona.sql](sql/repair-arrakis-control-persona.sql) preserves the earlier repair for account 57/state row 17 and its specific server ID. It is a deployment-specific reference, not an install script or something to rerun after a successful setup. It intentionally aborts if actor links already exist.
+If the persona already exists, skip creation. Inspect its lookup and fix only missing fields. [repair-arrakis-control-persona.sql](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/sql/repair-arrakis-control-persona.sql) preserves the earlier repair for account 57/state row 17 and its specific server ID. It is a deployment-specific reference, not an install script or something to rerun after a successful setup. It intentionally aborts if actor links already exist.
 
 ### Verify the actual game lookup
 
@@ -156,7 +156,7 @@ Connect using a hostname covered by the certificate, or set `RABBITMQ_TLS_SERVER
 
 Discord-to-game messages get an `[Owner]` label when the Discord sender holds `OWNER_ROLE_ID` in the source server. For example: `[Discord] [Owner] Kenny: hello`. The bridge checks the message member roles directly; no player link, verification, Discord Adapter or Console player-profile lookup is required for this label. Game-to-Discord messages show the game sender without an Owner tag.
 
-The optional bridge connects directly from the bot machine to the game's RabbitMQ server. Each configured Discord channel sends human messages to its mapped game maps and receives their chat. Repeat a channel ID with different map keys to share one channel across maps. Discord messages appear through the registered game persona with `[Discord] Display Name: message` attribution. Incoming messages display the in-game character name resolved from the Console player directory, using the exact Funcom ID in the AMQP message.
+The optional bridge connects directly from the bot machine to the game's RabbitMQ server. Each configured Discord channel sends human messages to its mapped game maps and receives their chat. Repeat a channel ID with different map keys to share one channel across maps. Discord messages appear through the registered game persona with `[Discord] Display Name: message` attribution. The first `: ` ends the name, so a colon in a display name is written without the space after it (`Shai: Hulud` appears as `[Discord] Shai:Hulud: message`); line breaks and other control characters in a name become spaces, and names are cut to 80 characters. Incoming messages display the in-game character name resolved from the Console player directory, using the exact Funcom ID in the AMQP message.
 
 Add these variables to the bot machine's `.env` (replace the example IDs, host and password):
 
@@ -229,7 +229,7 @@ npm run build
 npm start
 ```
 
-For development, use `npm run dev` instead of the production start. Stop the previous instance first; two deployments can relay duplicates. The base bot still requires `TOKEN`, `CONSOLE_URL` and `CONSOLE_API_KEY`, as described in the [main README](../README.md). The RabbitMQ settings do not replace these values.
+For development, use `npm run dev` instead of the production start. Stop the previous instance first; two deployments can relay duplicates. The base bot still requires `TOKEN`, `CONSOLE_URL` and `CONSOLE_API_KEY`, as described in the [main README](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/README.md). The RabbitMQ settings do not replace these values.
 
 Verify startup logs list all configured routes and report that the map consumer is active. For each map with an online player, send a uniquely identifiable short Discord message, verify it in game, then send a game message and verify its map label in Discord. A partial-failure reply lists unconfirmed maps; some other maps may already have received the message, so avoid resending blindly.
 
@@ -237,7 +237,13 @@ Verify startup logs list all configured routes and report that the map consumer 
 
 Each game line is posted under the player's name and the chat it came from, such as **Keane · Hagga Basin** or **Keane · Proximity**, with the player's own Dune icon, so Discord groups a player's lines like a normal conversation. Game chat AI answers show as **Arrakis AI · Hagga Basin** with the bot's avatar. The bot posts these through one webhook per channel named `Arrakis Chat Bridge`, which it creates the first time (it needs **Manage Webhooks**) and reuses after that. Without that permission it posts plain lines as itself instead, like `` **Keane** `Hagga Basin` text ``, logs it once, and tries again after 10 minutes. `CHAT_BRIDGE_WEBHOOKS=off` always uses the plain lines. A character name containing "discord" or "clyde" (which Discord refuses for webhooks) also gets a plain line.
 
-Each player gets one of 120 icons, picked at random from the unused ones the first time they speak and stored in the `bot_chat_avatars` table (one row per Funcom ID; an icon belongs to one player only). The pictures are served by the dashboard at `<DASHBOARD_URL>/api/assets/chat-avatars/001.png` to `120.png`, so this needs `DASHBOARD_URL`, PostgreSQL and webhooks. Without them, or once all 120 are taken (logged once), players get one of Discord's default avatars. Deleting a row frees that icon.
+Each player gets one of 120 icons, picked at random from the unused ones the first time they speak and stored in the `bot_chat_avatars` table (one row per Funcom ID; an icon belongs to one player only, and `last_seen_at` records when they last spoke). Once all 120 are taken, a new player gets the icon of the player who has been quiet longest, if that player has not spoken in relayed chat for 30 days; the quiet player gets a new icon when they come back. Only when all 120 owners spoke in the last 30 days do new players get one of Discord's default avatars (logged once). The pictures are served by the dashboard at `<DASHBOARD_URL>/api/assets/chat-avatars/001.png` to `120.png`, so this needs `DASHBOARD_URL`, PostgreSQL and webhooks; without them players get default avatars. Deleting a row frees that icon.
+
+At startup the bot logs `Player icons are on` when the dashboard serves the icons, or `Player icons are not loading` with the reason (HTTP status, redirect or connection error). Open `<DASHBOARD_URL>/api/assets/chat-avatars/001.png` in a private browser window: if it doesn't show the icon there, Discord can't load it either. Common causes are a dashboard older than 2.0.19, a `DASHBOARD_URL` that is not the public address, and a firewall or Cloudflare bot protection in front of the dashboard (allow `/api/assets/*`).
+
+### Old relay lines cleanup
+
+After the update to 2.0.20 the bot removes, once per bridge channel, its own relay lines in the pre-2.0.19 format (`**[Hagga Basin] Keane:** text`). It reads back up to 50,000 messages per channel, bulk-deletes lines younger than 14 days (needs Manage Messages, otherwise one by one) and deletes older ones one by one. Member messages, webhook lines and the bot's other posts are never removed. A finished channel is recorded in the `bot_chat_cleanups` table and never cleaned again; an interrupted run starts over on the next start. Needs PostgreSQL; `CHAT_BRIDGE_CLEANUP=off` skips it.
 
 ### In-game character names in Discord
 

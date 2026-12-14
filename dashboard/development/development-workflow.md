@@ -54,4 +54,4 @@ Release, the checksummed archive and the egg ([production release](../deployment
 
 ## Pull requests
 
-Follow [CONTRIBUTING.md](../../CONTRIBUTING.md). Describe behaviour changes, security impact, tests run and tests not run. Keep unrelated changes out.
+Follow [CONTRIBUTING.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/CONTRIBUTING.md). Describe behaviour changes, security impact, tests run and tests not run. Keep unrelated changes out.

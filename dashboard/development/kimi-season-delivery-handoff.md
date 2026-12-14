@@ -13,7 +13,7 @@ Continue inside `D:\Arrakis-Control-Dashboard`, branch `feature/community-season
 3. Fix CI failures, commit logical milestones, push the feature branch and update the draft PR.
 4. Preserve existing functionality and unrelated changes. **Do not merge, deploy, publish a release or modify production player records.**
 
-Read [AGENTS.md](../../AGENTS.md) and [file organization](../architecture/file-organization.md) first. Before Next.js changes, read relevant local guides under `node_modules/next/dist/docs/`. Redis is the **only persistent store**; the maintainer explicitly superseded the original PostgreSQL requirements. Do not introduce another database or unnecessary dependencies.
+Read [AGENTS.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/AGENTS.md) and [file organization](../architecture/file-organization.md) first. Before Next.js changes, read relevant local guides under `node_modules/next/dist/docs/`. Redis is the **only persistent store**; the maintainer explicitly superseded the original PostgreSQL requirements. Do not introduce another database or unnecessary dependencies.
 
 The latest user instruction authorizes implementing Solaris **and items**, superseding the earlier request to keep execution unavailable in the feature. Execution still defaults off; implementing it does not authorize live test grants or deployment.
 
@@ -68,7 +68,7 @@ Official upstream code was inspected at RedBlink commit `480bb5f32c919cc75d7f062
 - [server.js](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/480bb5f32c919cc75d7f062e5ab03009ec01a983/console/api/src/server.js): `giveSingleItemRoute`, `grantPlayerItem`.
 - [duneDb.js](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/480bb5f32c919cc75d7f062e5ab03009ec01a983/console/api/src/duneDb.js): `giveItemToPlayer`.
 
-Preserve [RedBlink attribution](../../NOTICE.md). This is published-contract verification, **not live-provider staging**.
+Preserve [RedBlink attribution](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/NOTICE.md). This is published-contract verification, **not live-provider staging**.
 
 Solaris uses `GET /api/players/<pawn>/currency` and `POST /api/players/<pawn>/add-currency` with `{ currencyId: 0, amount: positiveNumber, confirmation: "ADD CURRENCY" }`. Require the exact amount, currency, expected string balance and an offline player in the receipt.
 

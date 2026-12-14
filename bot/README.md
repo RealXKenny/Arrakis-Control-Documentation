@@ -1,23 +1,62 @@
-# Guides
+---
+description: >-
+  The Arrakis Control Discord bot links members to their Dune: Awakening characters and runs a community's Discord:
+  tickets, moderation, alerts, leaderboards, game chat, music and server control.
+---
 
-| Guide                                                    | Covers                                                                    |
-| -------------------------------------------------------- | ------------------------------------------------------------------------- |
-| [Pterodactyl egg](pterodactyl.md)                        | Creating the server, variables, secrets, certificates                     |
-| [Automatic updates](automatic-updates.md)                | Verified self-updates, custom-file safety, conflicts, migration           |
-| [Operations runbook](operations.md)                      | Start and stop, health signals, backups, upgrades, retention, launch list |
-| [Feature reference](features.md)                         | Behaviour, settings and limits of every feature                           |
-| [Command groups](commands.md)                            | Every command group and subcommand with its access level                  |
-| [RabbitMQ ↔ Discord](rabbitmq-discord.md)                | Game chat bridge, TLS, routing, troubleshooting                           |
-| [Music](music.md) and [Lavalink](lavalink/)              | Music lounge and the supplied Lavalink profile                            |
-| [Voice rooms](voice-rooms.md)                            | Join-to-create rooms and their controls                                   |
-| [Staff applications](staff-applications.md)              | Application panel and review flow                                         |
-| [Honeypot](honeypot.md)                                  | Spam-trap channels and their consequences                                 |
-| [Suggestion assistant](suggestions.md)                   | Suggestion forum tagging, status panel, summaries and feature linking     |
-| [Chatbot](chatbot.md)                                    | Homemade chatbot: what it knows, who can use it, teaching it answers      |
-| [Poker Activity](poker.md)                               | Launching the dashboard's Hold'em Activity                                |
-| [Convoy](convoy.md)                                      | Server resource graphs                                                    |
-| [Changelog synchronization](changelog-synchronization.md) | Release announcements from the dashboard's changelog API                 |
-| [Security audit](security-audit.md)                      | Findings and controls                                                     |
-| [Single-guild scale plan](single-guild-scale-plan.md)    | Stability and scale work for one busy guild                               |
-| [V2 implementation checklist](v2-implementation-checklist.md) | Historical V2 implementation record                                   |
-| [SQL](sql/)                                              | Reference SQL                                                             |
+# Bot documentation
+
+<figure><img src="assets/panels/panel-bot-info.png" alt="Arrakis Control bot banner"><figcaption></figcaption></figure>
+
+Arrakis Control Bot is the Discord side of Arrakis Control. It serves one Dune: Awakening community: it links members
+to their in-game characters through the Console, keeps the community's panels up to date, warns about storms, spice
+and reboots, posts live leaderboards, bridges game chat, plays music and gives owners full server, backup, update and
+player control from Discord. It is the companion of the [dashboard](https://docs.crimson-skies.org/dashboard) and the
+service that posts both projects' release notes.
+
+## Start here
+
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody>
+<tr><td><strong>Getting started</strong></td><td>What you need, the Discord application, first start and the settings that matter most.</td><td><a href="getting-started.md">getting-started.md</a></td></tr>
+<tr><td><strong>Install on Pterodactyl</strong></td><td>Import the egg, enter the credentials and let the updater keep it current.</td><td><a href="pterodactyl.md">pterodactyl.md</a></td></tr>
+<tr><td><strong>Command reference</strong></td><td>Every slash command, its options and who can use it.</td><td><a href="command-reference.md">command-reference.md</a></td></tr>
+<tr><td><strong>Feature reference</strong></td><td>How each feature works and the settings that turn it on.</td><td><a href="features/README.md">README.md</a></td></tr>
+</tbody></table>
+
+## Newest features
+
+* [**Player bank**](features/economy.md#player-bank) and [**bounty board**](features/economy.md#bounty-board) in
+  Discord with `/bank` and `/bounty`.
+* [**Module switches from the dashboard**](features/owner-controls.md#module-switches-from-the-dashboard): pause the
+  chatbot, ticket helper, XP, suggestions, music requests or the honeypot from the dashboard's **Discord bot** page,
+  and refresh panels, post announcements and change channels there.
+* [**Owner database viewer**](database-viewer.md): owners browse the bot's PostgreSQL from the dashboard.
+* [**Ko-fi thank-you posts**](features/panels.md#ko-fi-thank-you-posts) and a [**donation panel**](features/panels.md#donation-panel).
+* [**Sticky notes**](features/members.md#sticky-notes) with `/sticky`, a role panel that builds itself with
+  [`/roles`](features/members.md#self-assignable-roles) and [**automatic member verification**](features/members.md#automatic-member-verification).
+* [**Spice, reboot and server health alerts**](features/game-world.md#deep-desert-spice-alerts), a
+  [**live player list**](features/game-world.md#live-player-list) and [**stat counter channels**](features/game-world.md#stat-counter-channels).
+* [**Player reports**](features/support-and-moderation.md#player-reports) from the ticket panel or a member's
+  **Apps** menu, and `/moderation ban` now bans the linked game character too.
+
+Every change is in the [release notes](https://docs.crimson-skies.org/dashboard/changelog/bot).
+
+## Set up and run
+
+| I want to… | Read |
+| --- | --- |
+| Install the bot | [Getting started](getting-started.md) · [Pterodactyl egg](pterodactyl.md) |
+| Keep it updated safely | [Automatic updates](automatic-updates.md) |
+| Run, monitor, back up and roll back | [Operations runbook](operations.md) |
+| Bridge Discord and game chat | [RabbitMQ ↔ Discord](rabbitmq-discord.md) |
+| Set up music, voice rooms or staff applications | [Music](music.md) · [Voice rooms](voice-rooms.md) · [Staff applications](staff-applications.md) |
+| Map staff roles to the dashboard | [Staff roles](staff-roles.md) |
+| Set up the honeypot, poker or Convoy graphs | [Honeypot](honeypot.md) · [Poker](poker.md) · [Convoy](convoy.md) |
+| Manage the suggestions forum or the chatbot | [Suggestion assistant](suggestions.md) · [Chatbot](chatbot.md) |
+| Publish Terms of Service and a Privacy Policy | [Terms and privacy](legal.md) |
+
+## Source and support
+
+The bot is open source at [RealXKenny/Arrakis-Control-Bot](https://github.com/RealXKenny/Arrakis-Control-Bot). Ask for
+help on [Discord](https://discord.gg/UaFvK5ebGU) or open an
+[issue](https://github.com/RealXKenny/Arrakis-Control-Bot/issues).

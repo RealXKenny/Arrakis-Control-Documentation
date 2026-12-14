@@ -1,6 +1,6 @@
 # Appearance sources and attribution
 
-The palette catalog/helper approach adapts work from **RedBlink's dune-awakening-selfhost-docker**, with theme/picker contributions by **yacketrj** and upstream contributors. Root [LICENSE](../../LICENSE) retains RedBlink's MIT notice and terms. Original dashboard adaptations remain MIT except the separately identified dataset below.
+The palette catalog/helper approach adapts work from **RedBlink's dune-awakening-selfhost-docker**, with theme/picker contributions by **yacketrj** and upstream contributors. Root [LICENSE](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/LICENSE) retains RedBlink's MIT notice and terms. Original dashboard adaptations remain MIT except the separately identified dataset below.
 
 ## Reviewed sources
 

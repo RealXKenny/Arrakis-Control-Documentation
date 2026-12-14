@@ -1,0 +1,210 @@
+# Table of contents
+
+* [Dashboard documentation](README.md)
+* [Screenshots](screenshots.md)
+
+## Getting started
+
+* [Getting started](getting-started/README.md)
+  * [Introduction](getting-started/introduction.md)
+  * [Requirements](getting-started/requirements.md)
+  * [Quick start](getting-started/quick-start.md)
+  * [First run](getting-started/first-run.md)
+  * [End-to-end setup with RedBlink](getting-started/end-to-end-redblink-setup.md)
+* [Installation](installation/README.md)
+  * [Pterodactyl](installation/pterodactyl.md)
+  * [Production on Linux or Windows](installation/production.md)
+  * [Reverse proxy and Cloudflare](installation/reverse-proxy.md)
+  * [Local development](installation/local-development.md)
+  * [Updating](installation/updating.md)
+* [Configuration](configuration/README.md)
+  * [Environment variables](configuration/environment-variables.md)
+  * [Authentication](configuration/authentication.md)
+  * [Discord OAuth](configuration/discord-oauth.md)
+  * [Dune Console](configuration/dune-console.md)
+  * [Redis](configuration/redis.md)
+  * [Redis Cluster](configuration/redis-cluster.md)
+  * [Logging and the audit trail](configuration/logging.md)
+  * [Rate limiting](configuration/rate-limiting.md)
+* [Integrations](integrations/README.md)
+  * [RedBlink Dune Docker](integrations/redblink-dune-docker.md)
+  * [Dune Console API](integrations/dune-console-api.md)
+  * [Discord](integrations/discord.md)
+  * [Discord announcements](integrations/webhooks.md)
+
+## Your character and the world
+
+* [All features](features/README.md)
+* [Portal, status and market](features/dashboard.md)
+* [Portal widgets](features/portal-widgets.md)
+* [Character, holdings and storage](features/player-management.md)
+* [Progression planner](features/progression.md)
+* [Personal tasks](features/personal-tasks.md)
+* [Vehicles](features/vehicles.md)
+* [Fleet tools and expeditions](features/vehicle-expeditions.md)
+* [Live map](features/maps.md)
+* [Live map stream](features/live-map-stream.md)
+* [Live game chat](features/live-chat.md)
+* [Notifications](features/notifications.md)
+* [Notification preferences](features/notification-preferences.md)
+* [Actionable inbox](features/actionable-inbox.md)
+* [Saved activity views](features/activity-views.md)
+* [Command palette](features/command-palette.md)
+* [Mobile quick actions](features/mobile-quick-actions.md)
+* [Appearance studio](features/appearance.md)
+* [Languages](features/languages.md)
+
+## Bases
+
+* [Base upkeep](features/base-upkeep.md)
+* [Base backups](features/base-backups.md)
+* [Base marketplace](features/marketplace.md)
+
+## Bank, trading and Solaris
+
+* [Player bank, trades and guild bank](features/bank.md)
+* [Bounty board](features/bounties.md)
+* [Market planner](features/market-planner.md)
+* [The Solaris Exchange (casino)](features/solaris-exchange.md)
+* [Poker Activity](features/poker-activity.md)
+
+## Leaderboards and rewards
+
+* [Solaris leaderboard](features/solaris-leaderboard.md)
+* [Dungeon leaderboard](features/dungeon-leaderboard.md)
+* [Weekly PvP and playtime races](features/weekly-races.md)
+* [Guild wars scoreboard](features/guild-wars.md)
+* [Achievements](features/achievements.md)
+* [Daily login streaks](features/login-streaks.md)
+* [Unwrapped](features/unwrapped.md)
+
+## Guilds
+
+* [Guilds](features/guilds.md)
+* [Recruitment and applications](features/guild-recruitment.md)
+* [Projects, crafting and shared supplies](features/guild-projects.md)
+* [Operations and logistics](features/guild-logistics.md)
+
+## Community
+
+* [Community events](features/community-events.md)
+* [Event registration and waiting lists](features/event-registration.md)
+* [Event submissions and judging](features/event-submissions.md)
+* [Community calendar](features/community-calendar.md)
+* [Community seasons and the season pass](features/community-seasons.md)
+* [Automatic seasons](features/automatic-seasons.md)
+* [Advent calendar](features/advent-calendar.md)
+* [Roadmap](features/roadmap.md)
+* [Public changelog API](features/public-changelogs.md)
+* [Ko-fi donations](features/kofi-donations.md)
+
+## Account and privacy
+
+* [Sessions](features/sessions.md)
+* [Privacy center](features/privacy-center.md)
+* [Personal data controls](features/personal-data.md)
+* [Data freshness and outages](features/data-freshness.md)
+* [Terms of Service and Privacy Policy](features/legal-pages.md)
+
+## Staff tools
+
+* [Staff backends: moderator, admin, owner](administration/staff.md)
+* [Staff roles across bot and dashboard](administration/staff-roles.md)
+* [Administrators](administration/administrators.md)
+* [Discord bot page](features/bot-control.md)
+* [Owner database viewer](administration/database-viewer.md)
+* [Moderator case workspace](features/moderator-cases.md)
+* [Player assistance](features/player-assistance.md)
+* [Audit logs](features/audit-logs.md)
+* [Session management](administration/session-management.md)
+
+## Running the dashboard
+
+* [Administration](administration/README.md)
+  * [Backups and restore](administration/backups.md)
+  * [Maintenance](administration/maintenance.md)
+  * [Monitoring](administration/monitoring.md)
+  * [Service status board](features/service-monitoring.md)
+  * [Disaster recovery](administration/disaster-recovery.md)
+* [Deployment](deployment/README.md)
+  * [Deployment checklist](deployment/deployment-checklist.md)
+  * [Automatic updates](deployment/automatic-updates.md)
+  * [Production release](deployment/production-release.md)
+  * [Staging verification](deployment/staging.md)
+  * [Migrations](deployment/migration.md)
+  * [Rollback](deployment/rollback.md)
+  * [GitHub Actions](deployment/github-actions.md)
+* [Security](security/README.md)
+  * [Security overview](security/security-overview.md)
+  * [Production hardening](security/production-hardening.md)
+  * [Secrets management](security/secrets-management.md)
+  * [Redis security](security/redis-security.md)
+  * [Release verification](security/release-verification.md)
+  * [Incident response](security/incident-response.md)
+  * [Audit, 2026-11-26](security/audit-2026-11-26.md)
+  * [Audit, 2026-11-16](security/audit-2026-11-16.md)
+* [Troubleshooting](troubleshooting/README.md)
+  * [Common issues](troubleshooting/common-issues.md)
+  * [Startup errors](troubleshooting/startup-errors.md)
+  * [Build errors](troubleshooting/build-errors.md)
+  * [Console connection](troubleshooting/console-connection.md)
+  * [Discord login](troubleshooting/discord-login.md)
+  * [Redis errors](troubleshooting/redis-errors.md)
+  * [Pterodactyl errors](troubleshooting/pterodactyl-errors.md)
+
+## API
+
+* [API reference](api/README.md)
+  * [Authentication](api/authentication.md)
+  * [Players, portal and bases](api/players.md)
+  * [Guilds](api/guilds.md)
+  * [Marketplace](api/marketplace.md)
+  * [Server, maps, market and bot](api/server.md)
+  * [Errors](api/errors.md)
+  * [Rate limits](api/rate-limits.md)
+
+## Development
+
+* [Development](development/README.md)
+  * [Development workflow](development/development-workflow.md)
+  * [Architecture](development/architecture.md)
+  * [Project structure](development/project-structure.md)
+  * [Design system](development/design-system.md)
+  * [Shared UI helpers](development/shared-ui.md)
+  * [Testing](development/testing.md)
+  * [Debugging](development/debugging.md)
+  * [GitHub Actions](development/github-actions.md)
+  * [Branch rulesets](development/github-branch-rulesets.md)
+* [Architecture notes](architecture/README.md)
+  * [Background workers](architecture/background-workers.md)
+  * [Caching and upstream requests](architecture/caching.md)
+  * [File organization](architecture/file-organization.md)
+  * [Repository inventory](architecture/repository-inventory.md)
+  * [Migration history](architecture/migration-history.md)
+  * [Cleanup report](architecture/cleanup-report.md)
+* [Project history](development/project-history.md)
+  * [Version 2 implementation checklist](development/v2-community-implementation-checklist.md)
+  * [Expansion backlog](development/expansion-backlog.md)
+  * [Community seasons progress](development/community-seasons-progress.md)
+  * [Solaris Exchange progress](development/solaris-casino-progress.md)
+  * [Season delivery handoff](development/kimi-season-delivery-handoff.md)
+
+## Reference
+
+* [Reference](reference/README.md)
+  * [Commands](reference/commands.md)
+  * [Configuration examples](reference/configuration-examples.md)
+  * [Supported platforms](reference/supported-platforms.md)
+  * [Glossary](reference/glossary.md)
+  * [FAQ](reference/faq.md)
+* [Release notes](changelog/README.md)
+  * [Dashboard](changelog/dashboard.md)
+  * [Bot](changelog/bot.md)
+* [Legal and credits](legal/README.md)
+  * [Third-party licenses](legal/THIRD_PARTY_LICENSES.md)
+  * [Trademarks](legal/TRADEMARKS.md)
+  * [Fonts](legal/font-provenance.md)
+  * [Appearance sources](legal/appearance-provenance.md)
+  * [Battle pass reference](legal/battle-pass-provenance.md)
+  * [Casino dealer voice pack](legal/casino-voice-pack.md)
+  * [Chat relay avatars](legal/chat-avatars.md)

@@ -1,5 +1,4 @@
-# Actionable inbox (N092)
-
+# Actionable inbox
 Open **Notifications → Actionable inbox** or `/inbox`. One view combines reported asset needs, supply follow-ups, operation briefings, scheduled community events and active queued restarts. Filter by category or urgent priority, then follow the action link to the source workspace. Refresh is explicit; there is no background polling or automatic game mutation.
 
 ## Sources and limits

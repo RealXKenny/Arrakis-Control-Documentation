@@ -1,5 +1,4 @@
-# Fleet tools and expeditions (N031–N040)
-
+# Fleet tools and expeditions
 Solo vehicle and exploration planning. **Vehicles → Fleet tools** covers N031–N035; **Assets → Fleet → Expeditions** (`/expeditions`) covers N036–N040. Everything is read-only toward the game: no tool renames, moves, refuels, repairs, reserves or teleports anything.
 
 ## Verified fleet reading (N031, N033, N035)

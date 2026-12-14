@@ -2,7 +2,7 @@
 
 > **Attribution.** [dune-awakening-selfhost-docker](https://github.com/Red-Blink/dune-awakening-selfhost-docker) is an
 > independent project by **RedBlink**, MIT licensed, Copyright (c) 2026 RedBlink. Arrakis Control Dashboard incorporates or adapts
-> software from it (see [NOTICE](../../NOTICE.md), [LICENSE](../../LICENSE) and [third-party licenses](../legal/THIRD_PARTY_LICENSES.md)).
+> software from it (see [NOTICE](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/NOTICE.md), [LICENSE](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/LICENSE) and [third-party licenses](../legal/THIRD_PARTY_LICENSES.md)).
 > This page is an original explanation based on RedBlink's published `docs/` folder (reviewed November 2026). The RedBlink docs
 > and code are not Arrakis work, and where this page and the RedBlink docs disagree, **RedBlink's docs win** for RedBlink behaviour.
 > Arrakis Control Dashboard is not affiliated with Funcom or the Dune IP owners ([trademarks](../legal/TRADEMARKS.md)).

@@ -1,5 +1,4 @@
-# Personal data controls (N099)
-
+# Personal data controls
 Open **More → Personal data** (`/personal-data`) to export or erase your saved dashboard notes, plans, sharing snapshots, saved activity views and your progression planner and journal. Notes, sharing and views need no linked game character or guild; the progression planner and journal belong to your currently linked character. Each request derives ownership from the verified session; no owner supplied by the browser can select another account.
 
 ## Covered content

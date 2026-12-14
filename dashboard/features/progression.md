@@ -1,12 +1,11 @@
-# Progression planner (N011–N020)
-
+# Progression planner
 Open **Personal → Progression** (`/progression`). The planner keeps private goals, plans and notes for your dashboard account **and the exact linked character** that the Discord adapter reports. Linking a different character opens a separate, empty planner; the old one is never applied to the new character. Game readings are read-only observations from the same session-owned profile the Character page uses. Nothing in the planner moves items or currency, grants progress or performs a game action.
 
 ## Sections
 
 | Item | Where                   | What it does                                                                                                                                                                                                                         |
 | ---- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| N011 | Goals, portal           | Goal board for level, faction reputation, specialization level, journey objective, Solari savings and custom milestones. Up to 8 goals can be pinned; pinned goals appear on `/portal` with their current state.                     |
+| N011 | Goals, portal           | Goal board for level, faction reputation, specialization level, journey objective, Solari savings and custom milestones. Up to 8 goals can be pinned; pinned goals appear on the Portal (`/`) with their current state.              |
 | N012 | Research                | Research wishlist split into **Next to pursue** (by priority) and **Unlocked (self-reported)**. The Console does not report research, so every status is the member's own record.                                                    |
 | N013 | Skill builds            | Up to 10 saved builds with planned specialization levels, compared with the levels the Console currently reports, plus unspent skill points. Unreported tracks stay **unknown**.                                                     |
 | N014 | Research                | Recipe-unlock checklist ticked by the member. A held schematic (inventory type 30) with exactly the same name is shown as an observation only, never as proof the recipe is unlocked.                                                |

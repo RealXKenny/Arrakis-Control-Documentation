@@ -1,5 +1,4 @@
-# Saved activity views (N100)
-
+# Saved activity views
 Open **More → Activity views** (`/activity-views`) to create private named dashboard setups for building, exploration, logistics or your own activities. PR #8 defines N100 as saved dashboard views preserving filters, widgets and planning context. The implementation covers the existing portal, actionable inbox and personal task list without inventing new monitoring sources.
 
 ## What a view preserves

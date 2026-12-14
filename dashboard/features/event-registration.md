@@ -1,5 +1,4 @@
-# Event registration and waiting lists (N075)
-
+# Event registration and waiting lists
 Published upcoming/open community events with a future start can accept registrations from signed-in members. Registration closes at the reported start, when the event ends, or when it is cancelled/completed. An unscheduled event never receives a guessed registration deadline.
 
 Each event has fixed bounds of **100 attendee seats and 100 waiting-list positions**. A full attendee list offers a waiting list; when both are full, registration fails closed. Members can cancel a registration or leave the waiting list. Cancelling an attendee seat while registration remains open promotes exactly one waiting member, selected by original waiting time and then account ID as a deterministic tie-breaker. Cancellation after closure or event cancellation does not promote anyone.

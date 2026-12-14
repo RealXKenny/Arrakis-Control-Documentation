@@ -1,0 +1,35 @@
+# Feature reference
+
+How each bot feature behaves, the settings that turn it on and its limits, grouped by area. Every command is listed in the [command reference](../command-reference.md).
+
+## [Members, roles and languages](members.md)
+
+Languages, Community leveling, Self-assignable roles, Automatic member verification, Sticky notes, Interactive command help, Link previews, Dashboard reminders.
+
+## [Tickets, reports and moderation](support-and-moderation.md)
+
+Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Honeypot moderation.
+
+## [Game chat, storms and alerts](game-world.md)
+
+Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels.
+
+## [Leaderboards, bank and market](economy.md)
+
+Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel, Player bank, Bounty board.
+
+## [Voice, music, events and fun](community.md)
+
+Join-to-create voice rooms, Lavalink music lounge, Poker Activity, Giveaways, Community event attendance.
+
+## [Guides, suggestions and the chatbot](guides-and-ai.md)
+
+Game guide forums, Suggestion forum assistant, Chatbot.
+
+## [Panels, announcements and donations](panels.md)
+
+Community FAQ panel, Server settings panel, Donation panel, Ko-fi thank-you posts, Release announcements, Persistent panels, Panel artwork.
+
+## [Owner and staff controls](owner-controls.md)
+
+Module switches from the dashboard, Owner server controls, Owner update controls, Backup controls, Owner player administration.
