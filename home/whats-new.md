@@ -18,6 +18,22 @@ Highlights of the latest releases. Every change is in the full release notes:
   number of spots and an optional role ping. Members press **Join** or **Leave**, the post shows who is in, and it
   closes when the group is full or the time runs out.
   [Community features](https://docs.crimson-skies.org/bot/features/community#find-a-group-lfg)
+* **Your events in your own calendar app.** The community calendar can give you a private feed link with the events
+  you signed up for. Add it to Google Calendar, Outlook or Apple Calendar once and it stays up to date; you can make a
+  new link or turn it off at any time.
+  [My events calendar](https://docs.crimson-skies.org/dashboard/features/community-calendar#my-events-calendar-162)
+* **Saved map layer sets.** Save the map layers you use together (say, resources and bases) under a name and switch
+  to them with one click.
+  [Saved layer sets](https://docs.crimson-skies.org/dashboard/features/maps#saved-layer-sets-144)
+* **Incidents on the status page.** When something is down, the status page shows what staff know, updates as they
+  learn more and keeps a history of past incidents.
+  [Incidents](https://docs.crimson-skies.org/dashboard/features/service-monitoring#incidents-156)
+* **Giveaway entry rules.** Some giveaways now say **Who can enter**: a linked character, a minimum server level or a
+  role. If you don't qualify yet, the bot tells you privately which ones you're missing.
+  [Giveaways](https://docs.crimson-skies.org/bot/features/community#giveaway-entry-rules-and-rerolls)
+* **Squad voice rooms.** Join a squad channel such as Duo, Squad of 4 or Raid of 10 and you get your own room already
+  limited to that many players. It closes when everyone leaves.
+  [Squad room templates](https://docs.crimson-skies.org/bot/voice-rooms#squad-room-templates)
 
 ### For staff and guild leaders
 
@@ -42,6 +58,15 @@ Highlights of the latest releases. Every change is in the full release notes:
   of Settings. [Guild recruitment](https://docs.crimson-skies.org/dashboard/features/guild-recruitment)
 * **Tested on Firefox and Safari.** The dashboard's browser tests now run on Firefox and Safari (WebKit) as well as
   Chrome, so a page that breaks in one of them is caught before release.
+* **Audit log filters and export.** Filter the audit log by action, person, outcome and dates, share the filtered view
+  as a link, and download it as CSV (administrators) or JSON (owner). Every download is itself logged.
+  [Staff tools](https://docs.crimson-skies.org/dashboard/administration/staff)
+* **Fairer giveaway rerolls.** `/giveaway start` takes entry rules, and `/giveaway reroll winner:` swaps out just one
+  winner while the others keep their win. Every reroll is logged with who ran it.
+  [Giveaway entry rules and rerolls](https://docs.crimson-skies.org/bot/features/community#giveaway-entry-rules-and-rerolls)
+* **Squad room templates.** `/voice templates` turns a voice channel into a template with a name and player limit; the
+  voice panel lists them for members.
+  [Squad room templates](https://docs.crimson-skies.org/bot/voice-rooms#squad-room-templates)
 
 ## Bot and dashboard 2.1.0
 

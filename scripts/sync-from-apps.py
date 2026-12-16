@@ -162,7 +162,7 @@ BOT_FEATURE_PAGES = [
         "Link previews", "Interactive command help", "Dashboard reminders"]),
     ("support-and-moderation", "Tickets, reports and moderation", [
         "Support tickets", "Message archive and edit/delete logs", "Staff applications", "Discord AutoMod rules",
-        "Warning points", "Honeypot moderation"]),
+        "Warning points", "Raid mode", "Honeypot moderation"]),
     ("game-world", "Game chat, storms and alerts", [
         "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Stat counter channels",
         "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts"]),

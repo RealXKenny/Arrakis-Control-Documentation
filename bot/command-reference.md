@@ -21,9 +21,9 @@ Run a giveaway: members press Enter and the bot draws the winners. Needs **Manag
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/giveaway start` | `prize` `duration` `[winners]` `[channel]` `[starts]` | Start a giveaway in this channel or another one. |
+| `/giveaway start` | `prize` `duration` `[winners]` `[channel]` `[starts]` `[require_linked]` `[min_level]` `[required_role]` | Start a giveaway in this channel or another one. |
 | `/giveaway end` | `id` | End a giveaway now and draw its winners, or cancel one that hasn't been posted yet. |
-| `/giveaway reroll` | `id` | Draw one more winner for a giveaway that has ended. |
+| `/giveaway reroll` | `id` `[winner]` | Replace one winner of an ended giveaway, or draw one more winner. |
 | `/giveaway list` | – | See the giveaways that are running. |
 
 ### /remind
@@ -46,6 +46,7 @@ Create and manage temporary voice rooms.
 | `/voice setup` | `join` `category` `panel` | Configure join-to-create rooms (Manage Server required). |
 | `/voice panel` | – | Restore the voice control panel (Manage Server required). |
 | `/voice disable` | – | Stop new rooms; existing rooms keep working (Manage Server required). |
+| `/voice templates` | `action` `[channel]` `[name]` `[players]` | Add, remove or list squad room templates (Manage Server required). |
 | `/voice rename` | `name` | Rename the room you own and are currently in. |
 | `/voice limit` | `users` | Set your room's user limit. |
 | `/voice lock` | – | Prevent new members from joining your room. |
@@ -310,6 +311,7 @@ Moderation commands and controls.
 | `/moderation warnings` | `user` | See a member's warnings and the points that count right now. |
 | `/moderation unwarn` | `warning` | Remove a warning so its points stop counting. |
 | `/moderation automod` | `[action]` `[alert-channel]` | Set up AutoMod rules against scam links, mass mentions and invite spam. |
+| `/moderation raid` | `action` `[slowmode]` `[pause-invites]` `[hold-joins]` `[review-channel]` `[member]` `[held]` | Raid mode: slowmode, paused invites and new members held for review. |
 
 ### /player
 

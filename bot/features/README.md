@@ -8,7 +8,7 @@ Languages, Community leveling, Self-assignable roles, Automatic member verificat
 
 ## [Tickets, reports and moderation](support-and-moderation.md)
 
-Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Warning points, Honeypot moderation.
+Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Warning points, Raid mode, Honeypot moderation.
 
 ## [Game chat, storms and alerts](game-world.md)
 
