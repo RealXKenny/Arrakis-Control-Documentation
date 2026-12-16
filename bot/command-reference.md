@@ -166,6 +166,14 @@ Open a play-money Texas Hold'em table as a Discord Activity.
 | --- | --- | --- |
 | `/poker` | – | Open a play-money Texas Hold'em table as a Discord Activity. |
 
+### /lfg
+
+Find a group for a dungeon, PvP or a Deep Desert trip.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/lfg` | `activity` `spots` `[title]` `[ping]` `[open-for]` `[note]` | Find a group for a dungeon, PvP or a Deep Desert trip. |
+
 ## Economy and trading
 
 ### /bank
@@ -298,6 +306,10 @@ Moderation commands and controls.
 | `/moderation kick` | `user` `[reason]` | Kick a member from the server. |
 | `/moderation timeout` | `user` `minutes` `[reason]` | Timeout a member. |
 | `/moderation purge` | `amount` | Delete recent messages from this channel. |
+| `/moderation warn` | `user` `reason` `[points]` | Warn a member. Warning points add up and time the member out at set totals. |
+| `/moderation warnings` | `user` | See a member's warnings and the points that count right now. |
+| `/moderation unwarn` | `warning` | Remove a warning so its points stop counting. |
+| `/moderation automod` | `[action]` `[alert-channel]` | Set up AutoMod rules against scam links, mass mentions and invite spam. |
 
 ### /player
 

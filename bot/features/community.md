@@ -30,3 +30,9 @@ Community events on the dashboard (2.0.36 or later) can pay each attendee a Sola
 - **Paying is on the dashboard.** An administrator reviews the list on **Admin → Events** and presses **Pay attendees**. Nothing is paid from Discord.
 - **Reward DMs.** Each paid attendee gets a DM through the dashboard reminders feed (`event-payout` items, below) in their language, saying how many Solaris reached their bank.
 
+## Find a group (/lfg)
+
+Any member can post a looking-for-group message with `/lfg activity spots [title] [ping] [open-for] [note]`: a dungeon run, PvP, a Deep Desert trip, a spice harvest or something else, for 2 to 20 people counting the host. The post shows the host, who is in, the free spots and when it closes, with **Join**, **Leave** and **Close** buttons. It closes by itself when the last spot fills (and then pings everyone in the group once) or when its time runs out (30 minutes to a day, default 2 hours). The host or staff can close it early; the host can't leave their own group.
+
+`ping` mentions one role on the first post only. Members can only ping a role that allows mentions in Discord (unless they may mention every role anyway); @everyone and bot roles are refused. A member can host 2 open groups at once and a server can have 40. Posts are kept in PostgreSQL (`bot_lfg_posts`, created by the bot), and expired posts are closed within 30 seconds by the shard that holds the server.
+

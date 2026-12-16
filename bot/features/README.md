@@ -8,7 +8,7 @@ Languages, Community leveling, Self-assignable roles, Automatic member verificat
 
 ## [Tickets, reports and moderation](support-and-moderation.md)
 
-Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Honeypot moderation.
+Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Warning points, Honeypot moderation.
 
 ## [Game chat, storms and alerts](game-world.md)
 
@@ -20,7 +20,7 @@ Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel,
 
 ## [Voice, music, events and fun](community.md)
 
-Join-to-create voice rooms, Lavalink music lounge, Poker Activity, Giveaways, Community event attendance.
+Join-to-create voice rooms, Lavalink music lounge, Poker Activity, Giveaways, Community event attendance, Find a group (/lfg).
 
 ## [Guides, suggestions and the chatbot](guides-and-ai.md)
 

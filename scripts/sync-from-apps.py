@@ -162,7 +162,7 @@ BOT_FEATURE_PAGES = [
         "Link previews", "Interactive command help", "Dashboard reminders"]),
     ("support-and-moderation", "Tickets, reports and moderation", [
         "Support tickets", "Message archive and edit/delete logs", "Staff applications", "Discord AutoMod rules",
-        "Honeypot moderation"]),
+        "Warning points", "Honeypot moderation"]),
     ("game-world", "Game chat, storms and alerts", [
         "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Stat counter channels",
         "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts"]),
@@ -170,7 +170,7 @@ BOT_FEATURE_PAGES = [
         "Leaderboard command", "Player bank", "Bounty board", "CHOAM market command", "Trade rates panel",
         "Import Base panel"]),
     ("community", "Voice, music, events and fun", [
-        "Join-to-create voice rooms", "Lavalink music lounge", "Poker Activity", "Giveaways",
+        "Join-to-create voice rooms", "Lavalink music lounge", "Poker Activity", "Giveaways", "Find a group (/lfg)",
         "Community event attendance"]),
     ("guides-and-ai", "Guides, suggestions and the chatbot", [
         "Game guide forums", "Suggestion forum assistant", "Chatbot"]),

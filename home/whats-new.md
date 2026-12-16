@@ -3,8 +3,36 @@
 Highlights of the latest releases. Every change is in the full release notes:
 [dashboard](https://docs.crimson-skies.org/dashboard/changelog/dashboard) · [bot](https://docs.crimson-skies.org/dashboard/changelog/bot).
 
-## Dashboard 2.1.1
+## Bot and dashboard 2.1.1
 
+### For players
+
+* **Find a player on the live map.** A search box on the live map lists online players by name and jumps to the one
+  you pick; **Follow** keeps their marker centred until you turn it off or they log out. Staff can find anyone online;
+  guild members find each other once they turn on **Share my position with my guild** (it stays on for 12 hours).
+  [Maps](https://docs.crimson-skies.org/dashboard/features/maps#find-a-player-and-follow-them-101)
+* **The live map works from the keyboard.** Arrow keys pan, + and - zoom, Tab steps through the markers in view and
+  Enter and Escape open and close their details.
+  [Maps](https://docs.crimson-skies.org/dashboard/features/maps#keyboard-control-108)
+* **Find a group in Discord.** `/lfg` posts a group for a dungeon, PvP, a Deep Desert trip or a spice run with the
+  number of spots and an optional role ping. Members press **Join** or **Leave**, the post shows who is in, and it
+  closes when the group is full or the time runs out.
+  [Community features](https://docs.crimson-skies.org/bot/features/community#find-a-group-lfg)
+
+### For staff and guild leaders
+
+* **Guild bank daily limits.** Guild leaders can cap what each member may take from the guild bank per day. A
+  withdrawal past the limit becomes a request another manager must approve, nobody can approve their own, and the log
+  shows who approved each one.
+  [Bank](https://docs.crimson-skies.org/dashboard/features/bank#daily-withdrawal-limits-and-officer-approval-104)
+* **Warning points.** `/moderation warn` gives a member 1 to 10 points. Reaching set totals within 30 days times them
+  out automatically (by default 3 points: an hour, 5: a day, 8: a week). `/moderation warnings` shows a member's
+  history and `/moderation unwarn` takes a warning back. Warnings also show on the member's history on the dashboard.
+  [Warning points](https://docs.crimson-skies.org/bot/features/support-and-moderation#warning-points)
+* **AutoMod in one command.** `/moderation automod` creates or updates the bot's AutoMod rules right away, including a
+  new rule against scam links that pretend to be Discord or Steam, and can post every blocked message with the member
+  to a staff channel.
+  [Discord AutoMod rules](https://docs.crimson-skies.org/bot/features/support-and-moderation#discord-automod-rules)
 * **Guild officers and rank permissions.** Guild leaders can now choose what Officers and Members may manage on
   **My guild → Settings → Rank permissions**: the guild bank, projects, recruits (applications, applicant chat and
   onboarding) and guild events. Every guild tool checks the member's current in-game rank before acting. The defaults
