@@ -3,6 +3,18 @@
 Highlights of the latest releases. Every change is in the full release notes:
 [dashboard](https://docs.crimson-skies.org/dashboard/changelog/dashboard) · [bot](https://docs.crimson-skies.org/dashboard/changelog/bot).
 
+## Dashboard 2.1.1
+
+* **Guild officers and rank permissions.** Guild leaders can now choose what Officers and Members may manage on
+  **My guild → Settings → Rank permissions**: the guild bank, projects, recruits (applications, applicant chat and
+  onboarding) and guild events. Every guild tool checks the member's current in-game rank before acting. The defaults
+  match what each rank could do before, so nobody's access changes until the leader changes it.
+  [Guilds](https://docs.crimson-skies.org/dashboard/features/guilds)
+* **Application inbox moved.** Anyone allowed to handle recruits finds applications on the **Onboarding** tab instead
+  of Settings. [Guild recruitment](https://docs.crimson-skies.org/dashboard/features/guild-recruitment)
+* **Tested on Firefox and Safari.** The dashboard's browser tests now run on Firefox and Safari (WebKit) as well as
+  Chrome, so a page that breaks in one of them is caught before release.
+
 ## Bot and dashboard 2.1.0
 
 A reliability release that follows the December 15 game chat outage, when Discord messages stopped reaching the game.
