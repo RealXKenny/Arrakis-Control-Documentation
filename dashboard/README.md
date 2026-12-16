@@ -6,7 +6,7 @@ description: >-
 
 # Dashboard documentation
 
-<figure><img src="assets/screenshots/2.0.24/portal.webp" alt="The dashboard Portal with quick actions, field conditions and the Coriolis storm countdown"><figcaption><p>The Portal, the first page members see after signing in</p></figcaption></figure>
+<figure><img src="assets/screenshots/2.0.44/portal.webp" alt="The dashboard Portal with quick actions, field conditions and the Coriolis storm countdown"><figcaption><p>The Portal, the first page members see after signing in</p></figcaption></figure>
 
 Members sign in with Discord and see their own character, holdings, bases and vehicles, the live map of every region,
 the CHOAM market, leaderboards and weekly races, the player bank, bounties and their guild. Staff get moderator,

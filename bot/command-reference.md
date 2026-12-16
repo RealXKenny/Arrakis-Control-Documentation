@@ -21,8 +21,8 @@ Run a giveaway: members press Enter and the bot draws the winners. Needs **Manag
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/giveaway start` | `prize` `duration` `[winners]` `[channel]` | Start a giveaway in this channel or another one. |
-| `/giveaway end` | `id` | End a giveaway now and draw its winners. |
+| `/giveaway start` | `prize` `duration` `[winners]` `[channel]` `[starts]` | Start a giveaway in this channel or another one. |
+| `/giveaway end` | `id` | End a giveaway now and draw its winners, or cancel one that hasn't been posted yet. |
 | `/giveaway reroll` | `id` | Draw one more winner for a giveaway that has ended. |
 | `/giveaway list` | – | See the giveaways that are running. |
 
@@ -144,7 +144,7 @@ Keep a note at the bottom of a channel that moves down as members chat. Needs **
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/sticky set` | `channel` `[preset]` `[text]` `[after]` | Add or change a channel's sticky note, from a ready-made text or your own. |
+| `/sticky set` | `channel` `[preset]` `[text]` `[after]` `[ends]` | Add or change a channel's sticky note, from a ready-made text or your own. |
 | `/sticky remove` | `channel` | Remove a channel's sticky note and delete its message. |
 | `/sticky setup` | – | Add the ready-made sticky note to every channel named like a preset that has none. |
 | `/sticky list` | – | See every channel with a sticky note. |
@@ -294,6 +294,7 @@ Moderation commands and controls.
 | Command | Options | What it does |
 | --- | --- | --- |
 | `/moderation ban` | `user` `[reason]` | Ban a member from the server. |
+| `/moderation unban` | `user` `[reason]` | Unban a member, and lift their linked character's game ban. |
 | `/moderation kick` | `user` `[reason]` | Kick a member from the server. |
 | `/moderation timeout` | `user` `minutes` `[reason]` | Timeout a member. |
 | `/moderation purge` | `amount` | Delete recent messages from this channel. |

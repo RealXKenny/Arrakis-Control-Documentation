@@ -26,12 +26,24 @@ The same page queues jobs for the bot. Only the first shard asks for them (once 
 reports how it went on its next check, which it sends straight away. Nothing is retried, so an announcement is never
 posted twice; a job the bot took but never answered shows "No answer" on the page.
 
-| Job                 | What the bot does                                                                            |
-| ------------------- | -------------------------------------------------------------------------------------------- |
-| Refresh panel       | Updates (or posts again) one of the panels it keeps, like the control center's refresh menu  |
-| Refresh every panel | The same for every panel, one after another                                                  |
-| Announcement        | Posts a Components V2 card in a text or announcement channel; pings only the role picked     |
-| Restart (owner)     | Reports the job, then restarts every shard like the control center's Restart Bot button      |
+An announcement's link buttons (dashboard 2.0.43) arrive as `params.buttons`, a JSON array of `{ label, url }`. The bot
+posts only `https://` links with labels of up to 80 characters, five at most, and the labels come out of the text's
+3,500 characters; a job whose buttons it cannot read fails instead of posting without them.
+
+Announcements also carry a **Translate · Übersetzen · Traduire** button after the link buttons (in a row of its own when
+five links fill the first). A member who presses it gets a private copy of the announcement's title and text in their
+Discord language, written by the chatbot's AI model (`CHATBOT_AI`); each translation is kept in memory per text and
+language, so the model works once per language, not once per press. Members whose Discord language is English are told
+how to change it, and with the model off or busy they get a Google Translate link instead. Staff can untick the button on
+the dashboard, which sends `params.translate` = `off`; jobs without that param (older dashboards) get the button. Its
+label comes out of the text's 3,500 characters like the link buttons.
+
+| Job                 | What the bot does                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Refresh panel       | Updates (or posts again) one of the panels it keeps, like the control center's refresh menu                      |
+| Refresh every panel | The same for every panel, one after another                                                                      |
+| Announcement        | Posts a Components V2 card (with any link buttons) in a text or announcement channel; pings only the role picked |
+| Restart (owner)     | Reports the job, then restarts every shard like the control center's Restart Bot button                          |
 
 ### Channels and roles
 
@@ -55,7 +67,7 @@ The panel shows live stats: bot version, uptime, gateway ping, shard count, memb
 
 Bot buttons: **System Status** (enabled features), **Diagnostics** (versions, uptime, memory, event loop, database pools, loaded pieces, Discord rate limits, open circuits), **Community Stats** (tickets, staff applications, suggestions, giveaways, leveling, archived messages, voice rooms, reminders and honeypot counts, needs `DATABASE_URL`), **Refresh All Panels**, **Reload Modules**, **Resync Services** (game chat, voice, leveling and music controls), **Duplicate Threads** and **Restart Bot**.
 
-**Duplicate Threads** looks through every public thread the bot made (open and archived, in every channel it can read) for threads with the same name in the same channel, such as a patch notes thread or guide post that was posted twice. In each group the oldest thread stays, or, when a feature saved one as its own (patch notes, guide posts, release announcements, which needs `DATABASE_URL`), every saved one stays. The first press only lists the copies privately and changes nothing. Copies where only the bot wrote and nobody reacted get a **Remove N duplicates** button; pressing it looks again, re-checks each copy just before deleting it, deletes at most 100 per press, and in a text channel also deletes the bot's message the copy hung from. Copies members wrote in or reacted to are only listed, for staff to merge or delete by hand. The bot needs Manage Threads (and Manage Messages in text channels) to delete. The **Refresh one panel** menu re-renders a single persistent panel. A panel refresh covers every configured guild voice panel plus both the music control and now-playing messages.
+**Duplicate Threads** looks through every public thread the bot made (open and archived, in every channel it can read) for threads with the same name in the same channel, such as a patch notes thread or guide post that was posted twice. In each group the oldest thread stays, or, when a feature saved one as its own (patch notes, guide posts, release announcements, which needs `DATABASE_URL`), every saved one stays. The first press only lists the copies privately and changes nothing. Copies where only the bot wrote and nobody reacted get a **Remove N duplicates** button; pressing it looks again, re-checks each copy just before deleting it, deletes at most 100 per press, and in a text channel also deletes the bot's message the copy hung from. Copies members wrote in or reacted to are only listed, for staff to merge or delete by hand. The bot needs Manage Threads (and Manage Messages in text channels) to delete. About 10 minutes after each start the bot also runs this check by itself and, only when it finds copies, posts one summary in the bot control channel (`BOT_CONTROL_CHANNEL_ID`) with a **Review duplicates** button that opens the same private list; nothing is deleted until staff press **Remove N duplicates**. Without a control channel, or on shards other than 0, the automatic check is skipped. The **Refresh one panel** menu re-renders a single persistent panel. A panel refresh covers every configured guild voice panel plus both the music control and now-playing messages.
 
 Game server buttons (only when the Console is configured): **Server Status** (state, region, population, load, maps that are not ready, newest backup and health issues), **Services**, **Health Check** (the same checks as the staff health alerts with the `HEALTH_ALERT_*` limits, shown at once without their waiting periods; works without `HEALTH_ALERT_CHANNEL_ID`), **Backups** (how many and the newest), **Create Backup**, **Start Server**, **Restart Server** and **Stop Server**. Restart Bot and the three server power buttons ask for a second confirmation, and server writes are never retried. Every answer is private and every operation except Refresh Stats is recorded in the configured activity log. The Console API key needs the same permissions as the matching `/server` and `/backup` commands.
 

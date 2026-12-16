@@ -3,7 +3,67 @@
 Highlights of the latest releases. Every change is in the full release notes:
 [dashboard](https://docs.crimson-skies.org/dashboard/changelog/dashboard) · [bot](https://docs.crimson-skies.org/dashboard/changelog/bot).
 
-## December 2026: bot 2.0.31 and dashboard 2.0.40
+## Bot and dashboard 2.1.0
+
+A reliability release that follows the December 15 game chat outage, when Discord messages stopped reaching the game.
+
+* **Chat persona restore after a server wipe.** If a wipe removes the chat bridge's persona from the game database,
+  game chat still reaches Discord but Discord messages stop showing in game. The RabbitMQ guide now explains how to
+  spot that and has a script that restores the persona with its original IDs.
+  [Persona missing after a server wipe](https://docs.crimson-skies.org/bot/rabbitmq-discord#persona-missing-after-a-server-wipe)
+* **Live Chat says why Discord messages are missing.** When the bot and dashboard share one persona and
+  `CHAT_DISCORD_BOT_FUNCOM_ID` is not set, the dashboard now counts those messages as unverified relays and logs which
+  setting fixes it, instead of treating them as its own echoes. [Live chat](https://docs.crimson-skies.org/dashboard/features/live-chat)
+* **Node.js 22 or newer.** The dashboard now declares it, so the automatic updater won't install this release on an
+  older Node.js. The egg's standard Node.js 22 image is unaffected.
+
+## Mid-December 2026: bot 2.0.34 and dashboard 2.0.46
+
+### For players
+
+* **Season pass redesigned.** The season pass now reads like a battle pass: a level badge, a reward track with a
+  node for every level and a **Jump to your level** button. **Claim All** no longer leaves a reward marked as ready,
+  and season progress sync works for veteran characters and behind Cloudflare.
+  [Community seasons](https://docs.crimson-skies.org/dashboard/features/community-seasons)
+* **Holiday bonus week.** Weekly race prizes are doubled from December 28 to January 3, and winners of the last eight
+  weeks stay on the new **Hall of fame** tab. [Hall of fame](https://docs.crimson-skies.org/dashboard/features/hall-of-fame)
+* **Public player cards.** Share your character at a private link from the **Privacy** centre, now with an optional
+  **Ko-fi supporter** badge. [Player cards](https://docs.crimson-skies.org/dashboard/features/player-cards)
+* **Server config page.** `/server-config` shows the game server's settings as members may see them.
+  [Server config](https://docs.crimson-skies.org/dashboard/features/server-config)
+* **Translate button on announcements.** Press **Translate** under a bot announcement for a private copy in your
+  own Discord language.
+* **Advent and New Year.** A DM on December 24 before the last advent door opens (you can turn it off under the
+  calendar), and fireworks over the Portal at midnight on New Year's Eve.
+* **Rounder, calmer dashboard.** Rounded progress bars and live map controls, softer shadows that follow your theme,
+  and placeholder cards instead of "Loading…" text.
+
+### For staff and owners
+
+* **Rule book.** Edit the community rules under **Admin → Rule book**, with version history and an optional change
+  notice. The bot rebuilds the rules post in Discord within about 15 seconds.
+  [Rule book](https://docs.crimson-skies.org/dashboard/features/rule-book) · [Rules post](https://docs.crimson-skies.org/bot/features/panels#community-rules-post)
+* **Prize amounts.** Set each weekly race's prizes under **Admin → Prizes**; changes start with the race's next week.
+  [Weekly races](https://docs.crimson-skies.org/dashboard/features/weekly-races)
+* **Better announcements.** Up to five link buttons under a dashboard announcement, plus the Translate button.
+  [Discord bot page](https://docs.crimson-skies.org/dashboard/features/bot-control)
+* **Pause history.** The Discord bot page lists the last 50 pauses and resumes, and **Service status** shows paused
+  bot features to members.
+* **Scheduled giveaways and expiring sticky notes.** `/giveaway start starts:` and `/sticky set ends:`.
+  [Giveaways](https://docs.crimson-skies.org/bot/features/community#giveaways)
+* **`/moderation unban`.** Lifts the Discord ban and the linked character's game ban together.
+* **Offline and back-online alerts.** A DM when a watched Discord account goes offline, and another when it comes
+  back. [Offline alerts](https://docs.crimson-skies.org/bot/features/game-world#offline-alerts)
+* **Ko-fi supporter role.** Supporters who paid publicly with Discord connected get a role, which they can remove
+  themselves. [Ko-fi supporter role](https://docs.crimson-skies.org/bot/features/panels#ko-fi-supporter-role)
+* **More alerts and panels.** A storm countdown stat counter, quiet hours for spice alerts, price arrows on the trade
+  rates panel, bank and bounty totals in the weekly recap, and tags on patch notes threads.
+* **Database CSV export.** Download the open Redis value or page of PostgreSQL rows under **Owner → Database**.
+* **Roadmap by month.** Roadmap items show their planned month, with quarter tiles and a **Target month** filter.
+  [Roadmap](https://docs.crimson-skies.org/dashboard/features/roadmap)
+* **Player bank go-live.** The bank's go-live checklist and record. [Bank go-live](https://docs.crimson-skies.org/dashboard/deployment/bank-go-live)
+
+## Early December 2026: bot 2.0.31 and dashboard 2.0.40
 
 ### For players
 
