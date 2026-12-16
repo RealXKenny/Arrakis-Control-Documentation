@@ -36,6 +36,7 @@
 
 * [All features](features/README.md)
 * [Portal, status and market](features/dashboard.md)
+* [Server config](features/server-config.md)
 * [Portal widgets](features/portal-widgets.md)
 * [Character, holdings and storage](features/player-management.md)
 * [Progression planner](features/progression.md)
@@ -77,6 +78,7 @@
 * [Achievements](features/achievements.md)
 * [Daily login streaks](features/login-streaks.md)
 * [Unwrapped](features/unwrapped.md)
+* [Hall of fame](features/hall-of-fame.md)
 
 ## Guilds
 
@@ -105,6 +107,7 @@
 * [Personal data controls](features/personal-data.md)
 * [Data freshness and outages](features/data-freshness.md)
 * [Terms of Service and Privacy Policy](features/legal-pages.md)
+* [Player cards](features/player-cards.md)
 
 ## Staff tools
 
@@ -112,6 +115,7 @@
 * [Staff roles across bot and dashboard](administration/staff-roles.md)
 * [Administrators](administration/administrators.md)
 * [Discord bot page](features/bot-control.md)
+* [Rule book](features/rule-book.md)
 * [Owner database viewer](administration/database-viewer.md)
 * [Moderator case workspace](features/moderator-cases.md)
 * [Player assistance](features/player-assistance.md)
@@ -130,6 +134,7 @@
   * [Deployment checklist](deployment/deployment-checklist.md)
   * [Automatic updates](deployment/automatic-updates.md)
   * [Production release](deployment/production-release.md)
+  * [Player bank go-live](deployment/bank-go-live.md)
   * [Staging verification](deployment/staging.md)
   * [Migrations](deployment/migration.md)
   * [Rollback](deployment/rollback.md)

@@ -2,6 +2,76 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [2.1.0] - 2026-12-15
+
+### Improvements
+
+- **Live chat says why Discord messages are missing**: when the Discord bot and the dashboard share one chat persona and `CHAT_DISCORD_BOT_FUNCOM_ID` is not set (or names another ID), messages from Discord reached the game but never appeared in Live Chat, and the Chat Bridge log counted them as "echoes", the same as the dashboard's own messages. They are now counted as **unverified Discord relays**, and the Chat Bridge warns once with the setting that shows them. Only relays from the configured bot identity are shown, as before.
+- **Live chat troubleshooting**: the Live Chat guide now explains that **Sent** means RabbitMQ accepted the message, even when no player received it, and points to the bot guide's steps for restoring the chat persona after a game server wipe.
+
+### Upgrade Notes
+
+- The dashboard now declares Node.js 22 or newer in `package.json`, matching the Pterodactyl egg and CI. The automatic updater does not install a release on an older Node.js; the egg's standard Node.js 22 image is unaffected.
+
+## [2.0.46] - 2026-12-15
+
+### Improvements
+
+- **Season pass redesigned as a battle pass**: the **Season pass** page now reads like a real reward track. A level badge, a thicker XP bar and a preview of your next reward sit next to the season banner. The reward track has a progress rail with a numbered node for every level, filled up to where you are, and opens at the first reward waiting for you (or your current level), with a **Jump to your level** button to get back there. Reward cards are larger, with clear claimed (green tick), ready to claim (glowing gold) and locked (lock, faded art) states, and every tenth level is a wider **Milestone reward** card. The level chapters (Levels 1–10 and so on) show how far you are through each one. **Claim All Available** now sits on the reward track itself instead of a full-width bar further down, the automatic progress note is a slim strip, and a season with a single objective category shows it as one wide card instead of a lone tile in an empty row. Season pages keep their dark look in every theme.
+
+### Fixes
+
+- **Claim All no longer keeps saying rewards are ready**: after **Claim All Available** delivered everything, the season pass could still say "1 reward ready to claim". The page opens on the season list, which left out each reward's delivery state, so every unlocked reward with in-game items counted as unclaimed forever. The list now includes it, so the count drops as soon as rewards are delivered, and a reward card only shows **Claimed** once its in-game delivery is confirmed. When Claim All stops early (for example because you are still logged in to the game, or the game server did not answer), it now shows that reason instead of "Claim All finished".
+
+## [2.0.45] - 2026-12-15
+
+### Fixes
+
+- **Season progress sync no longer pauses on a proxy page**: behind Cloudflare or Nginx, the automatic season progress sync could stop with "The dashboard answered with a web page instead of season data (HTTP 502)". The dashboard closed idle connections after 5 seconds while Cloudflare keeps reusing them for up to 15 minutes, so a sync request could land on a connection that was just closing, and Cloudflare does not retry that kind of request. The dashboard now keeps idle connections open longer than Cloudflare and Nginx reuse them, and the season page retries a failed sync once after 3 seconds before it shows a pause message.
+- **Season progress sync works for veteran characters**: the sync stored every journey node a character had ever seen, so a character with thousands of finished codex, contract or story entries pushed the season tracking record past its size limit, and every sync failed. Only nodes that can still count are stored now (newly completed ones and ones not finished yet). A journey group the game does not report, or a node the dashboard cannot read, is skipped instead of failing the whole sync.
+- **Season errors show their real reason**: game data problems were answered with HTTP 502, which Cloudflare replaces with its own error page, so the season page could only say it got "a web page instead of season data". They now use statuses Cloudflare passes through (422 and 424), so the actual reason shows, and the page keeps retrying on its normal schedule.
+- **Clear reason when the egg update can't sign in to Pterodactyl**: the automatic egg update through the panel's admin area used to log "the panel refused the admin sign-in (500); check the admin user and password" whatever went wrong. A 500 is the panel failing, not a wrong password: Pterodactyl 1.x answers that way when its reCAPTCHA is on, which it is by default. The updater now reads the sign-in page and, when reCAPTCHA is on, stops before sending the password and says to turn it off under **Admin → Settings → Advanced**. Other failures are named for what they are: a wrong user or password, a refused session, rate limiting, or a server error of the panel (with the panel's error type), which says nothing about the password.
+
+## [2.0.44] - 2026-12-15
+
+### Improvements
+
+- **Rounded progress bars**: every progress bar on the dashboard now has fully rounded ends, on both the bar and its filling. That covers the Survival bars on the Character page (Health, Hydration, Spice addiction, Heat exhaustion and Cold), achievement progress, the Coriolis storm stages, the season level and objective bars, the building pieces on a base page and the story bar in Unwrapped. A bar whose reading is over its maximum, such as Health 260 / 205, still stops at full, and the numbers are shown as the game reports them.
+- **Rounded live map controls**: the live map's buttons, zoom controls, side panel, legend, search box, marker details and overlays now have the same soft corners as the rest of the dashboard. Full-screen map view stays edge to edge.
+- **Loading shapes instead of loading text**: the guild tabs (noticeboard, fleet, projects, polls, applications, availability, operations, templates, resource requests, onboarding, base directory and Landsraad campaign), the guild bank, player card settings and the admin and owner pages now show placeholder cards while they load, instead of a single "Loading…" line, so the page keeps its shape. Screen readers still hear the same loading message. The live chat, bases and market loading screens use the same shimmer.
+- **No empty gap in stat grids**: when the Character page or a base page has an odd number of stats, the last one now spans the full row instead of leaving an empty grey cell.
+- **Small corner fixes**: the accent line on player cards now sits inside the card's rounded corners, and the activity heatmap's cells and legend use softer corners.
+- **Softer depth on cards, buttons and menus**: cards and panels get a layered shadow with a faint lit top edge, buttons and tabs sit slightly raised, menus and pop-up forms float a step higher, and progress bars and text fields look gently pressed in. Shadows take their tint from your theme, so light themes get warm, soft shadows instead of grey ones. The site footer now follows your theme too, so its logo and links stay readable in light themes.
+- **Up-to-date documentation**: every screenshot in the documentation gallery and the README was recaptured from this release, with new pictures of the bank and achievements pages, and the hall of fame, public player cards and server config pages now have their own documentation pages.
+- **Finished roadmap items show as released**: an item closed as done on GitHub now always shows as **Released** on the roadmap page, even if its old **Planned** or **Testing** label was left on it.
+- **Player bank go-live record**: the bank go-live checklist now records when the bank opened on the live server, and stays as the checklist for any new server.
+
+## [2.0.43] - 2026-12-14
+
+### New Features
+
+- **Edit the community rules on the dashboard**: administrators get a new **Rule book** page under Admin. It holds the introduction, every numbered section and rule, the enforcement steps, the offences that go straight to a permanent ban and the closing words, and starts from the rules the Discord bot posts today. Saving shows what changes in rule-number terms (such as **Changed rule 3.2** or **Added rule 8.6**), asks for confirmation before any rule would get a new number, needs the admin step-up and is written to the audit log. The Discord bot rebuilds its rules post from every saved version, usually within 15 seconds. Needs Discord bot 2.0.32.
+- **Rule book history**: every save keeps a version with who saved it, when and which rules changed. The newest 30 are listed on the page, and any of them can be loaded back into the editor.
+- **Rule change notices**: tick **Post a change notice in the Discord rules channel** and write what members should know. The bot posts the notice once under the rules, with the changed rule numbers, and removes the previous notice.
+- **Link buttons on bot announcements**: the **Announcements** tab of the **Discord bot** page has a new **Link buttons** section. Add up to five buttons, each with its own text and an `https://` link, and the bot posts them as clickable buttons in one row under the announcement, so a post no longer needs a raw link pasted into its text. Announcements without buttons look as before. Needs Discord bot 2.0.32; an older bot posts the announcement without the buttons.
+- **Translate button on bot announcements**: announcements sent from the **Announcements** tab now end with a **Translate** button. Any member who presses it gets a private copy of the announcement in their own Discord language, translated by the Discord bot's AI model, and each language is translated once however many members press it. Untick **Add a Translate button** on the form to leave it off. Its label takes 33 of the message's 3,500 characters while it is on. Needs Discord bot 2.0.32.
+
+### Improvements
+
+- **The bot API contract is checked on every pull request**: a new Bot API Contract workflow runs the dashboard's bot API contract test and the Discord bot's own contract test against the shared examples in `tests/fixtures/bot-api/` on every pull request and on pushes to `main`. The bot is tested at its `main` branch, or at the head of an open bot pull request that carries the same examples, so a change to a bot route's request or answer that the bot cannot handle now fails in the dashboard as well as in the bot. Both tests finish in about a minute, and the check stays outside the required merge gate so a change waiting in the bot repository never blocks unrelated pull requests.
+
+### Upgrade Notes
+
+- Nothing changes in Discord until an administrator saves the rule book for the first time; until then the bot keeps posting its built-in rules. An older bot keeps its built-in rules too. No new settings on either side.
+
+## [2.0.42] - 2026-12-14
+
+### New Features
+
+- **Roadmap plans by month**: roadmap items can now carry a planned month, shown on each card (such as **Jan 2027**). A new **Target month** filter shows one month or a whole quarter, and planned items are listed in month order, so the Q1 2027 plan reads January first. A planned month is a plan, not a promise.
+- **Roadmap page redesign**: the roadmap is built for a year of plans now. Tiles at the top show each quarter (and work released before quarter planning) with its item count and a progress bar; click one to open that quarter, grouped by month. Every quarter is a collapsible section that shows its first items with **Show more**, so the page no longer turns into one long wall of cards. A compact **List** view is the default, with a **Cards** view one click away. New filters for app, area and type join status (now quick buttons with counts), priority and target month, sorting by plan order, most votes or recently updated, and a **Clear filters** button. The filters are kept in the page link, so **Copy link to this view** shares exactly what you see. Larger, higher-contrast text and a phone layout that no longer squeezes three columns. Follow and vote work as before.
+- **Bigger roadmaps**: the roadmap now reads up to 500 items per repository instead of the 100 most recently updated, so older items no longer drop off a long plan.
+
 ## [2.0.40] - 2026-12-14
 
 ### New Features

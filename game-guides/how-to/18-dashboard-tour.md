@@ -1,7 +1,7 @@
 ---
 title: "Dashboard tour: everything in the top bar"
 tags: Dashboard
-updated: "2026-12-12"
+updated: 2026-12-12
 ---
 The dashboard has eight menus in the top bar. Most pages need you signed in with a linked character. On a phone, open the menu button and tap a heading to expand it.
 
