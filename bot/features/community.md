@@ -18,6 +18,10 @@ Set `DATABASE_URL` and the optional `LAVALINK_URL`, `LAVALINK_PASSWORD`, and mus
 
 Staff (Manage Server, or any configured staff role) run giveaways with `/giveaway start prize: duration: [winners:] [channel:]`. The bot posts the prize, the end time, the host and an entry count with an **Enter** button; pressing it again leaves the giveaway. When time is up (checked every 30 seconds, by the shard that holds the server) the bot draws the winners at random, marks the post as ended and replies to it pinging the winners and the host. `/giveaway end id:` ends one early, `/giveaway reroll id:` draws one more winner who hasn't won it yet, and `/giveaway list` shows the running ones. A server can run up to 25 at once, from 1 minute to 60 days long, with 1 to 20 winners. Giveaways need `DATABASE_URL`; the `bot_giveaways` and `bot_giveaway_entries` tables are created on startup (no numbered migration, so a rollback still starts). Entry counts on the post update within 30 seconds.
 
+Giveaways can be scheduled in advance with `starts:`: a delay such as `2d`, or a date such as `12-18 6pm` or `2026-12-18 18:00` in Eastern time (noon when no time is given, up to 60 days ahead). A scheduled giveaway is posted within 30 seconds of its start time and runs for `duration:` from then. `/giveaway list` shows scheduled ones with their start time, and `/giveaway end` cancels one that hasn't been posted yet without drawing anyone. Scheduled giveaways count toward the 25. The `starts_at` and `posted` columns are added on startup; older rows count as posted.
+
+For a Christmas giveaway week (one giveaway a day from December 18 to 24), schedule all seven in one sitting, for example `/giveaway start prize:"Day 1: 50,000 Solari" duration:24h starts:12-18 6pm channel:#giveaways`, then the same with `12-19 6pm` and so on up to `12-24 6pm`. Each is posted and drawn on its own day, and the winners are announced in the giveaway channel.
+
 ## Community event attendance
 
 Community events on the dashboard (2.0.36 or later) can pay each attendee a Solaris reward into their player bank. Staff confirm who attended; signing up alone is never paid.

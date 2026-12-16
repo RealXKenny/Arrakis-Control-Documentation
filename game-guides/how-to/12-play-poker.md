@@ -1,7 +1,7 @@
 ---
 title: "Play poker in Discord: /poker"
 tags: Events, Commands
-updated: "2026-12-06"
+updated: 2026-12-06
 ---
 **Arrakis Hold'em** is a Texas Hold'em table that opens right inside Discord as an Activity.
 

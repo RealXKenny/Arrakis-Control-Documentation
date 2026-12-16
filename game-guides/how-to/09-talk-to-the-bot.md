@@ -1,7 +1,7 @@
 ---
 title: "Talk to the bot: ping it, /chat and /dune"
 tags: AI, Commands
-updated: "2026-12-06"
+updated: 2026-12-06
 ---
 The bot has its own chatbot. It runs on our server, not on an outside AI service, and it says so when it doesn't know something instead of guessing.
 

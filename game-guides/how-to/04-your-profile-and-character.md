@@ -1,7 +1,7 @@
 ---
 title: "Your profile and character: /player profile and the Character page"
 tags: Account, Commands, Dashboard
-updated: "2026-12-12"
+updated: 2026-12-12
 ---
 Once your character is linked (see *Link your game character to Discord*), you can show it off in Discord and see much more on the dashboard.
 

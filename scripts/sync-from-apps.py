@@ -165,7 +165,7 @@ BOT_FEATURE_PAGES = [
         "Honeypot moderation"]),
     ("game-world", "Game chat, storms and alerts", [
         "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Stat counter channels",
-        "Dune patch notes", "Dune: Awakening quick reference"]),
+        "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts"]),
     ("economy", "Leaderboards, bank and market", [
         "Leaderboard command", "Player bank", "Bounty board", "CHOAM market command", "Trade rates panel",
         "Import Base panel"]),
@@ -176,7 +176,7 @@ BOT_FEATURE_PAGES = [
         "Game guide forums", "Suggestion forum assistant", "Chatbot"]),
     ("panels", "Panels, announcements and donations", [
         "Persistent panels", "Panel artwork", "Community FAQ panel", "Server settings panel", "Donation panel",
-        "Ko-fi thank-you posts", "Release announcements"]),
+        "Ko-fi thank-you posts", "Ko-fi supporter role", "Community rules post", "Release announcements"]),
     ("owner-controls", "Owner and staff controls", [
         "Module switches from the dashboard", "Owner server controls", "Owner update controls", "Backup controls",
         "Owner player administration"]),

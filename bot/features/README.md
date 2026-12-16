@@ -12,7 +12,7 @@ Support tickets, Message archive and edit/delete logs, Staff applications, Disco
 
 ## [Game chat, storms and alerts](game-world.md)
 
-Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels.
+Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels, Offline alerts.
 
 ## [Leaderboards, bank and market](economy.md)
 
@@ -28,7 +28,7 @@ Game guide forums, Suggestion forum assistant, Chatbot.
 
 ## [Panels, announcements and donations](panels.md)
 
-Community FAQ panel, Server settings panel, Donation panel, Ko-fi thank-you posts, Release announcements, Persistent panels, Panel artwork.
+Community FAQ panel, Community rules post, Server settings panel, Donation panel, Ko-fi thank-you posts, Ko-fi supporter role, Release announcements, Persistent panels, Panel artwork.
 
 ## [Owner and staff controls](owner-controls.md)
 

@@ -1,7 +1,7 @@
 ---
 title: "Get help: support tickets and asking the bot"
 tags: Support, Start here
-updated: "2026-12-06"
+updated: 2026-12-06
 ---
 ## Quick questions
 Ask in chat or ping the bot (`@Arrakis Control how do I ...`). See *Talk to the bot*. The FAQ in the FAQ channel answers the most common questions, and the server info channel has the server settings.

@@ -28,6 +28,8 @@ Every board lists everyone ranked, ten to a page, with First, Previous, Next and
 
 Set `WEEKLY_RECAP_CHANNEL_ID` and, each time the dashboard closes a week of the Solaris, dungeon runs, PvP or playtime race (or the guild wars scoreboard), the bot posts that week's podium and prizes in the channel once, with the Translate button. It checks every 15 minutes and uses the channel's recent history as the record, so a restart never posts a week twice; a week without a winner isn't posted. `WEEKLY_RECAP_ROLE_ID` optionally pings a role with each post. It needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`, and only shard 0 posts.
 
+With dashboard 2.0.43 or later and its player bank switched on, the same channel also gets one **Weekly bank and bounties** post per week: how many deposits and withdrawals the bank had and about how many Solari they moved, the biggest single deposit and withdrawal, and how many bounties were claimed and paid. Amounts are rounded (such as 1.5M) and nobody is named. A week where nothing moved isn't posted, and nothing is posted while the bank is off.
+
 ### Live leaderboard posts
 
 Each board can have a post that the bot keeps up to date by editing it in place, in a channel of its own:
@@ -52,6 +54,8 @@ The command reads `GET /api/exchange/items` through the configured Dune Console 
 ## Trade rates panel
 
 Set `TRADE_RATES_CHANNEL_ID` and the bot keeps one live post there: the CHOAM Exchange right now (active listings, how many come from players, different items for sale and the Market Bot's buyback rate) and the ten most listed items with their lowest ask, stock, listings and buyback price, plus how to price-check anything else with `/market` and `/market-history`. It reads the same Console routes as `/market` (`GET /api/exchange/items` sorted by listing count, `/api/exchange/stats` and `/api/exchange/market`), GETs only, every `TRADE_RATES_REFRESH_MINUTES` (5 to 120, default 15) on shard 0, and edits the post only when what it shows changed; the post's "Updated" time is the last change. A failed item read keeps the last post; missing totals or buyback rate are simply left out. It never mentions anyone and needs `DATABASE_URL` like every persistent panel.
+
+Each item's lowest ask shows how it moved since yesterday, such as **1,250 Solaris** ▲ 250 or ▼ 75, in Solari. Yesterday means the last reading of the previous day in Eastern time; an item that was not in yesterday's list, or whose price did not change, shows no arrow. The bot remembers each item and grade's daily lowest ask in `bot_trade_prices` (created on startup, eight days kept). If that table cannot be read the post still updates, just without arrows.
 
 ## Import Base panel
 
