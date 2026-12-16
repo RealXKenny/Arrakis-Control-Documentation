@@ -34,9 +34,22 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Squad voice rooms.** Join a squad channel such as Duo, Squad of 4 or Raid of 10 and you get your own room already
   limited to that many players. It closes when everyone leaves.
   [Squad room templates](https://docs.crimson-skies.org/bot/voice-rooms#squad-room-templates)
+* **Choose your DMs.** `/notify` in Discord, or **Discord DMs** in the dashboard's notification settings, turns
+  each kind of bot DM on or off: base upkeep, market and bounties, reminders, events and guild operations, and more.
+  Both show the same switches, and every DM from the bot now has a **Notification settings** button.
+  [Choose your DMs](https://docs.crimson-skies.org/bot/features/members#choose-your-dms-notify) ·
+  [Discord DMs](https://docs.crimson-skies.org/dashboard/features/notification-preferences#discord-dms-85)
+* **Casino daily limits.** Set how many Solaris you may stake in the casino each day. Lowering it works at once;
+  raising or removing it waits 24 hours. A break you take from the casino now also keeps you away from the poker
+  tables. [Responsible play](https://docs.crimson-skies.org/dashboard/features/solaris-exchange#responsible-play)
+* **Faster Portal.** The Portal page loads less code before it shows, so it opens sooner, most of all on phones.
+  [First-load JavaScript](https://docs.crimson-skies.org/dashboard/features/portal-widgets#first-load-javascript-137)
 
 ### For staff and guild leaders
 
+* **Raid mode.** `/moderation raid action:on` turns on slowmode, pauses invites and holds new members for review in one
+  command; `action:admit` lets members in one by one and `action:off` puts everything back, even after a restart.
+  [Raid mode](https://docs.crimson-skies.org/bot/features/support-and-moderation#raid-mode)
 * **Guild bank daily limits.** Guild leaders can cap what each member may take from the guild bank per day. A
   withdrawal past the limit becomes a request another manager must approve, nobody can approve their own, and the log
   shows who approved each one.

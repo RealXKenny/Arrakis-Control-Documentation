@@ -175,6 +175,14 @@ Find a group for a dungeon, PvP or a Deep Desert trip.
 | --- | --- | --- |
 | `/lfg` | `activity` `spots` `[title]` `[ping]` `[open-for]` `[note]` | Find a group for a dungeon, PvP or a Deep Desert trip. |
 
+### /notify
+
+Choose which DMs the bot sends you: upkeep, market, reminders, events and more.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/notify` | – | Choose which DMs the bot sends you: upkeep, market, reminders, events and more. |
+
 ## Economy and trading
 
 ### /bank

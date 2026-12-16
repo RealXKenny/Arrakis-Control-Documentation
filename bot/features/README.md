@@ -4,7 +4,7 @@ How each bot feature behaves, the settings that turn it on and its limits, group
 
 ## [Members, roles and languages](members.md)
 
-Languages, Community leveling, Self-assignable roles, Automatic member verification, Sticky notes, Interactive command help, Link previews, Dashboard reminders.
+Languages, Community leveling, Self-assignable roles, Automatic member verification, Sticky notes, Interactive command help, Link previews, Dashboard reminders, Choose your DMs (/notify).
 
 ## [Tickets, reports and moderation](support-and-moderation.md)
 
