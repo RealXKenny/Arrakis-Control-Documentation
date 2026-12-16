@@ -16,7 +16,29 @@ there does not appear on the site.
 
 ## Refreshing from the apps
 
-The copies do not update themselves. With both app repositories checked out next to this one:
+### After each release (automatic)
+
+The **Release Sync** workflow (`.github/workflows/release-sync.yml`) checks the bot's and dashboard's latest published
+releases every hour. When either is newer than the tags in `.github/synced-releases.json`, it runs the sync script
+against the two released tags, runs the three site checks, and opens a pull request named
+`Sync the site with dashboard vX.Y.Z and bot vX.Y.Z`. Nothing is published until that pull request is merged.
+
+- The pull request lists the sync script's output and each check's result. When a check fails (usually new pages that
+  need a line in `SUMMARY.md`, or a new bot feature section that needs a place in `BOT_FEATURE_PAGES`), push the fixes
+  to the pull request's branch; the Front matter checks run again on each push and must pass before it can merge.
+- Only one sync pull request is open at a time, so fixes added to it are never done twice. Releases published while it
+  is open are synced by the first hourly run after it is merged or closed.
+- A sync pull request closed without merging is not opened again for the same releases. Run the workflow by hand with
+  **force** to sync them anyway, or after changing the sync script.
+- The repository setting **Allow GitHub Actions to create and approve pull requests** (Settings > Actions > General)
+  must be on. The workflow uses its own `GITHUB_TOKEN`, so no secret is needed.
+- GitHub pauses scheduled workflows in a public repository after 60 days without activity. If no release lands for
+  that long, re-enable it from the Actions tab.
+- The bot's command reference is not regenerated automatically (it needs a full bot build); see below.
+
+### By hand
+
+With both app repositories checked out next to this one:
 
 ```bash
 pip install pyyaml
@@ -36,7 +58,7 @@ python scripts/command-reference.py /tmp/commands.json
 
 ## Checks
 
-The **Front matter** workflow runs on every push and pull request:
+The **Front matter** workflow runs on every push and pull request (and on the Release Sync branch, which starts it by hand):
 
 ```bash
 python .github/scripts/check-front-matter.py home bot dashboard game-guides   # GitBook refuses invalid YAML headers

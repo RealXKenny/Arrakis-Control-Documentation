@@ -1,0 +1,283 @@
+name: Release Sync
+
+# Keeps the site in step with the apps (dashboard roadmap issue #113). When the bot or the dashboard publishes a new
+# release, this runs scripts/sync-from-apps.py against the two released tags and opens a pull request here with the
+# changed pages and pictures. Nothing reaches the site until a person merges that pull request: GitBook Git Sync
+# publishes main.
+#
+# How a release is noticed: the app repositories publish releases from their own Release workflows, and a workflow in
+# one repository cannot start one in another without a token. So this polls the two repositories' latest stable
+# releases every hour (both are public, so reading them needs no secret) and compares them with
+# .github/synced-releases.json, which records the tags main was last synced from. An app repository can also start it
+# at once with a repository_dispatch event of type "app-released" if it is ever given a token for this repository.
+#
+# The pull request is opened with the workflow's own GITHUB_TOKEN. GitHub does not start pull_request or push
+# workflows for commits pushed with that token, so this starts the Front matter workflow on the sync branch with
+# workflow_dispatch (which GITHUB_TOKEN may do); its checks then show on the pull request and gate the merge like any
+# other. The repository setting "Allow GitHub Actions to create and approve pull requests" (Settings > Actions >
+# General) must be on, or opening the pull request fails with a message saying so.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  repository_dispatch:
+    types: [app-released]
+  # A manual run syncs the latest releases now. "force" opens a pull request even when the recorded tags already match,
+  # for example after the sync script itself changed.
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Sync even if the latest releases are already recorded
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Release Sync
+    # Forks have no reason to open pull requests against themselves every hour.
+    if: github.repository == 'RealXKenny/Arrakis-Control-Documentation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      # Starting the Front matter workflow on the sync branch.
+      actions: write
+    env:
+      BOT_REPOSITORY: RealXKenny/Arrakis-Control-Bot
+      DASHBOARD_REPOSITORY: RealXKenny/Arrakis-Control-Dashboard
+      STATE_FILE: .github/synced-releases.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: docs
+          persist-credentials: false
+
+      - name: Find the latest app releases
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: |
+          set -euo pipefail
+          latest() {
+            # releases/latest never returns drafts or prereleases.
+            local tag
+            # Command substitution does not inherit set -e, so a failed request is caught here explicitly.
+            tag=$(gh api "repos/$1/releases/latest" --jq .tag_name) || {
+              echo "::error::Could not read the latest release of $1." >&2
+              exit 1
+            }
+            if ! [[ "$tag" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+              echo "::error::$1 latest release $tag is not a stable version tag." >&2
+              exit 1
+            fi
+            echo "$tag"
+          }
+          dashboard=$(latest "$DASHBOARD_REPOSITORY") || exit 1
+          bot=$(latest "$BOT_REPOSITORY") || exit 1
+          state="docs/$STATE_FILE"
+          synced_dashboard=$(jq -r '.dashboard // empty' "$state" 2>/dev/null || true)
+          synced_bot=$(jq -r '.bot // empty' "$state" 2>/dev/null || true)
+          {
+            echo "dashboard=$dashboard"
+            echo "bot=$bot"
+            echo "previous_dashboard=${synced_dashboard:-none}"
+            echo "previous_bot=${synced_bot:-none}"
+            echo "branch=version/dashboard-${dashboard#v}-bot-${bot#v}"
+          } >> "$GITHUB_OUTPUT"
+          if [ "$dashboard" = "$synced_dashboard" ] && [ "$bot" = "$synced_bot" ] && [ "$FORCE" != true ]; then
+            echo "::notice::main is already synced from dashboard $dashboard and bot $bot."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Wait for an open sync pull request
+        id: existing
+        if: steps.release.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.release.outputs.branch }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: |
+          set -euo pipefail
+          # At most one sync pull request is open at a time. A person often adds commits to it (SUMMARY.md lines for
+          # new pages), and a newer sync opened beside it would make that work be done twice. Once it is merged or
+          # closed, the next hourly run syncs whatever is latest by then.
+          open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '[.[] | select(.head.repo.full_name == env.GITHUB_REPOSITORY and (.head.ref | startswith("version/dashboard-")))][0].html_url // empty')
+          if [ -n "$open" ]; then
+            echo "::notice::$open is still open; merge or close it and the next run syncs the latest releases."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A closed, unmerged pull request for the same pair of releases means a person turned it down. Running every
+          # hour must not reopen that decision; a manual run with force does.
+          owner=${GITHUB_REPOSITORY%%/*}
+          closed=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=closed&head=$owner:$BRANCH" --jq '[.[] | select(.merged_at == null)][0].html_url // empty')
+          if [ -n "$closed" ] && [ "$FORCE" != true ]; then
+            echo "::notice::$closed was closed without merging; run this workflow with force to sync these releases again."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the released apps
+        if: steps.release.outputs.needed == 'true' && steps.existing.outputs.skip == 'false'
+        env:
+          DASHBOARD_TAG: ${{ steps.release.outputs.dashboard }}
+          BOT_TAG: ${{ steps.release.outputs.bot }}
+        run: |
+          set -euo pipefail
+          # Only the released files are read (docs/, guides/, data/forum-guides/), nothing from the apps is executed.
+          git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$DASHBOARD_TAG" "https://github.com/$DASHBOARD_REPOSITORY.git" dashboard
+          git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$BOT_TAG" "https://github.com/$BOT_REPOSITORY.git" bot
+
+      - name: Sync the pages and run the site checks
+        id: sync
+        if: steps.release.outputs.needed == 'true' && steps.existing.outputs.skip == 'false'
+        working-directory: docs
+        env:
+          DASHBOARD_TAG: ${{ steps.release.outputs.dashboard }}
+          BOT_TAG: ${{ steps.release.outputs.bot }}
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet --disable-pip-version-check pyyaml
+          py="$RUNNER_TEMP/venv/bin/python"
+          "$py" scripts/sync-from-apps.py --bot ../bot --dashboard ../dashboard | tee "$RUNNER_TEMP/sync.log"
+          jq -n --arg dashboard "$DASHBOARD_TAG" --arg bot "$BOT_TAG" '{dashboard: $dashboard, bot: $bot}' > "$STATE_FILE"
+
+          # The checks never stop the pull request: pages that still need a SUMMARY.md line or a link fix are the
+          # usual result of a release, and the pull request is where a person adds them. Their failures are listed
+          # in its description, and the Front matter workflow fails on the branch so it cannot merge until fixed.
+          failed=0
+          : > "$RUNNER_TEMP/checks.md"
+          for check in check-front-matter check-links check-summary; do
+            if "$py" ".github/scripts/$check.py" home bot dashboard game-guides > "$RUNNER_TEMP/$check.log" 2>&1; then
+              echo "- \`$check.py\`: passed ($(tail -n 1 "$RUNNER_TEMP/$check.log"))" >> "$RUNNER_TEMP/checks.md"
+            else
+              failed=1
+              {
+                echo "- \`$check.py\`: **failed**"
+                echo '  ```'
+                sed 's/^/  /' "$RUNNER_TEMP/$check.log"
+                echo '  ```'
+              } >> "$RUNNER_TEMP/checks.md"
+            fi
+          done
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+
+          git add --all
+          if git diff --cached --quiet; then
+            echo "::notice::The pages already match the released apps."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --cached --stat | tail -n 1
+          git diff --cached --name-status > "$RUNNER_TEMP/files.txt"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request
+        id: open
+        if: steps.sync.outputs.changed == 'true'
+        working-directory: docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.release.outputs.branch }}
+          DASHBOARD_TAG: ${{ steps.release.outputs.dashboard }}
+          BOT_TAG: ${{ steps.release.outputs.bot }}
+          PREVIOUS_DASHBOARD: ${{ steps.release.outputs.previous_dashboard }}
+          PREVIOUS_BOT: ${{ steps.release.outputs.previous_bot }}
+          CHECKS_FAILED: ${{ steps.sync.outputs.failed }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --quiet --create "$BRANCH"
+          git commit --quiet --message "Sync the site with dashboard $DASHBOARD_TAG and bot $BOT_TAG" \
+            --message "Refreshes the copied pages and pictures with scripts/sync-from-apps.py from the released apps."
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          # --force only ever replaces this workflow's own branch for this pair of releases. It already exists only when
+          # its pull request was closed (a forced re-sync) or when an earlier run pushed it but could not open one.
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push --force --quiet "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
+
+          added=$(grep -c '^A' "$RUNNER_TEMP/files.txt" || true)
+          modified=$(grep -c '^M' "$RUNNER_TEMP/files.txt" || true)
+          deleted=$(grep -c '^D' "$RUNNER_TEMP/files.txt" || true)
+          if [ "$CHECKS_FAILED" = 1 ]; then
+            todo="The site checks below fail on this branch, so it cannot merge yet. Usually that means new pages need a line in their space's \`SUMMARY.md\`, a new bot feature section needs a place in \`BOT_FEATURE_PAGES\` in \`scripts/sync-from-apps.py\`, or a site page links to a picture the app removed. Push the fixes to this branch; the Front matter workflow runs again on each push."
+          else
+            todo="All site checks pass. Review the changed pages and merge; GitBook publishes main."
+          fi
+          body="$RUNNER_TEMP/pull-request.md"
+          {
+            echo "## Summary"
+            echo
+            echo "Opened automatically by the [Release Sync]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) workflow. It refreshes the site's copies of the app documentation from the latest releases:"
+            echo
+            echo "| App | Synced before | This pull request |"
+            echo "| --- | --- | --- |"
+            echo "| Dashboard | $PREVIOUS_DASHBOARD | [$DASHBOARD_TAG](https://github.com/$DASHBOARD_REPOSITORY/releases/tag/$DASHBOARD_TAG) |"
+            echo "| Bot | $PREVIOUS_BOT | [$BOT_TAG](https://github.com/$BOT_REPOSITORY/releases/tag/$BOT_TAG) |"
+            echo
+            echo "$added added, $modified changed and $deleted removed files. \`.github/synced-releases.json\` records the two tags, so the next sync starts from here."
+            echo
+            echo "## What needs a person"
+            echo
+            echo "$todo"
+            echo
+            echo "## Sync output"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/sync.log"
+            echo '```'
+            echo
+            echo "## Site checks"
+            echo
+            cat "$RUNNER_TEMP/checks.md"
+            echo
+            echo "## Related"
+            echo
+            echo "- Dashboard roadmap issue: https://github.com/$DASHBOARD_REPOSITORY/issues/113"
+            echo "- Releases published while this is open are synced by the first run after it is merged or closed."
+          } > "$body"
+          # GitHub caps a pull request body at 65536 characters; a very long check log is cut, the run keeps it whole.
+          if [ "$(wc -c < "$body")" -gt 60000 ]; then
+            head -c 60000 "$body" > "$body.cut"
+            printf '\n```\n\n_Cut to fit; the full output is in the workflow run._\n' >> "$body.cut"
+            mv "$body.cut" "$body"
+          fi
+          if ! number=$(gh api "repos/$GITHUB_REPOSITORY/pulls" \
+            -f title="Sync the site with dashboard $DASHBOARD_TAG and bot $BOT_TAG" \
+            -f head="$BRANCH" -f base=main -F body=@"$body" --jq .number); then
+            echo "::error::Could not open the pull request. Turn on \"Allow GitHub Actions to create and approve pull requests\" in Settings > Actions > General, then run this workflow again. The branch $BRANCH is pushed."
+            exit 1
+          fi
+          echo "::notice::Opened $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/$number"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          # Labels are a convenience; a missing label never fails the sync.
+          gh api "repos/$GITHUB_REPOSITORY/issues/$number/labels" -f 'labels[]=documentation' --silent \
+            || echo "::warning::Could not label pull request #$number."
+
+      - name: Run the site checks on the pull request
+        if: steps.open.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.release.outputs.branch }}
+        run: |
+          set -euo pipefail
+          # Pushes made with GITHUB_TOKEN start no workflows, so start the checks explicitly. They run on the branch's
+          # head commit and show on the pull request.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/front-matter.yml/dispatches" -f ref="$BRANCH" \
+            || echo "::warning::Could not start the Front matter workflow; run it on $BRANCH by hand."
