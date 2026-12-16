@@ -91,7 +91,7 @@ jobs:
             echo "bot=$bot"
             echo "previous_dashboard=${synced_dashboard:-none}"
             echo "previous_bot=${synced_bot:-none}"
-            echo "branch=version/dashboard-${dashboard#v}-bot-${bot#v}"
+            echo "branch=sync/releases-dashboard-${dashboard#v}-bot-${bot#v}"
           } >> "$GITHUB_OUTPUT"
           if [ "$dashboard" = "$synced_dashboard" ] && [ "$bot" = "$synced_bot" ] && [ "$FORCE" != true ]; then
             echo "::notice::main is already synced from dashboard $dashboard and bot $bot."
@@ -113,7 +113,7 @@ jobs:
           # new pages), and a newer sync opened beside it would make that work be done twice. Once it is merged or
           # closed, the next hourly run syncs whatever is latest by then.
           open=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
-            --jq '[.[] | select(.head.repo.full_name == env.GITHUB_REPOSITORY and (.head.ref | startswith("version/dashboard-")))][0].html_url // empty')
+            --jq '[.[] | select(.head.repo.full_name == env.GITHUB_REPOSITORY and (.head.ref | startswith("sync/releases-dashboard-")))][0].html_url // empty')
           if [ -n "$open" ]; then
             echo "::notice::$open is still open; merge or close it and the next run syncs the latest releases."
             echo "skip=true" >> "$GITHUB_OUTPUT"
@@ -259,7 +259,7 @@ jobs:
             mv "$body.cut" "$body"
           fi
           if ! number=$(gh api "repos/$GITHUB_REPOSITORY/pulls" \
-            -f title="Sync the site with dashboard $DASHBOARD_TAG and bot $BOT_TAG" \
+            -f title="Arrakis Control Documentation — Release sync (dashboard ${DASHBOARD_TAG#v}, bot ${BOT_TAG#v})" \
             -f head="$BRANCH" -f base=main -F body=@"$body" --jq .number); then
             echo "::error::Could not open the pull request. Turn on \"Allow GitHub Actions to create and approve pull requests\" in Settings > Actions > General, then run this workflow again. The branch $BRANCH is pushed."
             exit 1
@@ -267,7 +267,9 @@ jobs:
           echo "::notice::Opened $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/$number"
           echo "number=$number" >> "$GITHUB_OUTPUT"
           # Labels are a convenience; a missing label never fails the sync.
-          gh api "repos/$GITHUB_REPOSITORY/issues/$number/labels" -f 'labels[]=documentation' --silent \
+          # The same labels as the dashboard's bot changelog sync pull requests.
+          gh api "repos/$GITHUB_REPOSITORY/issues/$number/labels" -f 'labels[]=documentation' -f 'labels[]=area: integrations' \
+            -f 'labels[]=status: testing' --silent \
             || echo "::warning::Could not label pull request #$number."
 
       - name: Run the site checks on the pull request

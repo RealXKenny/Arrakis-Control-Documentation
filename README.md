@@ -20,8 +20,8 @@ there does not appear on the site.
 
 The **Release Sync** workflow (`.github/workflows/release-sync.yml`) checks the bot's and dashboard's latest published
 releases every hour. When either is newer than the tags in `.github/synced-releases.json`, it runs the sync script
-against the two released tags, runs the three site checks, and opens a pull request named
-`Sync the site with dashboard vX.Y.Z and bot vX.Y.Z`. Nothing is published until that pull request is merged.
+against the two released tags, runs the three site checks, and opens a pull request from a
+`sync/releases-dashboard-X.Y.Z-bot-X.Y.Z` branch. Nothing is published until that pull request is merged.
 
 - The pull request lists the sync script's output and each check's result. When a check fails (usually new pages that
   need a line in `SUMMARY.md`, or a new bot feature section that needs a place in `BOT_FEATURE_PAGES`), push the fixes
