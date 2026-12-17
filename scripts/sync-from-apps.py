@@ -165,7 +165,7 @@ BOT_FEATURE_PAGES = [
         "Guild roles", "Faction roles", "Switch your linked character"]),
     ("support-and-moderation", "Tickets, reports and moderation", [
         "Support tickets", "Message archive and edit/delete logs", "Staff applications", "Discord AutoMod rules",
-        "Warning points", "Raid mode", "Scheduled slow mode", "Allowed links per channel", "Deleted and edited message log", "New account review", "Link status for staff (/userinfo)", "Honeypot moderation"]),
+        "Warning points", "Raid mode", "Scheduled slow mode", "Allowed links per channel", "Deleted and edited message log", "New account review", "Ban appeals", "Link status for staff (/userinfo)", "Honeypot moderation"]),
     ("game-world", "Game chat, storms and alerts", [
         "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Friend online alerts (/friends)", "Server status player chart", "Stat counter channels",
         "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts"]),
