@@ -179,7 +179,7 @@ Find a group for a dungeon, PvP or a Deep Desert trip.
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/lfg` | `activity` `spots` `[title]` `[ping]` `[open-for]` `[note]` | Find a group for a dungeon, PvP or a Deep Desert trip. |
+| `/lfg` | `[template]` `[activity]` `[spots]` `[title]` `[ping]` `[open-for]` `[note]` | Find a group for a dungeon, PvP or a Deep Desert trip. |
 
 ### /notify
 
@@ -434,6 +434,7 @@ Server commands and controls.
 | Command | Options | What it does |
 | --- | --- | --- |
 | `/server event-attendance` | `[channel]` `[event]` | Mark the signed-up members in the event voice channel as attended. |
+| `/server lfg-templates` | `action` `[name]` `[activity]` `[spots]` `[title]` `[note]` `[open-for]` | Add, change or remove the ready-made groups members pick in /lfg. |
 | `/server restart` | `[immediate]` | Restart all Dune server services. |
 | `/server start` | – | Start the Dune server. |
 | `/server stop` | – | Stop the Dune server. |
