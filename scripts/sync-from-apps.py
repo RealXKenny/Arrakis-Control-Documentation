@@ -159,7 +159,8 @@ def rewrite_links(text, page, space_dir, source_dir, repo_dir, repo, dashboard_u
 BOT_FEATURE_PAGES = [
     ("members", "Members, roles and languages", [
         "Languages", "Automatic member verification", "Self-assignable roles", "Sticky notes", "Community leveling",
-        "Link previews", "Interactive command help", "Dashboard reminders", "Choose your DMs (/notify)"]),
+        "Link previews", "Interactive command help", "Dashboard reminders", "Choose your DMs (/notify)", "Welcome DM",
+        "Guild roles"]),
     ("support-and-moderation", "Tickets, reports and moderation", [
         "Support tickets", "Message archive and edit/delete logs", "Staff applications", "Discord AutoMod rules",
         "Warning points", "Raid mode", "Honeypot moderation"]),
@@ -179,7 +180,7 @@ BOT_FEATURE_PAGES = [
         "Ko-fi thank-you posts", "Ko-fi supporter role", "Community rules post", "Release announcements"]),
     ("owner-controls", "Owner and staff controls", [
         "Module switches from the dashboard", "Owner server controls", "Owner update controls", "Backup controls",
-        "Owner player administration"]),
+        "Owner player administration", "Bot metrics for monitoring"]),
 ]
 
 

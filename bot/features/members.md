@@ -37,9 +37,36 @@ The menus show each role's current Discord name, so renaming a role in Server Se
 
 The bot must have Manage Roles and a role above the roles it assigns. Panel roles added with `/roles` are stored in the `bot_self_roles` table, which the bot creates on its own.
 
+## Guild roles
+
+With `GUILD_ROLES=on`, members whose linked character is in an in-game guild get a Discord role named after that guild, and lose it when they leave the guild, unlink or switch to another guild. The bot creates a role the first time a guild with at least `GUILD_ROLES_MIN_MEMBERS` (default 3) members on its roster has a linked member in Discord, renames it when the guild is renamed, and deletes it when the guild shrinks below the minimum, disbands or has nobody left in Discord. New roles have no permissions, are not mentionable and sit at the bottom of the role list; staff may move or recolour them, and the bot keeps that.
+
+It runs on the first shard every `GUILD_ROLES_REFRESH_MINUTES` (default 5, 2 to 10), so a guild change reaches Discord within 10 minutes. Each update reads every guild and roster fresh from the game server; when any of that cannot be read the update changes nothing, so a server outage never strips roles. Player links come from the Discord Adapter one member at a time and are kept for 30 minutes; each update checks at most 150 members (members never checked first), so a new link can take a little longer to show on a large server. A member whose link could not be read keeps their roles until it can. Each update makes at most 10 role changes and 100 member changes; the rest follow on the next one.
+
+Only roles the bot made are touched: they are recorded in the `bot_guild_roles` table (created on startup), never matched by name, so a staff role called the same as a guild is safe. A guild role put on the self-assignable panel is taken back from members who are not in the guild on the next update.
+
+Staff with Manage Roles use `/roles guilds`:
+
+- `action:Show status` shows whether guild roles are on for the server, the smallest guild that gets a role and the last update.
+- `action:Turn on` turns them back on and updates right away.
+- `action:Turn off and delete the roles` turns them off for the server and deletes every role the bot made.
+- `action:Update now` runs an update now.
+- `min-members:` (1 to 200) changes the smallest guild that gets a role, with any action.
+
+Staff choices are stored in `bot_guild_role_settings` and win over the `GUILD_ROLES_MIN_MEMBERS` default. `GUILD_ROLES=remove` deletes every role the bot made at the next start and then stops; `off` (the default) never runs. Needs `DATABASE_URL`, the Discord Adapter (`ADAPTER_TOKEN`), the Manage Roles permission with the bot's role above the guild roles, and the server members intent. **Rollback:** an older release ignores both tables; delete the guild roles in Discord (or run `GUILD_ROLES=remove` once first), then `DROP TABLE bot_guild_roles, bot_guild_role_settings;`.
+
 ## Automatic member verification
 
 With `VERIFIED_MEMBER_ROLE_ID` set, every member gets that role as soon as they join; there is no captcha or button to press. If the server uses Discord's own rules screen (membership screening), the role follows as soon as the member accepts it. On every start the bot also gives the role to members who don't have it yet (bots are skipped), one at a time, and stops with one warning if Discord refuses, so a missing **Manage Roles** permission or a bot role below the verified role is logged once instead of per member. The old "Verify Your Membership" captcha panel in `VERIFY_CHANNEL_ID` is deleted on the next start; only the bot's own panel message is removed.
+
+## Welcome DM
+
+When someone joins, the bot sends them a short DM with quick-start buttons: **Link your character** (opens the link panel channel, `LINK_PANEL_CHANNEL_ID`), **Pick your roles** (`ROLE_PANEL_CHANNEL_ID`) and **Start here** (the pinned Start here post in the how-to forum, else `HOW_TO_CHANNEL_ID`, else `FAQ_PANEL_CHANNEL_ID`). A button whose channel isn't set is left out, and with none set no DM is sent.
+
+- **Language:** the DM is written in the member's language: the one they picked on the dashboard, else the language their Discord was in the last time they used the bot (an account that was here before), else the server's language.
+- **Turning it off:** the DM has a **Don't send welcome DMs to this account again** button. It's kept for that Discord account, so an alt account that turns it off once never gets the DM on later joins. **Turn welcome DMs back on** undoes it.
+- **Not sent** to bots, to members raid mode is holding, to an account that already got one in the last 24 hours (a quick leave and rejoin), or when the member's DMs are closed (logged at info, not retried).
+- Needs `DATABASE_URL` (table `bot_welcome_dms`, created on start). `WELCOME_DM=off` turns it off. The welcome post in `WELCOME_CHANNEL_ID` is unchanged.
 
 ## Sticky notes
 

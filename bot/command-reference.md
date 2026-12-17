@@ -138,6 +138,7 @@ Choose which roles members can pick on the role panel. Needs **Manage Roles** by
 | `/roles remove` | `role` | Take a role off the role panel. Members keep it until they change their roles. |
 | `/roles list` | – | See every role on the role panel and any that can't be shown. |
 | `/roles refresh` | – | Rebuild the role panel post now. |
+| `/roles guilds` | `action` `[min-members]` | Give linked members a role for their in-game guild, or turn that off. |
 
 ### /sticky
 
