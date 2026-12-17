@@ -48,6 +48,12 @@ Highlights of the latest releases. Every change is in the full release notes:
   7 days. Each new bid must beat the last by 5%, and an outbid member gets their Solaris back at once. When the timer
   ends the winner gets the item and the seller the Solaris.
   [Auction house](https://docs.crimson-skies.org/dashboard/features/bank#auction-house-147)
+* **Trade with other players from Discord.** `/trade offer` puts Solaris or an item from your bank on the table and
+  gives you a code for the other player; they answer with `/trade answer` and press **Confirm**, and you accept from
+  their DM or `/trade list`. Both sides stay in the banks until you both agree, and the same trades show on the
+  dashboard's Bank page.
+  [Player trades](https://docs.crimson-skies.org/bot/features/economy#player-trades-trade) ·
+  [Trades from Discord](https://docs.crimson-skies.org/dashboard/features/bank#trades-from-discord-68)
 * **Welcome DM for new members.** New members get a private message in their language with buttons to link their
   character, pick roles and open the Start here guide. One button turns it off for that account for good.
   [Welcome DM](https://docs.crimson-skies.org/bot/features/members#welcome-dm)
@@ -62,6 +68,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Raid mode.** `/moderation raid action:on` turns on slowmode, pauses invites and holds new members for review in one
   command; `action:admit` lets members in one by one and `action:off` puts everything back, even after a restart.
   [Raid mode](https://docs.crimson-skies.org/bot/features/support-and-moderation#raid-mode)
+* **Guild roles.** With `GUILD_ROLES=on`, linked members get a Discord role for their in-game guild, created, renamed
+  and removed by the bot as guilds change. `/roles guilds` turns it on or off for the server, sets the smallest guild
+  that gets a role and updates now. Only roles the bot made are touched.
+  [Guild roles](https://docs.crimson-skies.org/bot/features/members#guild-roles)
 * **Guild bank daily limits.** Guild leaders can cap what each member may take from the guild bank per day. A
   withdrawal past the limit becomes a request another manager must approve, nobody can approve their own, and the log
   shows who approved each one.

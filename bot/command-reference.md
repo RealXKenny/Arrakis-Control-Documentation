@@ -196,6 +196,16 @@ See your player bank and take Solaris or items out to your character.
 | `/bank withdraw solaris` | `amount` | Move Solaris from your bank to your character while you are logged out. |
 | `/bank withdraw item` | `item` `[quantity]` | Move an item from your bank to your character while you are logged out. |
 
+### /trade
+
+Trade Solaris and items with another player, held safely in both banks until you both agree.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/trade offer` | `[solaris]` `[item]` `[quantity]` `[partner]` | Offer Solaris or an item from your bank and get a code for the other player. |
+| `/trade answer` | `code` `[solaris]` `[item]` `[quantity]` | Answer a trade code with what you give in return, then confirm. |
+| `/trade list` | – | See your recent trades and accept or cancel them. |
+
 ### /bounty
 
 Put Solaris on another player's head, or collect a bounty you earned in PvP.
