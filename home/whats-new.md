@@ -152,6 +152,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **High-contrast theme.** Pick **High contrast** in the Appearance studio for black surfaces, white text and borders,
   solid panels with nothing behind the text, and a large yellow focus ring. Every page passes the contrast check with
   it on. [High contrast](https://docs.crimson-skies.org/dashboard/features/appearance#high-contrast-134)
+* **Lighter map images.** The Deep Desert map now downloads as about 1.8 MB instead of 23.5 MB in browsers that
+  show AVIF, the Arrakeen and Harko Village maps are a quarter to a third of their old size, and map images stay in your browser
+  between visits until a release changes them.
+  [Lighter map images](https://docs.crimson-skies.org/dashboard/features/maps#lighter-map-images-136)
 
 ### For staff and guild leaders
 
