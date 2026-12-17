@@ -62,6 +62,15 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Welcome DM for new members.** New members get a private message in their language with buttons to link their
   character, pick roles and open the Start here guide. One button turns it off for that account for good.
   [Welcome DM](https://docs.crimson-skies.org/bot/features/members#welcome-dm)
+* **Guild leaderboards.** The Guilds page has a **Leaderboard** tab ranking guilds by their members' Solaris, PvP,
+  playtime and dungeon runs this week, plus all-time dungeon runs. Every guild also has its own page with its standing.
+  [Guild leaderboards](https://docs.crimson-skies.org/dashboard/features/guild-leaderboards)
+* **Player chart in `/server status`.** The status card shows players online per hour over the last seven days, the
+  week's peak and the three busiest times of day in your own time zone.
+  [Server status player chart](https://docs.crimson-skies.org/bot/features/game-world#server-status-player-chart)
+* **Storm, wipe and reboot warnings in game chat.** The storm, Deep Desert wipe and reboot warnings now also appear in
+  game chat, at the same times as the Discord pings.
+  [Game chat warnings](https://docs.crimson-skies.org/bot/features/game-world#game-chat-warnings)
 * **Casino daily limits.** Set how many Solaris you may stake in the casino each day. Lowering it works at once;
   raising or removing it waits 24 hours. A break you take from the casino now also keeps you away from the poker
   tables. [Responsible play](https://docs.crimson-skies.org/dashboard/features/solaris-exchange#responsible-play)
@@ -117,6 +126,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Bot metrics.** The status page shows how many commands the bot ran and how many failed in each of the last 24
   hours, with guilds, members and gateway latency, and `/api/metrics` exports the same numbers to Prometheus.
   [Bot metrics for monitoring](https://docs.crimson-skies.org/bot/features/owner-controls#bot-metrics-for-monitoring)
+* **Bot settings history with undo.** The Bot page's Settings tab lists the last 50 module and setting changes with
+  who made them, and **Undo** puts a change back when nobody changed it since. `GAME_CHAT_WARNINGS` on the bot picks
+  which game chat warnings are sent.
+  [Settings history and undo](https://docs.crimson-skies.org/dashboard/features/bot-control#settings-history-and-undo-153)
 
 ## Bot and dashboard 2.1.0
 

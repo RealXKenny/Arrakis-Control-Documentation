@@ -12,7 +12,7 @@ Support tickets, Message archive and edit/delete logs, Staff applications, Disco
 
 ## [Game chat, storms and alerts](game-world.md)
 
-Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels, Offline alerts.
+Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels, Offline alerts, Server status player chart.
 
 ## [Leaderboards, bank and market](economy.md)
 

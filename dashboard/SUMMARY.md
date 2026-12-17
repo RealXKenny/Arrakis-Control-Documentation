@@ -85,6 +85,7 @@
 
 * [Guilds](features/guilds.md)
 * [Recruitment and applications](features/guild-recruitment.md)
+* [Guild leaderboards](features/guild-leaderboards.md)
 * [Projects, crafting and shared supplies](features/guild-projects.md)
 * [Operations and logistics](features/guild-logistics.md)
 
