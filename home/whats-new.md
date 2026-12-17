@@ -21,6 +21,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Look back at past race weeks.** Every weekly race (Solaris, dungeon runs, PvP and playtime) has a Past weeks
   card with a week picker going back half a year, showing each week's final top 10 and whether every prize was paid.
   [Weekly races](https://docs.crimson-skies.org/dashboard/features/weekly-races#past-weeks-117)
+* **Share a spot on the map.** Drop a pin on Hagga Basin, the Deep Desert or the Polar Sink, add a note and copy a
+  link that opens the same map and zoom with the pin shown. Pins last seven days and their author can remove them.
+  [Maps](https://docs.crimson-skies.org/dashboard/features/maps#share-a-pin-with-a-note-102)
 * **Find a player on the live map.** A search box on the live map lists online players by name and jumps to the one
   you pick; **Follow** keeps their marker centred until you turn it off or they log out. Staff can find anyone online;
   guild members find each other once they turn on **Share my position with my guild** (it stays on for 12 hours).
