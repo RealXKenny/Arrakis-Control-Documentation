@@ -183,6 +183,7 @@
   * [Design system](development/design-system.md)
   * [Shared UI helpers](development/shared-ui.md)
   * [Testing](development/testing.md)
+  * [Visual checks](development/visual-checks.md)
   * [Debugging](development/debugging.md)
   * [GitHub Actions](development/github-actions.md)
   * [Branch rulesets](development/github-branch-rulesets.md)
