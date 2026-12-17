@@ -122,6 +122,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For staff and guild leaders
 
+* **New account review.** Set a minimum account age and members whose Discord account is newer are held with a
+  limited role when they join. They get a DM explaining the wait, and staff get a card with **Approve** and **Kick**
+  buttons; the card shows who decided, or that the member left. Off by default.
+  [New account review](https://docs.crimson-skies.org/bot/features/support-and-moderation#new-account-review)
 * **Raid mode.** `/moderation raid action:on` turns on slowmode, pauses invites and holds new members for review in one
   command; `action:admit` lets members in one by one and `action:off` puts everything back, even after a restart.
   [Raid mode](https://docs.crimson-skies.org/bot/features/support-and-moderation#raid-mode)

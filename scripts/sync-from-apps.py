@@ -163,7 +163,7 @@ BOT_FEATURE_PAGES = [
         "Guild roles", "Faction roles"]),
     ("support-and-moderation", "Tickets, reports and moderation", [
         "Support tickets", "Message archive and edit/delete logs", "Staff applications", "Discord AutoMod rules",
-        "Warning points", "Raid mode", "Honeypot moderation"]),
+        "Warning points", "Raid mode", "New account review", "Honeypot moderation"]),
     ("game-world", "Game chat, storms and alerts", [
         "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Server status player chart", "Stat counter channels",
         "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts"]),
