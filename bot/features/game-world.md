@@ -127,3 +127,13 @@ It needs Discord's presence intent: switch on **Presence Intent** in the Develop
 
 Without the dashboard settings, with a dashboard older than 2.1.1, or before the dashboard has any samples, the card shows as before without this section, and the Console status never waits on it for more than 8 seconds.
 
+## Friend online alerts (/friends)
+
+Members follow other players and get a DM when one of them logs into the game (roadmap #67). `/friends add player:<name>` follows a character (names autocomplete from every character the server knows), `/friends remove` stops following one (it suggests the players you follow), and `/friends list` shows who you follow, which ones are muted and whether your alerts are paused. A member follows at most 20 players. Every answer is private.
+
+The DM names each friend who just came online, with a **Mute** button for up to four of them and **Pause all friend alerts**. A muted friend stays on your list without alerts; `/friends add` with the same player turns them back on. `/friends alerts state:<On|Off>` pauses or resumes all alerts without unfollowing anyone. The dashboard's **Friends** DM switch (in `/notify` and the dashboard's notification settings) is honoured too: with it off, no friend alert DMs are sent. A friend's alert is sent at most once every 30 minutes, so a reconnect does not send a second DM.
+
+A player can choose not to be followed: `/friends hide` hides your linked character (found through the Discord Adapter, like `/moderation ban`), removes every follow of it and refuses new ones; `/friends show` undoes it. Linking is needed for this, because the bot has to know which character is yours.
+
+How it works: shard 0 reads the Console's online list (`GET /api/players?status=online`) every 2 minutes while anyone follows anyone, and compares it with the previous read. Characters are matched with the same key as the live player list (the player id, else the account and name). The first read after a start only remembers who is online, so a restart never alerts for players who were already in game, and a failed read keeps the previous list, so nobody is reported twice after a Console outage. Each alert is claimed in PostgreSQL with one `UPDATE` that also stamps the time, skips muted follows, paused members and hidden players, so two processes or a restart never send the same alert twice. A DM that Discord refuses (closed DMs) is not retried. It needs `DATABASE_URL` (tables `bot_friend_follows`, `bot_friend_hidden` and `bot_friend_settings`, created at start) and a working Dune Console; it has no settings of its own.
+

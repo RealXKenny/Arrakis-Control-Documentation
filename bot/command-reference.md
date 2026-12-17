@@ -197,6 +197,19 @@ See your guild at a glance: who is online, the guild bank, operations and guild 
 | --- | --- | --- |
 | `/guild` | – | See your guild at a glance: who is online, the guild bank, operations and guild wars. |
 
+### /friends
+
+Follow friends and get a DM when they log into the game.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/friends add` | `player` | Follow a player and get a DM when they log in (up to 20). |
+| `/friends remove` | `player` | Stop following a player. |
+| `/friends list` | – | Show the players you follow. |
+| `/friends alerts` | `state` | Pause or resume all friend alerts without unfollowing anyone. |
+| `/friends hide` | – | Stop others from following your linked character. |
+| `/friends show` | – | Let others follow your linked character again. |
+
 ## Economy and trading
 
 ### /bank

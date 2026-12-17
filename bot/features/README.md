@@ -4,7 +4,7 @@ How each bot feature behaves, the settings that turn it on and its limits, group
 
 ## [Members, roles and languages](members.md)
 
-Languages, Community leveling, Self-assignable roles, Guild roles, Faction roles, Automatic member verification, Welcome DM, Sticky notes, Interactive command help, Link previews, Dashboard reminders, Choose your DMs (/notify).
+Languages, Community leveling, Self-assignable roles, Guild roles, Faction roles, Automatic member verification, Welcome DM, Sticky notes, Interactive command help, Link previews, Dashboard reminders, Choose your DMs (/notify), Link status for staff (/userinfo), Switch your linked character.
 
 ## [Tickets, reports and moderation](support-and-moderation.md)
 
@@ -12,7 +12,7 @@ Support tickets, Message archive and edit/delete logs, Staff applications, Disco
 
 ## [Game chat, storms and alerts](game-world.md)
 
-Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels, Offline alerts, Server status player chart.
+Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels, Offline alerts, Server status player chart, Friend online alerts (/friends).
 
 ## [Leaderboards, bank and market](economy.md)
 
