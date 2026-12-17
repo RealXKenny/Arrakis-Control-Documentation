@@ -7,6 +7,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For players
 
+* **Measure distances on the map.** On the Hagga Basin, Deep Desert and Polar Sink maps, open **Measure distance**
+  and click along your way to see each leg, the total distance and a rough travel time on foot, by sandbike and by
+  ornithopter. Copy the route as a link to share it, or clear it and start again.
+  [Live map](https://docs.crimson-skies.org/dashboard/features/maps#measure-distance-and-plan-a-route-124)
 * **Quiet hours that wait for you.** During your quiet hours, device notifications and optional Discord DMs now wait
   and arrive together when quiet hours end, in your own time zone. Tick the alert types that matter most under
   **Urgent during quiet hours** and those still reach you at once. See
