@@ -197,6 +197,19 @@ See your guild at a glance: who is online, the guild bank, operations and guild 
 | --- | --- | --- |
 | `/guild` | – | See your guild at a glance: who is online, the guild bank, operations and guild wars. |
 
+### /friends
+
+Follow friends and get a DM when they log into the game.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/friends add` | `player` | Follow a player and get a DM when they log in (up to 20). |
+| `/friends remove` | `player` | Stop following a player. |
+| `/friends list` | – | Show the players you follow. |
+| `/friends alerts` | `state` | Pause or resume all friend alerts without unfollowing anyone. |
+| `/friends hide` | – | Stop others from following your linked character. |
+| `/friends show` | – | Let others follow your linked character again. |
+
 ## Economy and trading
 
 ### /bank
@@ -362,6 +375,7 @@ Moderation commands and controls.
 | `/moderation unwarn` | `warning` | Remove a warning so its points stop counting. |
 | `/moderation automod` | `[action]` `[alert-channel]` | Set up AutoMod rules against scam links, mass mentions and invite spam. |
 | `/moderation raid` | `action` `[slowmode]` `[pause-invites]` `[hold-joins]` `[review-channel]` `[member]` `[held]` | Raid mode: slowmode, paused invites and new members held for review. |
+| `/moderation slowmode-schedule` | `action` `[channel]` `[seconds]` `[start]` `[end]` `[days]` `[time-zone]` `[id]` | Turn slow mode on in a channel at set times, and off again at the end time. |
 
 ### /player
 
