@@ -168,7 +168,7 @@ BOT_FEATURE_PAGES = [
         "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Stat counter channels",
         "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts"]),
     ("economy", "Leaderboards, bank and market", [
-        "Leaderboard command", "Player bank", "Player trades (/trade)", "Bounty board", "CHOAM market command", "Trade rates panel",
+        "Leaderboard command", "Player bank", "Player trades (/trade)", "Daily streak (/daily)", "Bounty board", "CHOAM market command", "Trade rates panel",
         "Import Base panel"]),
     ("community", "Voice, music, events and fun", [
         "Join-to-create voice rooms", "Lavalink music lounge", "Poker Activity", "Giveaways", "Find a group (/lfg)",

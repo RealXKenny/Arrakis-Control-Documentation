@@ -54,6 +54,11 @@ Highlights of the latest releases. Every change is in the full release notes:
   dashboard's Bank page.
   [Player trades](https://docs.crimson-skies.org/bot/features/economy#player-trades-trade) ·
   [Trades from Discord](https://docs.crimson-skies.org/dashboard/features/bank#trades-from-discord-68)
+* **Daily streak from Discord.** `/daily` shows your login streak, the same one as on the dashboard's Daily streak
+  tab, and collects the Solaris you have earned into your bank in one go. Each streak day pays once, whether you
+  collect it in Discord or on the website.
+  [Daily streak](https://docs.crimson-skies.org/bot/features/economy#daily-streak-daily) ·
+  [From Discord](https://docs.crimson-skies.org/dashboard/features/login-streaks#from-discord-daily-72)
 * **Welcome DM for new members.** New members get a private message in their language with buttons to link their
   character, pick roles and open the Start here guide. One button turns it off for that account for good.
   [Welcome DM](https://docs.crimson-skies.org/bot/features/members#welcome-dm)

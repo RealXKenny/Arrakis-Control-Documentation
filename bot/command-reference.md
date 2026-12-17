@@ -206,6 +206,14 @@ Trade Solaris and items with another player, held safely in both banks until you
 | `/trade answer` | `code` `[solaris]` `[item]` `[quantity]` | Answer a trade code with what you give in return, then confirm. |
 | `/trade list` | – | See your recent trades and accept or cancel them. |
 
+### /daily
+
+See your daily login streak and collect its Solaris rewards into your bank.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/daily` | – | See your daily login streak and collect its Solaris rewards into your bank. |
+
 ### /bounty
 
 Put Solaris on another player's head, or collect a bounty you earned in PvP.
