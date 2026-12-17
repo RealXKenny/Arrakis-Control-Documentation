@@ -11,6 +11,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   and click along your way to see each leg, the total distance and a rough travel time on foot, by sandbike and by
   ornithopter. Copy the route as a link to share it, or clear it and start again.
   [Live map](https://docs.crimson-skies.org/dashboard/features/maps#measure-distance-and-plan-a-route-124)
+* **Look back at past spice.** The Deep Desert's **Spice by sector** card has a **Wipe** picker. It still opens on
+  the live fields; pick **This cycle so far** or an earlier wipe to see every field that bloomed in that cycle, sector
+  by sector, richest first. The last eight wipes are kept.
+  [Live map](https://docs.crimson-skies.org/dashboard/features/maps#spice-history-per-wipe-123)
 * **Quiet hours that wait for you.** During your quiet hours, device notifications and optional Discord DMs now wait
   and arrive together when quiet hours end, in your own time zone. Tick the alert types that matter most under
   **Urgent during quiet hours** and those still reach you at once. See
