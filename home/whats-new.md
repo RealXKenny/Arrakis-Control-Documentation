@@ -149,6 +149,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Leaderboards read better with screen readers.** Every leaderboard row is read with its rank and name together,
   and the dungeon records say how they are sorted and announce it when you change the order.
   [Dungeon leaderboard](https://docs.crimson-skies.org/dashboard/features/dungeon-leaderboard#what-the-page-shows)
+* **High-contrast theme.** Pick **High contrast** in the Appearance studio for black surfaces, white text and borders,
+  solid panels with nothing behind the text, and a large yellow focus ring. Every page passes the contrast check with
+  it on. [High contrast](https://docs.crimson-skies.org/dashboard/features/appearance#high-contrast-134)
 
 ### For staff and guild leaders
 
