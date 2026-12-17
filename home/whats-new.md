@@ -12,6 +12,9 @@ Highlights of the latest releases. Every change is in the full release notes:
   events, leaderboards, server status, notifications, search and themes. Everyone gets it once, including members who
   signed up long ago. Skip it at any time and replay it from your account menu with **Take the tour**.
   [First-visit tour](https://docs.crimson-skies.org/dashboard/features/first-visit-tour)
+* **Download your bank history.** The Bank page and your guild bank have a **Download history** button that saves
+  every deposit, withdrawal and trade between two days as a spreadsheet (CSV) file for your own records.
+  [Bank](https://docs.crimson-skies.org/dashboard/features/bank#downloading-your-history-103)
 * **Find a player on the live map.** A search box on the live map lists online players by name and jumps to the one
   you pick; **Follow** keeps their marker centred until you turn it off or they log out. Staff can find anyone online;
   guild members find each other once they turn on **Share my position with my guild** (it stays on for 12 hours).
