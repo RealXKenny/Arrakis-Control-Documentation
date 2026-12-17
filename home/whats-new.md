@@ -72,6 +72,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   and removed by the bot as guilds change. `/roles guilds` turns it on or off for the server, sets the smallest guild
   that gets a role and updates now. Only roles the bot made are touched.
   [Guild roles](https://docs.crimson-skies.org/bot/features/members#guild-roles)
+* **Bounty claimed posts.** Set `BOUNTY_CLAIMS_CHANNEL_ID` (or pick the channel on the dashboard's Discord bot page)
+  and the bot posts every collected bounty there: who collected it, on whom and the reward. Character names only;
+  the poster is never named and nobody is pinged.
+  [Bounty claimed posts](https://docs.crimson-skies.org/bot/features/economy#bounty-claimed-posts)
 * **Guild bank daily limits.** Guild leaders can cap what each member may take from the guild bank per day. A
   withdrawal past the limit becomes a request another manager must approve, nobody can approve their own, and the log
   shows who approved each one.
