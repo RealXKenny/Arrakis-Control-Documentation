@@ -76,6 +76,11 @@ Highlights of the latest releases. Every change is in the full release notes:
   wars standing and your next guild operations, privately and in your language. It matches the dashboard's Guild page.
   [Your guild](https://docs.crimson-skies.org/bot/features/economy#your-guild-guild) ·
   [From Discord](https://docs.crimson-skies.org/dashboard/features/guilds#from-discord-guild-69)
+* **Market price alerts from Discord.** `/market-watch add` gets you a DM when an item's lowest asking price reaches
+  yours, with item names suggested as you type. The alerts are your dashboard Market planner watchlist, so ones you set
+  in Discord show on the planner and the other way round; `/market-watch list` and `remove` manage them.
+  [Market price alerts](https://docs.crimson-skies.org/bot/features/economy#market-price-alerts-market-watch) ·
+  [Watchlist from Discord](https://docs.crimson-skies.org/dashboard/features/market-planner#watchlist-from-discord-market-watch-74)
 * **Daily streak from Discord.** `/daily` shows your login streak, the same one as on the dashboard's Daily streak
   tab, and collects the Solaris you have earned into your bank in one go. Each streak day pays once, whether you
   collect it in Discord or on the website.

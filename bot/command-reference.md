@@ -264,6 +264,16 @@ See how an item's lowest market price moved over the last five days.
 | --- | --- | --- |
 | `/market-history` | `item` `[grade]` `[public]` | See how an item's lowest market price moved over the last five days. |
 
+### /market-watch
+
+Get a DM when a market item's price reaches yours, using your dashboard market planner watchlist.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/market-watch add` | `item` `[below]` `[above]` `[grade]` `[cooldown]` | Watch a market item and get a DM when its lowest price reaches yours. |
+| `/market-watch list` | – | Show the market items you are watching. |
+| `/market-watch remove` | `watch` | Stop watching a market item. |
+
 ## Game and server info
 
 ### /dune
