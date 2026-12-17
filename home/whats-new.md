@@ -31,6 +31,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   dashboard, for both the dashboard and the bot. Every new release is translated into all twelve languages before it
   ships; older releases without a translation stay in English.
   [Public changelogs](https://docs.crimson-skies.org/dashboard/features/public-changelogs#translated-release-notes)
+* **One Discord DM a day instead of many.** In your inbox's Discord DMs settings you can switch to a daily digest: one
+  message at the hour you pick, in your time zone and language, listing your base upkeep, market, bounty and event
+  alerts since the last one. Critical upkeep alerts still arrive right away.
+  [Notification preferences](https://docs.crimson-skies.org/dashboard/features/notification-preferences#daily-digest-114)
 * **One case for one incident.** Moderators can merge duplicate reports about the same incident into one case, and
   everyone who reported it sees the outcome on their reports page.
   [Moderator cases](https://docs.crimson-skies.org/dashboard/features/moderator-cases#merging-duplicate-reports-106)
