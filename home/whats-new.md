@@ -76,6 +76,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   wars standing and your next guild operations, privately and in your language. It matches the dashboard's Guild page.
   [Your guild](https://docs.crimson-skies.org/bot/features/economy#your-guild-guild) ·
   [From Discord](https://docs.crimson-skies.org/dashboard/features/guilds#from-discord-guild-69)
+* **Readable Discord messages in game.** Messages relayed from Discord to game chat now show custom emoji as `:name:`,
+  mentions by name instead of an ID, short links and plain text without formatting marks. A picture or sticker posted
+  without text shows up in game as `[image]` or `[sticker: name]`.
+  [Discord ↔ game chat](https://docs.crimson-skies.org/bot/rabbitmq-discord)
 * **Market price alerts from Discord.** `/market-watch add` gets you a DM when an item's lowest asking price reaches
   yours, with item names suggested as you type. The alerts are your dashboard Market planner watchlist, so ones you set
   in Discord show on the planner and the other way round; `/market-watch list` and `remove` manage them.
