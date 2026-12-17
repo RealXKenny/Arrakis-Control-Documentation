@@ -139,6 +139,7 @@ Choose which roles members can pick on the role panel. Needs **Manage Roles** by
 | `/roles list` | – | See every role on the role panel and any that can't be shown. |
 | `/roles refresh` | – | Rebuild the role panel post now. |
 | `/roles guilds` | `action` `[min-members]` | Give linked members a role for their in-game guild, or turn that off. |
+| `/roles factions` | `action` | Give linked members an Atreides or Harkonnen role from their reputation, or turn that off. |
 
 ### /sticky
 
@@ -279,7 +280,7 @@ See how many players are Atreides, Harkonnen or neutral.
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/factions` | `[private]` | See how many players are Atreides, Harkonnen or neutral. |
+| `/factions` | `[private]` `[role]` | See how many players are Atreides, Harkonnen or neutral. |
 
 ### /storm
 

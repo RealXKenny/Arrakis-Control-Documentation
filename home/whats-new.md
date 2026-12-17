@@ -86,6 +86,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   and removed by the bot as guilds change. `/roles guilds` turns it on or off for the server, sets the smallest guild
   that gets a role and updates now. Only roles the bot made are touched.
   [Guild roles](https://docs.crimson-skies.org/bot/features/members#guild-roles)
+* **Faction roles.** With `FACTION_ROLES=on`, linked members get an Atreides or Harkonnen role for the House they have
+  more reputation with, the same rule as the faction bar, and it follows them when their reputation tips the other
+  way. Members can hide theirs with `/factions role:`, and staff manage it with `/roles factions`.
+  [Faction roles](https://docs.crimson-skies.org/bot/features/members#faction-roles)
 * **Bounty claimed posts.** Set `BOUNTY_CLAIMS_CHANNEL_ID` (or pick the channel on the dashboard's Discord bot page)
   and the bot posts every collected bounty there: who collected it, on whom and the reward. Character names only;
   the poster is never named and nobody is pinged.
