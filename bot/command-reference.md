@@ -362,6 +362,7 @@ Moderation commands and controls.
 | `/moderation unwarn` | `warning` | Remove a warning so its points stop counting. |
 | `/moderation automod` | `[action]` `[alert-channel]` | Set up AutoMod rules against scam links, mass mentions and invite spam. |
 | `/moderation raid` | `action` `[slowmode]` `[pause-invites]` `[hold-joins]` `[review-channel]` `[member]` `[held]` | Raid mode: slowmode, paused invites and new members held for review. |
+| `/moderation slowmode-schedule` | `action` `[channel]` `[seconds]` `[start]` `[end]` `[days]` `[time-zone]` `[id]` | Turn slow mode on in a channel at set times, and off again at the end time. |
 
 ### /player
 

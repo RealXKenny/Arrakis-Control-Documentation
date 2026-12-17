@@ -8,7 +8,7 @@ Languages, Community leveling, Self-assignable roles, Guild roles, Faction roles
 
 ## [Tickets, reports and moderation](support-and-moderation.md)
 
-Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Warning points, Raid mode, New account review, Honeypot moderation.
+Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Warning points, Raid mode, New account review, Link status for staff (/userinfo), Scheduled slow mode, Honeypot moderation.
 
 ## [Game chat, storms and alerts](game-world.md)
 

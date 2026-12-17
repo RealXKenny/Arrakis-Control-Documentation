@@ -89,6 +89,68 @@ The dashboard checks the Console's read-only realtime snapshot for the linked ch
 
 Your marker glides between readings: the browser animates it at 10 frames a second over about one polling interval and always ends exactly on the last reading, and it jumps instead when you teleport (more than 500 m), change partition or prefer reduced motion. The positions themselves still come from periodic snapshots, not the Console's 10 Hz SSE stream, so the smoothing does not show detail between readings. A partition with multiple online players deliberately remains on the Console fallback because proximity alone cannot reliably establish identity.
 
+### Sandworm warnings near you (#166)
+
+When a sandworm is moving toward your character, a warning above the map says so with its distance ("Sandworm moving
+toward you: 420 m"). `utils/worm-warning.ts` decides it in the browser from the worm trails above and your own
+character's position: the live (inferred) position when the map has one, otherwise your character's Console marker.
+
+- It appears only while the map reports your character online (the marker's `online` flag, or a live position).
+- A worm counts when it is still reported, its last reading is under 15 seconds old, it is within 600 metres and it has
+  come at least 10 metres closer over the last 10 seconds of its trail. With a live position, only worms in the same
+  instance (partition) count. The nearest such worm is shown.
+- It clears on the next reading once no worm qualifies: the worm turned away, dived, moved out of range or went quiet,
+  or your character went offline.
+- Nothing is stored or sent: other players' positions are never used, and the warning is a `role="status"` message so
+  screen readers announce it without interrupting.
+
+### Where are my vehicles (#165)
+
+The **Where are my vehicles** card in the map sidebar shows your own deployed vehicles on the map you are viewing,
+each as a vehicle marker labelled "You" with its fuel and the time its position was seen. Selecting a vehicle in the
+list centres the map on it.
+
+- The positions come from the verified fleet read (`GET /api/v2/vehicles/fleet`, the same read as the Vehicles page).
+  Every vehicle there was checked against its own permission roster for your linked character, and the card keeps only
+  the ones you **own** (roster rank owner). Co-owned and shared vehicles are left out, so only the owner sees them here.
+  `features/map/my-vehicles.ts` (pure) filters the report; `hooks/use-my-vehicles.ts` reads it;
+  `components/my-vehicles.tsx` draws the card.
+- The fleet is read once when you open the card and again only when you press **Refresh**. There is no polling, and the
+  result is cleared when you close the card or the page is hidden. Fleet and cargo reads share one budget of 6 per
+  minute per member, so a refresh can answer "Fleet check limit reached".
+- "Seen" is the time the dashboard read the Console. The Console reports no per-vehicle position time, so every marker
+  from one read shows the same time.
+- Owned vehicles deployed on another map are counted as "elsewhere", and stored or in-transit vehicles (no position) are
+  counted without a marker. When the fleet read could not check every vehicle, the card says the list may be incomplete.
+- Nothing is stored. The static vehicle marker for the same vehicle is hidden while the card shows it, so it is not
+  drawn twice.
+
+### Guild territory (#164)
+
+Switch on **Guild territory** in the map's layer list (Hagga Basin and Deep Desert) to see which guild holds which
+part of the map. Each area a guild holds is washed in that guild's colour with the guild's name on it. An area where
+two or more guilds tie is grey with a dashed edge and says "Contested". The layer is off by default and the browser
+reads nothing until it is switched on; switching it off forgets the reading.
+
+- **Areas.** Deep Desert areas are whole sectors of the 9×9 grid (C4); Hagga Basin areas are the game's named regions
+  (the Regions overlay). An area belongs to the guild whose members own the most live bases in it.
+- **Source.** The Console reports no guild on a base, so `features/map/server/territory.ts` joins three reads: the
+  guild directory (`GET /api/guilds`, paged), each guild's roster (`GET /api/guilds/{id}/members`) and each member's
+  owned bases (`GET /api/players/{id}/bases?access=owner`, permission rank 1, so a co-owned base counts once, for its
+  owner's guild). A player listed by two guilds counts for the first.
+- **Cost.** That is one request per guild plus one per member (8 at a time, 10 s each), so one reading is shared by
+  every viewer through the Redis shared cache: fresh for 30 minutes, kept for 7 days as the last good reading, one
+  crawl at a time. If more than a quarter of the rosters or members cannot be read, the crawl is rejected and the last
+  good reading stays. Limits: 10 pages of 100 guilds, 500 members per guild, 3,000 members in all.
+- **Privacy.** Only the per-area summary is stored and returned: the area, the holding guild's id and name, or
+  contested. No base positions, base names, base counts, player ids or character names leave the server, so the layer
+  shows who holds a region or sector without pointing at any base.
+- **Status.** When some guilds or members could not be read (or a limit was reached), a note above the map says the
+  territory may be incomplete; when the reading fails, a note says it could not be read.
+- The pure model (areas, ties, colours) is `features/map/territory.ts`; the layer is
+  `components/territory-layer.tsx`, read by `hooks/use-territory.ts`. A visually hidden list gives screen readers the
+  same "region: guild" facts as the drawing.
+
 ## Troubleshooting
 
 Blank map: Console unreachable or no marker scope. 3D is slow: software rendering without a GPU; use the 2D view.

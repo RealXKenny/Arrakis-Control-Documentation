@@ -112,6 +112,48 @@ The permissions are checked when the button is pressed, so who can see the chann
 
 Holds are saved in PostgreSQL (`bot_new_account_holds`, created by the bot), so held members stay held across restarts and are skipped when the bot gives the verified role to members missing it on start. Members held by raid mode are not also held here. The review channel and the hold role can be set from the dashboard's Discord bot page. The bot needs Manage Roles (its role above the hold role and the verified role) and Kick Members. Without `DATABASE_URL` new account review stays off and the bot logs why.
 
+## Link status for staff (/userinfo)
+
+When a staff member (any role in `TRIAL_STAFF_ROLE_ID`, `MODERATOR_ROLE_ID`, `SENIOR_MODERATOR_ROLE_ID`,
+`ADMINISTRATOR_ROLE_ID`, `HEAD_ADMINISTRATOR_ROLE_ID` or `OWNER_ROLE_ID`) runs `/userinfo`, the card is private to them
+and adds a **Link status (staff only)** section:
+
+- **Linked character**: the member's linked Dune character and whether it is online, read live from the Console through
+  the Discord adapter, or "Not linked". Members who are not staff get the usual public card without this section, and
+  the bot does not read the link for them.
+- **Linked since**: when the member's verification code was accepted by the bot. The Console keeps its own link time
+  but does not share it, so links made before 2.1.1 or on the dashboard show "Not recorded" until the member links
+  through the bot again.
+- **Link last checked**: when the Console last confirmed the link. If the Console can't be read within 5 seconds, the
+  card says so and shows the last successful check instead.
+
+Only the Discord user id and those two times are stored (`bot_player_link_records`, created on start; needs
+`DATABASE_URL`). The character name is never stored. Unlinking, or a check that finds no link, removes the record.
+
+## Scheduled slow mode
+
+Staff with Manage Channels can have slow mode turn on in a channel at busy times, such as during events, and off again
+at the end time, with `/moderation slowmode-schedule`:
+
+- `action:Add a schedule channel: seconds: start: end: [days] [time-zone]`: `start` and `end` are 24-hour `HH:MM`;
+  an end earlier than the start runs past midnight (Friday 22:00 to 02:00 is Friday night). `days` is `daily`
+  (default), `weekdays`, `weekends` or day names such as `fri,sat`; the day is the day the window starts. `time-zone`
+  is a name such as `Europe/Berlin`, defaulting to `SLOWMODE_SCHEDULE_TIME_ZONE` or UTC. Adding a schedule during its
+  window turns slow mode on right away.
+- `action:List schedules` shows each schedule's number, channel, delay, days, times and zone, and which are running.
+- `action:Remove a schedule id:` removes one; if it was running, the channel's earlier slow mode is put back.
+
+Each schedule is per channel; a server can have up to 20. The bot checks them once a minute:
+
+- When a window opens, the channel gets the schedule's delay, unless it is already as slow or slower (then nothing
+  changes and nothing is put back later).
+- When it closes, the channel gets back the delay it had before, unless staff changed slow mode during the window:
+  their setting is kept.
+- While raid mode is on, schedules wait: raid mode sets slow mode itself and puts it back when it ends.
+- Whether a schedule is running and what to put back are saved (`bot_slowmode_schedules`, created on start; needs
+  `DATABASE_URL`), so a restart in the middle of a window still ends it on time. A deleted channel, or one the bot can
+  no longer manage, is let go.
+
 ## Honeypot moderation
 
 Optional automatic spam traps are available through `HONEYPOT_CHANNEL_ID`, `HONEYPOT_LOG_CHANNEL_ID`, and `HONEYPOT_ACTION` (default `softban`, a kick that also deletes their last hour of messages). Leave the channel IDs empty to disable. The trap DMs the member, applies the configured action, deletes their recent messages, and logs outcomes with an Unban button for bans. See [the setup guide](../honeypot.md) for channel permissions, exemptions, and testing.
