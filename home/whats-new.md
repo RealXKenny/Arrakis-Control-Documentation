@@ -24,6 +24,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Share a spot on the map.** Drop a pin on Hagga Basin, the Deep Desert or the Polar Sink, add a note and copy a
   link that opens the same map and zoom with the pin shown. Pins last seven days and their author can remove them.
   [Maps](https://docs.crimson-skies.org/dashboard/features/maps#share-a-pin-with-a-note-102)
+* **One case for one incident.** Moderators can merge duplicate reports about the same incident into one case, and
+  everyone who reported it sees the outcome on their reports page.
+  [Moderator cases](https://docs.crimson-skies.org/dashboard/features/moderator-cases#merging-duplicate-reports-106)
 * **Find a player on the live map.** A search box on the live map lists online players by name and jumps to the one
   you pick; **Follow** keeps their marker centred until you turn it off or they log out. Staff can find anyone online;
   guild members find each other once they turn on **Share my position with my guild** (it stays on for 12 hours).
