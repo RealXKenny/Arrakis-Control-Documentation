@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Rewrite the command tables in bot/command-reference.md from scripts/export-bot-commands.mjs output.
+"""Rewrite the command tables in bot/command-reference.md from the bot's data/commands.json (bot roadmap #64).
 
-Usage: python scripts/command-reference.py /tmp/commands.json
+Usage: python scripts/command-reference.py ../Arrakis-Control-Bot        # a bot checkout (reads data/commands.json)
+       python scripts/command-reference.py /tmp/commands.json           # or the JSON file itself
 
-Everything above the first "## " heading of the page (its introduction) is kept. A command that is not in GROUPS
-goes under "Other commands" and is reported, so it can be given a group.
+The bot generates data/commands.json from its registered command code (npm run commands:export) and its test suite
+fails while the file is stale, so every bot release tag carries a current list. scripts/sync-from-apps.py calls
+write_reference() with the released bot, so the Release Sync workflow refreshes this page on every release without
+running any bot code.
+
+Everything above the first "## " heading of the page (its introduction) is kept, except that "(bot X.Y.Z)" in it is
+set to the bot version the list came from. A command that is not in GROUPS goes under "Other commands" and is
+reported, so it can be given a group.
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 PAGE = pathlib.Path(__file__).resolve().parent.parent / "bot" / "command-reference.md"
 GROUPS = {
@@ -50,8 +57,10 @@ def section(command):
     return lines + [""]
 
 
-def main():
-    commands = json.loads(pathlib.Path(sys.argv[1]).read_text("utf-8"))
+def render(commands):
+    """The page's generated part: one section per group, then ungrouped commands, then the Apps menus.
+
+    Returns (lines, ungrouped command names)."""
     slash = {c["name"]: c for c in commands if not c.get("ctx")}
     menus = [c["name"] for c in commands if c.get("ctx")]
     out = []
@@ -61,17 +70,49 @@ def main():
             out += [f"## {title}", ""]
             for name in present:
                 out += section(slash.pop(name))
-    if slash:
-        print("Not in a group yet: " + ", ".join(sorted(slash)))
+    ungrouped = sorted(slash)
+    if ungrouped:
         out += ["## Other commands", ""]
-        for name in sorted(slash):
+        for name in ungrouped:
             out += section(slash[name])
     if menus:
         out += ["## Message and user menu commands", "", "Right-click a message or member, then **Apps**:", ""]
         out += [f"- **{name}**" for name in menus]
+    return out, ungrouped
+
+
+def write_reference(commands, bot_version=None):
+    """Rewrite bot/command-reference.md from a command list; returns the names that still need a GROUPS entry."""
+    out, ungrouped = render(commands)
     text = PAGE.read_text("utf-8")
     intro = text[: text.index("\n## ") + 1] if "\n## " in text else text
-    PAGE.write_text(intro + "\n".join(out) + "\n", "utf-8")
+    if bot_version:
+        intro = re.sub(r"\(bot \d+\.\d+\.\d+\)", f"(bot {bot_version})", intro, count=1)
+    new = intro + "\n".join(out) + "\n"
+    if new != text:
+        PAGE.write_text(new, "utf-8")
+    return ungrouped
+
+
+def read_bot(path):
+    """Commands and version from a bot checkout, or (commands, None) from a JSON file. None if the bot has no list."""
+    path = pathlib.Path(path)
+    if path.is_dir():
+        source = path / "data" / "commands.json"
+        if not source.is_file():
+            return None
+        version = json.loads((path / "package.json").read_text("utf-8")).get("version")
+        return json.loads(source.read_text("utf-8")), version
+    return json.loads(path.read_text("utf-8")), None
+
+
+def main():
+    found = read_bot(sys.argv[1])
+    if found is None:
+        sys.exit(f"{sys.argv[1]} has no data/commands.json (bot releases before 2.1.1 do not export their commands)")
+    ungrouped = write_reference(*found)
+    if ungrouped:
+        print("Not in a group yet: " + ", ".join(ungrouped))
 
 
 if __name__ == "__main__":

@@ -137,7 +137,8 @@ jobs:
           BOT_TAG: ${{ steps.release.outputs.bot }}
         run: |
           set -euo pipefail
-          # Only the released files are read (docs/, guides/, data/forum-guides/), nothing from the apps is executed.
+          # Only the released files are read (docs/, guides/, data/forum-guides/, the bot's data/commands.json for the
+          # command reference), nothing from the apps is executed.
           git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$DASHBOARD_TAG" "https://github.com/$DASHBOARD_REPOSITORY.git" dashboard
           git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$BOT_TAG" "https://github.com/$BOT_REPOSITORY.git" bot
 

@@ -49,12 +49,17 @@ The script replaces the copied pages, makes their front matter valid YAML, turns
 links, splits the bot's feature reference into pages, and lists any page that still needs a line in `SUMMARY.md`. Pages
 written for the site (the landing pages, `SUMMARY.md` files, the bot's getting started and command reference) are kept.
 
-To regenerate the bot's command reference after commands change, build the bot and run:
+The sync also rebuilds the command tables of `bot/command-reference.md` from the bot's `data/commands.json`. The bot
+generates that file from its command code (`npm run build && npm run commands:export`) and its tests fail while it is
+out of date, so every bot release carries a current list and the Release Sync workflow refreshes the page without
+running bot code. To rebuild only that page:
 
 ```bash
-(cd ../Arrakis-Control-Bot && npm ci && npm run build && node ../Arrakis-Control-Documentation/scripts/export-bot-commands.mjs > /tmp/commands.json)
-python scripts/command-reference.py /tmp/commands.json
+python scripts/command-reference.py ../Arrakis-Control-Bot
 ```
+
+A new top-level command is listed under "Other commands" until it gets a `GROUPS` entry in
+`scripts/command-reference.py`; the sync prints its name.
 
 ## Checks
 
