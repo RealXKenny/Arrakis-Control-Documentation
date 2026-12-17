@@ -185,6 +185,14 @@ Choose which DMs the bot sends you: upkeep, market, reminders, events and more.
 | --- | --- | --- |
 | `/notify` | – | Choose which DMs the bot sends you: upkeep, market, reminders, events and more. |
 
+### /guild
+
+See your guild at a glance: who is online, the guild bank, operations and guild wars.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/guild` | – | See your guild at a glance: who is online, the guild bank, operations and guild wars. |
+
 ## Economy and trading
 
 ### /bank

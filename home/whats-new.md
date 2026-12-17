@@ -54,6 +54,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   dashboard's Bank page.
   [Player trades](https://docs.crimson-skies.org/bot/features/economy#player-trades-trade) ·
   [Trades from Discord](https://docs.crimson-skies.org/dashboard/features/bank#trades-from-discord-68)
+* **Your guild at a glance.** `/guild` shows which guildmates are online, the guild bank balance, this week's guild
+  wars standing and your next guild operations, privately and in your language. It matches the dashboard's Guild page.
+  [Your guild](https://docs.crimson-skies.org/bot/features/economy#your-guild-guild) ·
+  [From Discord](https://docs.crimson-skies.org/dashboard/features/guilds#from-discord-guild-69)
 * **Daily streak from Discord.** `/daily` shows your login streak, the same one as on the dashboard's Daily streak
   tab, and collects the Solaris you have earned into your bank in one go. Each streak day pays once, whether you
   collect it in Discord or on the website.

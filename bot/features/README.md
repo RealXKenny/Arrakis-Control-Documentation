@@ -16,7 +16,7 @@ Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch not
 
 ## [Leaderboards, bank and market](economy.md)
 
-Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel, Player bank, Player trades (/trade), Daily streak (/daily), Bounty board.
+Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel, Player bank, Player trades (/trade), Your guild (/guild), Daily streak (/daily), Bounty board.
 
 ## [Voice, music, events and fun](community.md)
 
