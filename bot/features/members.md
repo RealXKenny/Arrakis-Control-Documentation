@@ -120,3 +120,44 @@ The dashboard owns the setting (`POST /api/v1/bot/dm-settings`, dashboard 2.1.1)
 
 Each press reads the current settings first and sends the whole new list, so a change made on the dashboard in the meantime is kept and pressing the same switch twice ends in the same state. When the dashboard cannot be reached, the panel shows the reason and no switches. Needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`; an older dashboard without the route answers as unavailable.
 
+## Link status for staff (/userinfo)
+
+When a staff member (any role in `TRIAL_STAFF_ROLE_ID`, `MODERATOR_ROLE_ID`, `SENIOR_MODERATOR_ROLE_ID`,
+`ADMINISTRATOR_ROLE_ID`, `HEAD_ADMINISTRATOR_ROLE_ID` or `OWNER_ROLE_ID`) runs `/userinfo`, the card is private to them
+and adds a **Link status (staff only)** section:
+
+- **Linked character**: the member's linked Dune character and whether it is online, read live from the Console through
+  the Discord adapter, or "Not linked". Members who are not staff get the usual public card without this section, and
+  the bot does not read the link for them.
+- **Linked since**: when the member's verification code was accepted by the bot. The Console keeps its own link time
+  but does not share it, so links made before 2.1.1 or on the dashboard show "Not recorded" until the member links
+  through the bot again.
+- **Link last checked**: when the Console last confirmed the link. If the Console can't be read within 5 seconds, the
+  card says so and shows the last successful check instead.
+
+Only the Discord user id and those two times are stored (`bot_player_link_records`, created on start; needs
+`DATABASE_URL`). That table never stores the character name. Unlinking, or a check that finds no link, removes the
+record. The link history below is kept separately.
+
+## Switch your linked character
+
+Members who start a new character move their link to it with **Switch Character** (#65), on the link panel and on
+the "Account already linked" card. They type the new character's exact name, the Console sends a verification code to
+that character in game, and they enter it with **Verify Code** as for a first link. The old link stays in place until
+the code is accepted, so a mistyped name or a code that never arrives changes nothing. Accepting the code moves the
+link in one step. Discord roles are never removed (the linked role stays, the nickname follows the new character) and
+the player bank stays with the member, because the dashboard keeps it for the Discord account, not the character.
+
+If the Console will not send a code while the account is linked, the card shows its reason and an **Unlink and Send
+Code** button. That removes the old link and asks for the new character's code in the same press; the card warns that
+the member has no linked character until they enter the code. It only works for a switch the member started in the
+last 15 minutes, and does nothing if the unlink is refused.
+
+Staff see the newest five link changes in `/userinfo` under **Link history (staff only)**: when each character was
+linked, switched from one character to another, or unlinked. The history is kept in `bot_player_link_history`
+(created on start, no numbered migration; needs `DATABASE_URL`), at most 25 entries per member, and stores the
+character names, because naming the characters is the point of the history. Only staff can read it, privately. Only
+changes made through the bot are recorded; links made on the dashboard or before 2.1.1 have no entry until the member
+links, switches or unlinks through the bot. To roll back, an older bot ignores the table, or drop it with
+`DROP TABLE bot_player_link_history;`.
+

@@ -162,7 +162,7 @@ BOT_FEATURE_PAGES = [
     ("members", "Members, roles and languages", [
         "Languages", "Automatic member verification", "Self-assignable roles", "Sticky notes", "Community leveling",
         "Link previews", "Interactive command help", "Dashboard reminders", "Choose your DMs (/notify)", "Welcome DM",
-        "Guild roles", "Faction roles"]),
+        "Guild roles", "Faction roles", "Link status for staff (/userinfo)", "Switch your linked character"]),
     ("support-and-moderation", "Tickets, reports and moderation", [
         "Support tickets", "Message archive and edit/delete logs", "Staff applications", "Discord AutoMod rules",
         "Warning points", "Raid mode", "New account review", "Honeypot moderation"]),
