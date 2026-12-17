@@ -206,6 +206,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   into one season: standings by kills with weeks won, the top fighters, the biggest rivalries, and each week's winner
   with the biggest climb and fall. Past seasons stay on the tab for three years.
   [Guild wars scoreboard](https://docs.crimson-skies.org/dashboard/features/guild-wars#seasons-130)
+* **A tab bar on phones.** On a phone, a bar along the bottom of the screen takes you to the Portal, the live map,
+  the bank and your inbox in one tap, and **Menu** opens everything else. It stays clear of the gesture bar or home
+  indicator, and tablets and computers keep the usual navigation.
+  [Dashboard](https://docs.crimson-skies.org/dashboard/features/dashboard#phone-tab-bar-132)
 * **Warning points.** `/moderation warn` gives a member 1 to 10 points. Reaching set totals within 30 days times them
   out automatically (by default 3 points: an hour, 5: a day, 8: a week). `/moderation warnings` shows a member's
   history and `/moderation unwarn` takes a warning back. Warnings also show on the member's history on the dashboard.
