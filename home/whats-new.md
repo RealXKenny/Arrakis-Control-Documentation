@@ -7,6 +7,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For players
 
+* **Quiet hours that wait for you.** During your quiet hours, device notifications and optional Discord DMs now wait
+  and arrive together when quiet hours end, in your own time zone. Tick the alert types that matter most under
+  **Urgent during quiet hours** and those still reach you at once. See
+  [Notification preferences](https://docs.crimson-skies.org/dashboard/features/notification-preferences#quiet-hours-131).
 * **Bounty history.** Open bounties show the date they end, and your finished bounties are in one history list:
   who collected them, or when the Solaris came back to your bank after they ran out or you took them down. See
   [Bounty board](https://docs.crimson-skies.org/dashboard/features/bounties#expiry-and-history-127).
