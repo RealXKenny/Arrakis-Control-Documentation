@@ -133,6 +133,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For staff and guild leaders
 
+* **Ticket transcripts on the dashboard.** When a ticket closes, its transcript goes to the dashboard and the archive
+  post gets a **View transcript** button instead of a text file. Only the member who opened the ticket and staff can
+  read it, and it is removed after the server's retention period (`TICKET_TRANSCRIPT_RETENTION_DAYS`, 365 days by
+  default). See [Ticket transcripts](https://docs.crimson-skies.org/dashboard/features/ticket-transcripts).
 * **Ticket teams and answer timers.** Each ticket type (Account & Linking, Technical Support, Report a Player and the
   rest) can have its own staff role. That role sees those tickets and is the only one pinged when one opens. Set a
   wait time and any ticket nobody has answered by then is flagged once in a staff channel, with how long it waited.

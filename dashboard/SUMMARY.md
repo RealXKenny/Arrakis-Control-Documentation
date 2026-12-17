@@ -119,6 +119,7 @@
 * [Administrators](administration/administrators.md)
 * [Discord bot page](features/bot-control.md)
 * [Rule book](features/rule-book.md)
+* [Ticket transcripts](features/ticket-transcripts.md)
 * [Owner database viewer](administration/database-viewer.md)
 * [Moderator case workspace](features/moderator-cases.md)
 * [Player assistance](features/player-assistance.md)
