@@ -148,6 +148,7 @@
   * [Redis security](security/redis-security.md)
   * [Release verification](security/release-verification.md)
   * [Incident response](security/incident-response.md)
+  * [Incoming webhook limits](security/webhook-limits.md)
   * [Audit, 2026-11-26](security/audit-2026-11-26.md)
   * [Audit, 2026-11-16](security/audit-2026-11-16.md)
 * [Troubleshooting](troubleshooting/README.md)

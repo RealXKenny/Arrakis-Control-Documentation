@@ -24,6 +24,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Share a spot on the map.** Drop a pin on Hagga Basin, the Deep Desert or the Polar Sink, add a note and copy a
   link that opens the same map and zoom with the pin shown. Pins last seven days and their author can remove them.
   [Maps](https://docs.crimson-skies.org/dashboard/features/maps#share-a-pin-with-a-note-102)
+* **Webhooks push back on guessers.** The Ko-fi, GitHub release and Dune Docker webhooks now block an address for 15
+  minutes after five refused requests, and staff get one alert per incident instead of one per request.
+  [Incoming webhook limits](https://docs.crimson-skies.org/dashboard/security/webhook-limits)
 * **One case for one incident.** Moderators can merge duplicate reports about the same incident into one case, and
   everyone who reported it sees the outcome on their reports page.
   [Moderator cases](https://docs.crimson-skies.org/dashboard/features/moderator-cases#merging-duplicate-reports-106)
