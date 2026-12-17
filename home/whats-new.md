@@ -140,6 +140,9 @@ Highlights of the latest releases. Every change is in the full release notes:
   tables. [Responsible play](https://docs.crimson-skies.org/dashboard/features/solaris-exchange#responsible-play)
 * **Faster Portal.** The Portal page loads less code before it shows, so it opens sooner, most of all on phones.
   [First-load JavaScript](https://docs.crimson-skies.org/dashboard/features/portal-widgets#first-load-javascript-137)
+* **Base storage meter fixed.** A base's storage on your character page showed 0 of 0 when the server reported
+  storage per container. It now adds the containers up.
+  [Base upkeep](https://docs.crimson-skies.org/dashboard/features/base-upkeep)
 
 ### For staff and guild leaders
 
