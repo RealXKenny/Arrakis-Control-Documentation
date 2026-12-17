@@ -143,6 +143,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Base storage meter fixed.** A base's storage on your character page showed 0 of 0 when the server reported
   storage per container. It now adds the containers up.
   [Base upkeep](https://docs.crimson-skies.org/dashboard/features/base-upkeep)
+* **New sign-in alerts.** When your account signs in on a browser it has not used before, your inbox shows the
+  device, time and rough location, and links straight to that sign-in so you can end it if it was not you.
+  [New sign-in alerts](https://docs.crimson-skies.org/dashboard/features/sessions#new-sign-in-alerts-139)
 
 ### For staff and guild leaders
 
