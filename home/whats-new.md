@@ -146,6 +146,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **New sign-in alerts.** When your account signs in on a browser it has not used before, your inbox shows the
   device, time and rough location, and links straight to that sign-in so you can end it if it was not you.
   [New sign-in alerts](https://docs.crimson-skies.org/dashboard/features/sessions#new-sign-in-alerts-139)
+* **Leaderboards read better with screen readers.** Every leaderboard row is read with its rank and name together,
+  and the dungeon records say how they are sorted and announce it when you change the order.
+  [Dungeon leaderboard](https://docs.crimson-skies.org/dashboard/features/dungeon-leaderboard#what-the-page-shows)
 
 ### For staff and guild leaders
 
