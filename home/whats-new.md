@@ -80,6 +80,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   wars standing and your next guild operations, privately and in your language. It matches the dashboard's Guild page.
   [Your guild](https://docs.crimson-skies.org/bot/features/economy#your-guild-guild) ·
   [From Discord](https://docs.crimson-skies.org/dashboard/features/guilds#from-discord-guild-69)
+* **Vote to skip a song.** In the music lounge, anyone listening can vote to skip a song they didn't request with
+  `/music skip` or the **Skip** button; it skips once half of the listeners agree. Servers can also name a DJ role that
+  controls every song.
+  [DJ role and vote skip](https://docs.crimson-skies.org/bot/music#dj-role-and-vote-skip)
 * **The chatbot knows the server rules.** Ask the bot about this server's rules, settings or rates and it answers
   from the current rule book and live settings first, quoting each rule word for word with its number. A rule changed
   on the dashboard is used within five minutes.
