@@ -7,6 +7,11 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For players
 
+* **A tour of the dashboard.** The first time you open the dashboard after this update, a short guided tour shows the
+  main areas: the Portal, your character, bases and vehicles, the bank, the live map, the market, guilds, chat and
+  events, leaderboards, server status, notifications, search and themes. Everyone gets it once, including members who
+  signed up long ago. Skip it at any time and replay it from your account menu with **Take the tour**.
+  [First-visit tour](https://docs.crimson-skies.org/dashboard/features/first-visit-tour)
 * **Find a player on the live map.** A search box on the live map lists online players by name and jumps to the one
   you pick; **Follow** keeps their marker centred until you turn it off or they log out. Staff can find anyone online;
   guild members find each other once they turn on **Share my position with my guild** (it stays on for 12 hours).
@@ -39,6 +44,13 @@ Highlights of the latest releases. Every change is in the full release notes:
   Both show the same switches, and every DM from the bot now has a **Notification settings** button.
   [Choose your DMs](https://docs.crimson-skies.org/bot/features/members#choose-your-dms-notify) ·
   [Discord DMs](https://docs.crimson-skies.org/dashboard/features/notification-preferences#discord-dms-85)
+* **Auction house for bank items.** List an item from your vault with a minimum bid and a length of 1 hour to
+  7 days. Each new bid must beat the last by 5%, and an outbid member gets their Solaris back at once. When the timer
+  ends the winner gets the item and the seller the Solaris.
+  [Auction house](https://docs.crimson-skies.org/dashboard/features/bank#auction-house-147)
+* **Welcome DM for new members.** New members get a private message in their language with buttons to link their
+  character, pick roles and open the Start here guide. One button turns it off for that account for good.
+  [Welcome DM](https://docs.crimson-skies.org/bot/features/members#welcome-dm)
 * **Casino daily limits.** Set how many Solaris you may stake in the casino each day. Lowering it works at once;
   raising or removing it waits 24 hours. A break you take from the casino now also keeps you away from the poker
   tables. [Responsible play](https://docs.crimson-skies.org/dashboard/features/solaris-exchange#responsible-play)
@@ -80,6 +92,12 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Squad room templates.** `/voice templates` turns a voice channel into a template with a name and player limit; the
   voice panel lists them for members.
   [Squad room templates](https://docs.crimson-skies.org/bot/voice-rooms#squad-room-templates)
+* **Redis memory alerts.** The Redis card on the status page turns **Degraded** when Redis passes 80% of its memory
+  limit, and the database page shows the five key groups that grew the most in the last week.
+  [Redis memory alerts](https://docs.crimson-skies.org/dashboard/features/service-monitoring#redis-memory-alerts-158)
+* **Bot metrics.** The status page shows how many commands the bot ran and how many failed in each of the last 24
+  hours, with guilds, members and gateway latency, and `/api/metrics` exports the same numbers to Prometheus.
+  [Bot metrics for monitoring](https://docs.crimson-skies.org/bot/features/owner-controls#bot-metrics-for-monitoring)
 
 ## Bot and dashboard 2.1.0
 

@@ -37,6 +37,7 @@
 * [All features](features/README.md)
 * [Portal, status and market](features/dashboard.md)
 * [Server config](features/server-config.md)
+* [First-visit tour](features/first-visit-tour.md)
 * [Portal widgets](features/portal-widgets.md)
 * [Character, holdings and storage](features/player-management.md)
 * [Progression planner](features/progression.md)

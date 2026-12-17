@@ -34,6 +34,14 @@ The manual report probes 13 fixed read-only endpoints: structured status, readin
 
 Only labels, categories, check time, last success and stale state reach the browser. Last success is process-local and becomes stale after 15 minutes when a later probe fails. No provider payload, infrastructure detail or credential is exposed, and no elevated scope is requested.
 
+## Outage banner (#177)
+
+While the game server's Console cannot be reached, or the Console reports the game server itself down, one banner sits under the top bar on every page (signed in or out, never inside the Discord Activity). For a Console outage it says when data was last received, which is the age of every Console reading the pages are showing; for a game server outage it says how long it has been down. It clears on its own when the server is back.
+
+- Two sources decide it (`features/server-status/outage.ts`, pure): the `status-checks` worker's latest board (once a minute, shared by every process; ignored once older than three minutes, so a stopped worker never raises a false alarm) and this process's own Console circuit breaker (`provider-health.ts`, open after five failed reads in a row), which usually notices first. A refused API key (degraded) is not shown as an outage.
+- The root layout renders the first state; the banner (`components/outage-banner.tsx`) then asks `GET /api/v2/status/outage` every 20 seconds while the tab is visible, and at once when it becomes visible, because the root layout does not re-render on client navigation. With the one-minute worker this puts the banner up, and takes it down, within about a minute. A failed request keeps the last state.
+- The outage start comes from the board's state-change events (30 days kept); older starts show no time.
+
 ## Verification and limitations
 
 Focused monitoring and inbox unit/API suites, the production build and smoke tests, and status/inbox Chromium tests cover authorization, independent source failures, sanitization, preference controls, 390px layout and axe accessibility. Native screen readers, physical devices and a live Console deployment remain unverified. No daily/IP-change schedule parsing, per-map population inference, incident-cause inference or restore-rehearsal claim is added.
@@ -58,3 +66,28 @@ id }` (administrators). Every change is audited as `staff.status_incident` (acti
   text).
 - Incident text is written by staff and shown as plain text. It is not translated, not sent to Discord or the game,
   and separate from the automatic health and restart timeline below, which only reports what the checks observed.
+
+## Redis memory alerts (#158)
+
+Redis keeps everything in memory, so running out of it stops sign-ins, sessions and every saved feature at once. Staff
+get warned before that happens.
+
+- **Alert.** The `status-checks` worker reads `INFO memory` from every Redis node once a minute. The limit is the node's
+  `maxmemory`, or the machine's memory (`total_system_memory`) when Redis has no limit set. When the fullest node
+  reaches **80%** of its limit, the **Redis** card on the Service status page turns **Degraded** with "Memory use passed
+  80% of its limit." and the change is recorded in the status history like any other. The card shows `RAM <percent>%`
+  beside its answer time. The alert clears only once use is back **below 75%**, so a node hovering near the line does
+  not flip the card every minute. The server log gets one WARN when it turns on and one INFO when it clears. A failed
+  memory read leaves the card as the PING says; it never turns an answering Redis into an outage.
+- **Weekly growth report.** The `redis-memory-report` worker runs hourly and does its work once per UTC day: it walks
+  every key with `SCAN` (each node of a Cluster), measures it with `MEMORY USAGE` and adds it to its key group (the key
+  with hash-tag braces dropped and id-like parts, such as Discord ids, hex digests, UUIDs and dates, replaced by `*`, at
+  most five parts). It stops at 500,000 keys or four minutes and then marks the snapshot partial (totals are lower
+  bounds). The day's snapshot (largest 1,000 groups, the rest summed as `(other)`) is kept for 35 days; when the snapshot
+  from seven days earlier exists, the report names the **five groups that grew the most** by bytes. Owners see it on the
+  [database viewer](../administration/database-viewer.md) (`/owner/database`). Groups never contain ids, so the report
+  names no member.
+- Storage: `arrakis:{redis-memory}:latest` (last reading, 1 day), `:alert` (alert state, no expiry), `:snapshot:<day>`
+  (35 days) and `:report` (14 days). Only the two leased workers write them.
+- Limits: `MEMORY USAGE` samples large collections (Redis' default of five elements), so sizes are estimates. A key
+  that expires between `SCAN` and `MEMORY USAGE` counts as 0 bytes.

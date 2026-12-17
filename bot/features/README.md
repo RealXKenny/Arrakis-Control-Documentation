@@ -4,7 +4,7 @@ How each bot feature behaves, the settings that turn it on and its limits, group
 
 ## [Members, roles and languages](members.md)
 
-Languages, Community leveling, Self-assignable roles, Automatic member verification, Sticky notes, Interactive command help, Link previews, Dashboard reminders, Choose your DMs (/notify).
+Languages, Community leveling, Self-assignable roles, Guild roles, Automatic member verification, Welcome DM, Sticky notes, Interactive command help, Link previews, Dashboard reminders, Choose your DMs (/notify).
 
 ## [Tickets, reports and moderation](support-and-moderation.md)
 
@@ -32,4 +32,4 @@ Community FAQ panel, Community rules post, Server settings panel, Donation panel
 
 ## [Owner and staff controls](owner-controls.md)
 
-Module switches from the dashboard, Owner server controls, Owner update controls, Backup controls, Owner player administration.
+Module switches from the dashboard, Bot metrics for monitoring, Owner server controls, Owner update controls, Backup controls, Owner player administration.
