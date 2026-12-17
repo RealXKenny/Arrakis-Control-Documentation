@@ -210,6 +210,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   the bank and your inbox in one tap, and **Menu** opens everything else. It stays clear of the gesture bar or home
   indicator, and tablets and computers keep the usual navigation.
   [Dashboard](https://docs.crimson-skies.org/dashboard/features/dashboard#phone-tab-bar-132)
+* **Weekly casino jackpot.** When the server turns it on, every finished casino round adds a small share of its
+  wager, paid by the house, to a weekly jackpot and gives you a ticket. When the week ends one ticket is drawn and the
+  whole pot goes into that player's bank. The casino page shows the pot and your tickets.
+  [Solaris Exchange](https://docs.crimson-skies.org/dashboard/features/solaris-exchange#weekly-community-jackpot-126)
 * **Warning points.** `/moderation warn` gives a member 1 to 10 points. Reaching set totals within 30 days times them
   out automatically (by default 3 points: an hour, 5: a day, 8: a week). `/moderation warnings` shows a member's
   history and `/moderation unwarn` takes a warning back. Warnings also show on the member's history on the dashboard.
