@@ -202,6 +202,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   guild sees it on the community calendar and in their personal calendar feed without signing up. If the guild has
   Discord reminders on, the reminders go to every member too.
   [Guilds](https://docs.crimson-skies.org/dashboard/features/guilds#guild-events-on-the-calendar-128)
+* **Guild war seasons.** The PvP leaderboard has a **Guild war seasons** tab that adds each month's guild wars weeks
+  into one season: standings by kills with weeks won, the top fighters, the biggest rivalries, and each week's winner
+  with the biggest climb and fall. Past seasons stay on the tab for three years.
+  [Guild wars scoreboard](https://docs.crimson-skies.org/dashboard/features/guild-wars#seasons-130)
 * **Warning points.** `/moderation warn` gives a member 1 to 10 points. Reaching set totals within 30 days times them
   out automatically (by default 3 points: an hour, 5: a day, 8: a week). `/moderation warnings` shows a member's
   history and `/moderation unwarn` takes a warning back. Warnings also show on the member's history on the dashboard.
