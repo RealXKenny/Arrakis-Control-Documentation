@@ -159,6 +159,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For staff and guild leaders
 
+* **Passkeys for staff checks.** Staff with two-step verification can add a passkey (fingerprint, face, phone or
+  security key) under **Passkeys for staff checks** on the Signed-in devices page, then choose **Use a passkey**
+  whenever a staff page asks to confirm it is you. The authenticator code still works as the fallback.
+  [Administrators](https://docs.crimson-skies.org/dashboard/administration/administrators#passkeys-138)
 * **Guild chat channels.** Each in-game guild can get a private Discord channel that only its linked members can see.
   The guild's game chat shows there and members can answer from Discord. Staff turn it on with
   `GUILD_CHAT_CHANNELS=on` alongside guild roles. See
