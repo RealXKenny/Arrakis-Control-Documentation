@@ -237,6 +237,9 @@ Highlights of the latest releases. Every change is in the full release notes:
   the dashboard added (prizes, rewards, casino payouts) and removed (casino stakes) each day over the last 30 days,
   next to bank, casino and bounty movements.
   [Economy overview](https://docs.crimson-skies.org/dashboard/features/economy-overview)
+* **Staff pages in your language.** The moderator, administrator and owner pages now show their headings, buttons,
+  tabs, table headers and labels in your dashboard language, like the member pages. Longer explanations are still in
+  English. [Languages](https://docs.crimson-skies.org/dashboard/features/languages#what-is-translated)
 
 ## Bot and dashboard 2.1.0
 
