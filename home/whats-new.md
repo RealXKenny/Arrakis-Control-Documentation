@@ -198,6 +198,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   for, such as a new base, with a target and an optional deadline. Every member sees a progress bar from the guild's
   Solaris and the days left. A goal never holds or blocks Solaris.
   [Bank](https://docs.crimson-skies.org/dashboard/features/bank#savings-goal-129)
+* **Guild events on everyone's calendar.** When scheduling an operation, tick **Guild event** and every member of the
+  guild sees it on the community calendar and in their personal calendar feed without signing up. If the guild has
+  Discord reminders on, the reminders go to every member too.
+  [Guilds](https://docs.crimson-skies.org/dashboard/features/guilds#guild-events-on-the-calendar-128)
 * **Warning points.** `/moderation warn` gives a member 1 to 10 points. Reaching set totals within 30 days times them
   out automatically (by default 3 points: an hour, 5: a day, 8: a week). `/moderation warnings` shows a member's
   history and `/moderation unwarn` takes a warning back. Warnings also show on the member's history on the dashboard.
