@@ -76,6 +76,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   wars standing and your next guild operations, privately and in your language. It matches the dashboard's Guild page.
   [Your guild](https://docs.crimson-skies.org/bot/features/economy#your-guild-guild) ·
   [From Discord](https://docs.crimson-skies.org/dashboard/features/guilds#from-discord-guild-69)
+* **Descriptions for every bot image.** Every picture the bot posts now has alt text for screen readers, and charts
+  and maps include their numbers: the players-online chart its peak and average, spice maps their fields and sectors,
+  and `/server usage` its latest and peak values.
+  [Image descriptions](https://docs.crimson-skies.org/bot/features/panels#image-descriptions)
 * **Readable Discord messages in game.** Messages relayed from Discord to game chat now show custom emoji as `:name:`,
   mentions by name instead of an ID, short links and plain text without formatting marks. A picture or sticker posted
   without text shows up in game as `[image]` or `[sticker: name]`.

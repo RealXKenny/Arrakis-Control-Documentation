@@ -28,7 +28,7 @@ Game guide forums, Suggestion forum assistant, Chatbot.
 
 ## [Panels, announcements and donations](panels.md)
 
-Community FAQ panel, Community rules post, Server settings panel, Donation panel, Ko-fi thank-you posts, Ko-fi supporter role, Release announcements, Persistent panels, Panel artwork.
+Community FAQ panel, Community rules post, Server settings panel, Donation panel, Ko-fi thank-you posts, Ko-fi supporter role, Release announcements, Persistent panels, Panel artwork, Image descriptions.
 
 ## [Owner and staff controls](owner-controls.md)
 

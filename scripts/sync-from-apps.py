@@ -176,7 +176,7 @@ BOT_FEATURE_PAGES = [
     ("guides-and-ai", "Guides, suggestions and the chatbot", [
         "Game guide forums", "Suggestion forum assistant", "Chatbot"]),
     ("panels", "Panels, announcements and donations", [
-        "Persistent panels", "Panel artwork", "Community FAQ panel", "Server settings panel", "Donation panel",
+        "Persistent panels", "Panel artwork", "Image descriptions", "Community FAQ panel", "Server settings panel", "Donation panel",
         "Ko-fi thank-you posts", "Ko-fi supporter role", "Community rules post", "Release announcements"]),
     ("owner-controls", "Owner and staff controls", [
         "Module switches from the dashboard", "Owner server controls", "Owner update controls", "Backup controls",
