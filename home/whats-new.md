@@ -133,6 +133,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For staff and guild leaders
 
+* **Guild chat channels.** Each in-game guild can get a private Discord channel that only its linked members can see.
+  The guild's game chat shows there and members can answer from Discord. Staff turn it on with
+  `GUILD_CHAT_CHANNELS=on` alongside guild roles. See
+  [Guild chat channels](https://docs.crimson-skies.org/bot/rabbitmq-discord#guild-chat-channels).
 * **Ticket transcripts on the dashboard.** When a ticket closes, its transcript goes to the dashboard and the archive
   post gets a **View transcript** button instead of a text file. Only the member who opened the ticket and staff can
   read it, and it is removed after the server's retention period (`TICKET_TRANSCRIPT_RETENTION_DAYS`, 365 days by
