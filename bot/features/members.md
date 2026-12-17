@@ -135,25 +135,6 @@ The dashboard owns the setting (`POST /api/v1/bot/dm-settings`, dashboard 2.1.1)
 
 Each press reads the current settings first and sends the whole new list, so a change made on the dashboard in the meantime is kept and pressing the same switch twice ends in the same state. When the dashboard cannot be reached, the panel shows the reason and no switches. Needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`; an older dashboard without the route answers as unavailable.
 
-## Link status for staff (/userinfo)
-
-When a staff member (any role in `TRIAL_STAFF_ROLE_ID`, `MODERATOR_ROLE_ID`, `SENIOR_MODERATOR_ROLE_ID`,
-`ADMINISTRATOR_ROLE_ID`, `HEAD_ADMINISTRATOR_ROLE_ID` or `OWNER_ROLE_ID`) runs `/userinfo`, the card is private to them
-and adds a **Link status (staff only)** section:
-
-- **Linked character**: the member's linked Dune character and whether it is online, read live from the Console through
-  the Discord adapter, or "Not linked". Members who are not staff get the usual public card without this section, and
-  the bot does not read the link for them.
-- **Linked since**: when the member's verification code was accepted by the bot. The Console keeps its own link time
-  but does not share it, so links made before 2.1.1 or on the dashboard show "Not recorded" until the member links
-  through the bot again.
-- **Link last checked**: when the Console last confirmed the link. If the Console can't be read within 5 seconds, the
-  card says so and shows the last successful check instead.
-
-Only the Discord user id and those two times are stored (`bot_player_link_records`, created on start; needs
-`DATABASE_URL`). That table never stores the character name. Unlinking, or a check that finds no link, removes the
-record. The link history below is kept separately.
-
 ## Switch your linked character
 
 Members who start a new character move their link to it with **Switch Character** (#65), on the link panel and on

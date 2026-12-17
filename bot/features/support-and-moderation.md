@@ -128,7 +128,8 @@ and adds a **Link status (staff only)** section:
   card says so and shows the last successful check instead.
 
 Only the Discord user id and those two times are stored (`bot_player_link_records`, created on start; needs
-`DATABASE_URL`). The character name is never stored. Unlinking, or a check that finds no link, removes the record.
+`DATABASE_URL`). That table never stores the character name. Unlinking, or a check that finds no link, removes the
+record. The link history, described under Switch your linked character, is kept separately.
 
 ## Scheduled slow mode
 
