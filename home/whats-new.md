@@ -80,6 +80,9 @@ Highlights of the latest releases. Every change is in the full release notes:
   wars standing and your next guild operations, privately and in your language. It matches the dashboard's Guild page.
   [Your guild](https://docs.crimson-skies.org/bot/features/economy#your-guild-guild) ·
   [From Discord](https://docs.crimson-skies.org/dashboard/features/guilds#from-discord-guild-69)
+* **Saved playlists.** Save the music queue as a named playlist with `/music playlist save` and play it again later,
+  up to 10 each. Every playlist has a short share code anyone in the server can play.
+  [Saved playlists](https://docs.crimson-skies.org/bot/music#saved-playlists)
 * **Vote to skip a song.** In the music lounge, anyone listening can vote to skip a song they didn't request with
   `/music skip` or the **Skip** button; it skips once half of the listeners agree. Servers can also name a DJ role that
   controls every song.

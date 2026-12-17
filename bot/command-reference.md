@@ -120,13 +120,17 @@ Music requests, playback and controls.
 | `/music play` | `query` | Request a song or playlist in the music lounge. |
 | `/music queue` | – | Show the current song and upcoming requests. |
 | `/music now` | – | Show the current song and artwork. |
-| `/music skip` | – | Skip your currently playing song. |
+| `/music skip` | – | Skip your song, or vote to skip someone else's. |
 | `/music pause` | – | Pause your currently playing song. |
 | `/music resume` | – | Resume your currently playing song. |
 | `/music volume` | `level` | Set the volume while your song is playing. |
-| `/music stop` | – | Clear requests and return to waiting music (Owner role required). |
-| `/music clear` | – | Clear upcoming songs (Owner role required). |
+| `/music stop` | – | Clear requests and return to waiting music (Owner or DJ role). |
+| `/music clear` | – | Clear upcoming songs (Owner or DJ role). |
 | `/music panel` | – | Publish or refresh the music controls (Manage Server). |
+| `/music playlist save` | `name` | Save the current song and queue as a playlist (up to 10). |
+| `/music playlist play` | `playlist` | Queue one of your playlists, or a shared one by its code. |
+| `/music playlist list` | – | Show your playlists and their share codes. |
+| `/music playlist delete` | `name` | Delete one of your playlists. |
 
 ### /roles
 
