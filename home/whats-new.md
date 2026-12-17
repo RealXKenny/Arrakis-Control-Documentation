@@ -11,6 +11,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   and click along your way to see each leg, the total distance and a rough travel time on foot, by sandbike and by
   ornithopter. Copy the route as a link to share it, or clear it and start again.
   [Live map](https://docs.crimson-skies.org/dashboard/features/maps#measure-distance-and-plan-a-route-124)
+* **Resource heatmap on the live maps.** In **Layers**, switch on a heatmap for spice fields, flour sand, ores and
+  metals, scrap and wrecks, or plants and fibers to see where that resource has turned up over the last four weeks.
+  Darker areas held it more often. Handy for planning a gathering run.
+  [Live map](https://docs.crimson-skies.org/dashboard/features/maps#resource-heatmap-122)
 * **Look back at past spice.** The Deep Desert's **Spice by sector** card has a **Wipe** picker. It still opens on
   the live fields; pick **This cycle so far** or an earlier wipe to see every field that bloomed in that cycle, sector
   by sector, richest first. The last eight wipes are kept.
