@@ -165,6 +165,13 @@ Highlights of the latest releases. Every change is in the full release notes:
   who made them, and **Undo** puts a change back when nobody changed it since. `GAME_CHAT_WARNINGS` on the bot picks
   which game chat warnings are sent.
   [Settings history and undo](https://docs.crimson-skies.org/dashboard/features/bot-control#settings-history-and-undo-153)
+* **Scheduled Discord announcements.** The Bot page's Announcements tab has an optional **Post at** time (one minute
+  to 30 days ahead). Waiting posts are listed with their status and can be cancelled until they go out.
+  [Scheduled announcements](https://docs.crimson-skies.org/dashboard/features/bot-control#scheduled-announcements-152)
+* **Economy overview.** The new Economy page (`/admin/economy`) shows the Solari characters hold in game, and how much
+  the dashboard added (prizes, rewards, casino payouts) and removed (casino stakes) each day over the last 30 days,
+  next to bank, casino and bounty movements.
+  [Economy overview](https://docs.crimson-skies.org/dashboard/features/economy-overview)
 
 ## Bot and dashboard 2.1.0
 

@@ -101,6 +101,7 @@
 * [Roadmap](features/roadmap.md)
 * [Public changelog API](features/public-changelogs.md)
 * [Ko-fi donations](features/kofi-donations.md)
+* [Economy overview](features/economy-overview.md)
 
 ## Account and privacy
 
