@@ -7,6 +7,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For players
 
+* **Crafting cost calculator.** Pick an item, enter what one takes, and see what the materials cost at today's
+  lowest market prices next to buying the item outright. Prices that can't be read show as unknown, never as zero. See
+  [Market planner](https://docs.crimson-skies.org/dashboard/features/market-planner#crafting-cost-142).
 * **A tour of the dashboard.** The first time you open the dashboard after this update, a short guided tour shows the
   main areas: the Portal, your character, bases and vehicles, the bank, the live map, the market, guilds, chat and
   events, leaderboards, server status, notifications, search and themes. Everyone gets it once, including members who
