@@ -7,6 +7,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For players
 
+* **Bounty history.** Open bounties show the date they end, and your finished bounties are in one history list:
+  who collected them, or when the Solaris came back to your bank after they ran out or you took them down. See
+  [Bounty board](https://docs.crimson-skies.org/dashboard/features/bounties#expiry-and-history-127).
 * **Crafting cost calculator.** Pick an item, enter what one takes, and see what the materials cost at today's
   lowest market prices next to buying the item outright. Prices that can't be read show as unknown, never as zero. See
   [Market planner](https://docs.crimson-skies.org/dashboard/features/market-planner#crafting-cost-142).
