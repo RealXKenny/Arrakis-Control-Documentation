@@ -15,6 +15,9 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Download your bank history.** The Bank page and your guild bank have a **Download history** button that saves
   every deposit, withdrawal and trade between two days as a spreadsheet (CSV) file for your own records.
   [Bank](https://docs.crimson-skies.org/dashboard/features/bank#downloading-your-history-103)
+* **A month of market prices.** Observed prices in the Market planner now show the lowest asking price of each of the
+  last 30 days with a 7-day average line, and a summary of the low, high and change.
+  [Market planner](https://docs.crimson-skies.org/dashboard/features/market-planner#30-day-price-history-105)
 * **Find a player on the live map.** A search box on the live map lists online players by name and jumps to the one
   you pick; **Follow** keeps their marker centred until you turn it off or they log out. Staff can find anyone online;
   guild members find each other once they turn on **Share my position with my guild** (it stays on for 12 hours).
