@@ -133,6 +133,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For staff and guild leaders
 
+* **Ticket teams and answer timers.** Each ticket type (Account & Linking, Technical Support, Report a Player and the
+  rest) can have its own staff role. That role sees those tickets and is the only one pinged when one opens. Set a
+  wait time and any ticket nobody has answered by then is flagged once in a staff channel, with how long it waited.
+  See [Ticket category staff roles and answer timers](https://docs.crimson-skies.org/bot/features/support-and-moderation#ticket-category-staff-roles-and-answer-timers).
 * **New account review.** Set a minimum account age and members whose Discord account is newer are held with a
   limited role when they join. They get a DM explaining the wait, and staff get a card with **Approve** and **Kick**
   buttons; the card shows who decided, or that the member left. Off by default.
