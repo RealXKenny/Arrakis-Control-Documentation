@@ -137,6 +137,31 @@ The dashboard owns the setting (`POST /api/v1/bot/dm-settings`, dashboard 2.1.1)
 
 Each press reads the current settings first and sends the whole new list, so a change made on the dashboard in the meantime is kept and pressing the same switch twice ends in the same state. When the dashboard cannot be reached, the panel shows the reason and no switches. Needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`; an older dashboard without the route answers as unavailable.
 
+## Notice when DMs are closed
+
+Reminders, base upkeep alerts, other dashboard notices and the transcript sent when a ticket is closed all arrive as DMs. When a member has closed their DMs, Discord refuses the DM and the member never learns something was waiting. Set `DM_FALLBACK_CHANNEL_ID` (also on the dashboard's Bot page as **Closed DM notice channel**) and the bot instead posts a quiet mention in that channel: "@member I couldn't DM you a reminder because your direct messages are closed", with how to open DMs from the server's Privacy Settings.
+
+- **Quiet.** The post is sent as `@silent`: the mention shows, but no push notification is sent. It mentions only that member.
+- **Private by design.** It names only the kind of DM (a reminder, a base upkeep alert, your closed ticket's transcript or a notification), never what the DM said, because reminders can be private and the channel is not.
+- **One per hour.** A member gets at most one notice per hour, however many DMs fail. The hour is claimed in PostgreSQL (`bot_dm_fallbacks`, created on start), so restarts and shards cannot post twice. If the channel cannot take the post, the hour still counts and the bot logs a warning, so a broken channel is not retried for every DM.
+- **Members can turn it off.** **Stop these notices** under a notice works only for the member it mentions. `/notify` shows a **Channel notices** switch to turn them off or back on; it is the bot's own setting, so it works even when the dashboard's DM settings cannot be read.
+- **Only closed DMs.** Only Discord's "cannot send messages to this user" error (50007, DMs closed or the bot blocked) starts a notice. Other failures, such as a Discord outage, do not.
+- The member must still be in the channel's server, and the channel must be one the bot can post in, in a server it serves. Pick a channel every member can see.
+
+Needs `DATABASE_URL`. Empty `DM_FALLBACK_CHANNEL_ID` turns notices off.
+
+## Daily game tip
+
+Set `DAILY_TIP_CHANNEL_ID` (also on the dashboard's Bot page as **Daily game tip channel**) and the bot posts one game tip a day there, such as "**Storms give about two minutes of warning.** Get indoors, or into a Stilltent." with a link to the full guide.
+
+- **Where tips come from.** Tips are taken from the bot's own written game guides in `data/forum-guides`, the **game-tips** and **resources** topics. A tip is a list item that opens with a bold lead and reads as a full sentence (70 to 450 characters). Labels and step-by-step items are skipped. That gives about 80 tips today. Edited or new guides are picked up the next day without a restart, and editing a tip's text makes it a new tip.
+- **No repeats within 60 days.** Each post is recorded in PostgreSQL (`bot_daily_tips`, created on start). Tips posted in the last 60 days are skipped and one of the rest is picked at random. If the guides ever hold fewer than 60 tips, the tip posted longest ago is used, so the post never stops.
+- **When.** `DAILY_TIP_TIME` is a 24-hour local time (default `12:00`) in `DAILY_TIP_TIME_ZONE` (default `UTC`). A bot that was offline at that time posts when it comes back the same day. Each server and local day is claimed in the database before posting, so restarts and a second process never post twice. A failed post is retried after 15 minutes.
+- **The link.** When the guide forums are set up and the guide has been posted, the tip links its forum post. Otherwise it names the guide.
+- **Language.** The heading and footer follow the server's language. The tip itself is written in English, like the guides.
+
+Needs `DATABASE_URL`. Runs on the primary shard. Empty `DAILY_TIP_CHANNEL_ID` turns it off.
+
 ## Switch your linked character
 
 Members who start a new character move their link to it with **Switch Character** (#65), on the link panel and on
