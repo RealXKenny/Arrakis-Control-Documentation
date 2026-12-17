@@ -31,6 +31,10 @@ Choose your playstyle, faction and the alerts you want (storms, spice, reboots) 
 
 Sign in with Discord to see your character, bases, vehicles, the live map and the leaderboards.
 [How to sign in](https://docs.crimson-skies.org/game-guides/how-to/03-sign-in-to-the-dashboard)
+
+The first time you sign in, a short tour shows you around. You can skip it, and replay it any time from your
+account menu with **Take the tour**.
+[First-visit tour](https://docs.crimson-skies.org/dashboard/features/first-visit-tour)
 {% endstep %}
 {% endstepper %}
 

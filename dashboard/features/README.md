@@ -8,6 +8,7 @@ Discord account is [linked to a character](#linking-your-character); staff pages
 | Feature | Where | What it does |
 | --- | --- | --- |
 | [Portal, status and market](dashboard.md) | `/`, `/status`, `/market` | The Portal home page, the service status board and the CHOAM market. |
+| [First-visit tour](first-visit-tour.md) | Opens by itself once; account menu → **Take the tour** | A guided walk through every main area, for new and existing members. |
 | [Portal widgets](portal-widgets.md) | `/` | Arrange the Portal cards the way you like. |
 | [Character, holdings and storage](player-management.md) | `/character`, `/holdings`, `/storage` | Your character's stats, gear, bases and every storage box. |
 | [Progression planner](progression.md) | `/progression` | Goals, research lists, skill builds and a notebook. |

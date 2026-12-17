@@ -7,6 +7,11 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For players
 
+* **A tour of the dashboard.** The first time you open the dashboard after this update, a short guided tour shows the
+  main areas: the Portal, your character, bases and vehicles, the bank, the live map, the market, guilds, chat and
+  events, leaderboards, server status, notifications, search and themes. Everyone gets it once, including members who
+  signed up long ago. Skip it at any time and replay it from your account menu with **Take the tour**.
+  [First-visit tour](https://docs.crimson-skies.org/dashboard/features/first-visit-tour)
 * **Find a player on the live map.** A search box on the live map lists online players by name and jumps to the one
   you pick; **Follow** keeps their marker centred until you turn it off or they log out. Staff can find anyone online;
   guild members find each other once they turn on **Share my position with my guild** (it stays on for 12 hours).
