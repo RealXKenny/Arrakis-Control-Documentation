@@ -76,6 +76,10 @@ Highlights of the latest releases. Every change is in the full release notes:
   wars standing and your next guild operations, privately and in your language. It matches the dashboard's Guild page.
   [Your guild](https://docs.crimson-skies.org/bot/features/economy#your-guild-guild) ·
   [From Discord](https://docs.crimson-skies.org/dashboard/features/guilds#from-discord-guild-69)
+* **The chatbot knows the server rules.** Ask the bot about this server's rules, settings or rates and it answers
+  from the current rule book and live settings first, quoting each rule word for word with its number. A rule changed
+  on the dashboard is used within five minutes.
+  [Server rules and settings first](https://docs.crimson-skies.org/bot/chatbot#server-rules-and-settings-first)
 * **Descriptions for every bot image.** Every picture the bot posts now has alt text for screen readers, and charts
   and maps include their numbers: the players-online chart its peak and average, spice maps their fields and sectors,
   and `/server usage` its latest and peak values.
