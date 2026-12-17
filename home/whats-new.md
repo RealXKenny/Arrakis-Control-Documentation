@@ -27,6 +27,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 * **Webhooks push back on guessers.** The Ko-fi, GitHub release and Dune Docker webhooks now block an address for 15
   minutes after five refused requests, and staff get one alert per incident instead of one per request.
   [Incoming webhook limits](https://docs.crimson-skies.org/dashboard/security/webhook-limits)
+* **Release notes in your language.** The Changelog page now shows each release in the language you picked for the
+  dashboard, for both the dashboard and the bot. Every new release is translated into all twelve languages before it
+  ships; older releases without a translation stay in English.
+  [Public changelogs](https://docs.crimson-skies.org/dashboard/features/public-changelogs#translated-release-notes)
 * **One case for one incident.** Moderators can merge duplicate reports about the same incident into one case, and
   everyone who reported it sees the outcome on their reports page.
   [Moderator cases](https://docs.crimson-skies.org/dashboard/features/moderator-cases#merging-duplicate-reports-106)
