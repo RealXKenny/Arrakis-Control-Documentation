@@ -260,6 +260,14 @@ See your daily login streak and collect its Solaris rewards into your bank.
 | --- | --- | --- |
 | `/daily` | – | See your daily login streak and collect its Solaris rewards into your bank. |
 
+### /season
+
+See your season pass level, points and next reward, and which rewards you have claimed.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/season` | – | See your season pass level, points and next reward, and which rewards you have claimed. |
+
 ### /bounty
 
 Put Solaris on another player's head, or collect a bounty you earned in PvP.
