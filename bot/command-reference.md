@@ -230,6 +230,17 @@ Follow friends and get a DM when they log into the game.
 | `/friends hide` | – | Stop others from following your linked character. |
 | `/friends show` | – | Let others follow your linked character again. |
 
+### /crowd-alerts
+
+Get a DM when the game server becomes quiet enough to join, or busy.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/crowd-alerts quiet` | `players` | Get a DM when this many players or fewer are online. |
+| `/crowd-alerts busy` | `players` | Get a DM when this many players or more are online. |
+| `/crowd-alerts show` | – | Show your server alerts. |
+| `/crowd-alerts off` | `[which]` | Turn your server alerts off. |
+
 ## Economy and trading
 
 ### /bank

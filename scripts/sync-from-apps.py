@@ -167,7 +167,7 @@ BOT_FEATURE_PAGES = [
         "Support tickets", "Message archive and edit/delete logs", "Staff applications", "Discord AutoMod rules",
         "Warning points", "Raid mode", "Scheduled slow mode", "Allowed links per channel", "Deleted and edited message log", "New account review", "Ban appeals", "Link status for staff (/userinfo)", "Honeypot moderation"]),
     ("game-world", "Game chat, storms and alerts", [
-        "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Friend online alerts (/friends)", "Server status player chart", "Stat counter channels",
+        "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Friend online alerts (/friends)", "Server busy and quiet alerts (/crowd-alerts)", "Server status player chart", "Stat counter channels",
         "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts"]),
     ("economy", "Leaderboards, bank and market", [
         "Leaderboard command", "Player bank", "Player trades (/trade)", "Your guild (/guild)", "Where am I (/whereami)", "Daily streak (/daily)", "Season pass (/season)", "Bounty board", "CHOAM market command", "Market price alerts (/market-watch)", "Trade rates panel",
