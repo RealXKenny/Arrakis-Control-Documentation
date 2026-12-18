@@ -7,6 +7,10 @@ Highlights of the latest releases. Every change is in the full release notes:
 
 ### For players
 
+* **Phone notifications on iPhone and iPad.** Device notifications now explain what to do when they can't be turned
+  on yet: on iPhone and iPad, add the dashboard to your Home Screen from Safari and open it from the new icon (iOS or
+  iPadOS 16.4 or later), and if notifications were refused, where to allow them again.
+  [Device notifications](https://docs.crimson-skies.org/dashboard/features/notification-preferences#iphone-and-ipad-133)
 * **Measure distances on the map.** On the Hagga Basin, Deep Desert and Polar Sink maps, open **Measure distance**
   and click along your way to see each leg, the total distance and a rough travel time on foot, by sandbike and by
   ornithopter. Copy the route as a link to share it, or clear it and start again.
