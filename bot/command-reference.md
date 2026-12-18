@@ -190,6 +190,14 @@ Choose which DMs the bot sends you: upkeep, market, reminders, events and more.
 | --- | --- | --- |
 | `/notify` | – | Choose which DMs the bot sends you: upkeep, market, reminders, events and more. |
 
+### /language
+
+Choose the language Arrakis Control answers you in, here and on the dashboard.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/language` | `[language]` | Choose the language Arrakis Control answers you in, here and on the dashboard. |
+
 ### /guild
 
 See your guild at a glance: who is online, the guild bank, operations and guild wars.
