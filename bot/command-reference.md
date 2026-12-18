@@ -402,7 +402,7 @@ Browse the bot command directory.
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/help` | `[category]` | Browse the bot command directory. |
+| `/help` | `[category]` `[search]` | Browse the bot command directory. |
 
 ## Staff and owner
 
