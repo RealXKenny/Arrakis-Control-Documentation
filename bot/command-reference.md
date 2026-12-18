@@ -483,6 +483,7 @@ Server commands and controls.
 | `/server event-attendance` | `[channel]` `[event]` | Mark the signed-up members in the event voice channel as attended. |
 | `/server lfg-templates` | `action` `[name]` `[activity]` `[spots]` `[title]` `[note]` `[open-for]` | Add, change or remove the ready-made groups members pick in /lfg. |
 | `/server chat-relay` | `action` `[channel]` `[map-chat]` `[proximity-chat]` `[to-game]` | Choose which game chats each bridge channel shows and whether it sends to the game. |
+| `/server broadcast` | `action` `[message]` | Send one staff message to every game chat, or list recent broadcasts. |
 | `/server restart` | `[immediate]` | Restart all Dune server services. |
 | `/server start` | – | Start the Dune server. |
 | `/server stop` | – | Stop the Dune server. |
