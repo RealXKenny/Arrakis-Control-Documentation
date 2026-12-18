@@ -131,6 +131,7 @@ Music requests, playback and controls.
 | `/music playlist play` | `playlist` | Queue one of your playlists, or a shared one by its code. |
 | `/music playlist list` | – | Show your playlists and their share codes. |
 | `/music playlist delete` | `name` | Delete one of your playlists. |
+| `/music playlist import` | `link` | Queue a Spotify, YouTube or other playlist or album (up to 200 songs). |
 
 ### /roles
 
