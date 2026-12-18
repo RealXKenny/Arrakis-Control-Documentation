@@ -310,6 +310,14 @@ See your bases' water, generator fuel and how long they last.
 | --- | --- | --- |
 | `/base` | `[public]` `[alerts]` | See your bases' water, generator fuel and how long they last. |
 
+### /whereami
+
+See where your character is on the map, with the nearest named place.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/whereami` | – | See where your character is on the map, with the nearest named place. |
+
 ### /factions
 
 See how many players are Atreides, Harkonnen or neutral.

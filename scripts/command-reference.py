@@ -20,7 +20,7 @@ GROUPS = {
     "Community": ["giveaway", "remind", "voice", "level", "achievements", "chat", "suggestions", "music", "roles",
                   "sticky", "advent", "poker", "lfg", "notify", "guild", "friends"],
     "Economy and trading": ["bank", "trade", "daily", "bounty", "leaderboard", "market", "market-history", "market-watch"],
-    "Game and server info": ["dune", "base", "factions", "storm", "server-usage", "changelog", "roadmap", "help"],
+    "Game and server info": ["dune", "base", "whereami", "factions", "storm", "server-usage", "changelog", "roadmap", "help"],
     "Staff and owner": ["moderation", "player", "server", "backup", "bot", "update"],
 }
 PERMISSIONS = {"8": "Administrator", "32": "Manage Server", "268435456": "Manage Roles", "4": "Ban Members",
