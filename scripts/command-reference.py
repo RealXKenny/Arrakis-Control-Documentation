@@ -18,7 +18,7 @@ import json, pathlib, re, sys
 PAGE = pathlib.Path(__file__).resolve().parent.parent / "bot" / "command-reference.md"
 GROUPS = {
     "Community": ["giveaway", "remind", "voice", "level", "achievements", "chat", "suggestions", "music", "roles",
-                  "sticky", "advent", "poker", "lfg", "notify", "language", "guild", "friends"],
+                  "sticky", "advent", "poker", "lfg", "notify", "language", "poll", "guild", "friends"],
     "Economy and trading": ["bank", "trade", "daily", "bounty", "leaderboard", "market", "market-history", "market-watch"],
     "Game and server info": ["dune", "base", "whereami", "factions", "storm", "server-usage", "changelog", "roadmap", "help"],
     "Staff and owner": ["moderation", "player", "server", "backup", "bot", "update"],

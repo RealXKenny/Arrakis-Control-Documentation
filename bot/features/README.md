@@ -20,7 +20,7 @@ Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel,
 
 ## [Voice, music, events and fun](community.md)
 
-Join-to-create voice rooms, Lavalink music lounge, Poker Activity, Giveaways, Community event attendance, Find a group (/lfg).
+Join-to-create voice rooms, Lavalink music lounge, Poker Activity, Giveaways, Community polls, Community event attendance, Find a group (/lfg).
 
 ## [Guides, suggestions and the chatbot](guides-and-ai.md)
 

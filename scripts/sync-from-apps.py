@@ -173,7 +173,7 @@ BOT_FEATURE_PAGES = [
         "Leaderboard command", "Player bank", "Player trades (/trade)", "Your guild (/guild)", "Where am I (/whereami)", "Daily streak (/daily)", "Bounty board", "CHOAM market command", "Market price alerts (/market-watch)", "Trade rates panel",
         "Import Base panel"]),
     ("community", "Voice, music, events and fun", [
-        "Join-to-create voice rooms", "Lavalink music lounge", "Poker Activity", "Giveaways", "Find a group (/lfg)",
+        "Join-to-create voice rooms", "Lavalink music lounge", "Poker Activity", "Giveaways", "Community polls", "Find a group (/lfg)",
         "Community event attendance"]),
     ("guides-and-ai", "Guides, suggestions and the chatbot", [
         "Game guide forums", "Suggestion forum assistant", "Chatbot"]),

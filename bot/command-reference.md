@@ -198,6 +198,17 @@ Choose the language Arrakis Control answers you in, here and on the dashboard.
 | --- | --- | --- |
 | `/language` | `[language]` | Choose the language Arrakis Control answers you in, here and on the dashboard. |
 
+### /poll
+
+Run a community poll: members vote once, and results show in Discord and on the dashboard. Needs **Manage Server** by default.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/poll create` | `question` `answers` `duration` `[role]` `[channel]` | Start a poll in this channel or another one. |
+| `/poll end` | `id` | Close a poll now and post its result. |
+| `/poll results` | `id` | See a poll's votes so far, privately. |
+| `/poll list` | – | See the polls that are running. |
+
 ### /guild
 
 See your guild at a glance: who is online, the guild bank, operations and guild wars.
