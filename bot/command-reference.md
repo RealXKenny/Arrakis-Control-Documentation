@@ -1,6 +1,6 @@
 # Command reference
 
-Every slash command the bot registers, generated from the bot's own command definitions (bot 2.1.1). Options in
+Every slash command the bot registers, generated from the bot's own command definitions (bot 2.1.2). Options in
 `[brackets]` are optional. Commands marked with a permission are hidden from members without it unless the server
 changes that in **Server Settings → Integrations**; the bot checks access again when a command runs.
 
