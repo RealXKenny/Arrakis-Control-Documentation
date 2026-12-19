@@ -37,6 +37,8 @@
 * [All features](features/README.md)
 * [Portal, status and market](features/dashboard.md)
 * [Server config](features/server-config.md)
+* [First-visit tour](features/first-visit-tour.md)
+* [Offline view of your last Portal visit](features/offline-app.md)
 * [Portal widgets](features/portal-widgets.md)
 * [Character, holdings and storage](features/player-management.md)
 * [Progression planner](features/progression.md)
@@ -84,6 +86,7 @@
 
 * [Guilds](features/guilds.md)
 * [Recruitment and applications](features/guild-recruitment.md)
+* [Guild leaderboards](features/guild-leaderboards.md)
 * [Projects, crafting and shared supplies](features/guild-projects.md)
 * [Operations and logistics](features/guild-logistics.md)
 
@@ -99,6 +102,7 @@
 * [Roadmap](features/roadmap.md)
 * [Public changelog API](features/public-changelogs.md)
 * [Ko-fi donations](features/kofi-donations.md)
+* [Economy overview](features/economy-overview.md)
 
 ## Account and privacy
 
@@ -116,6 +120,7 @@
 * [Administrators](administration/administrators.md)
 * [Discord bot page](features/bot-control.md)
 * [Rule book](features/rule-book.md)
+* [Ticket transcripts](features/ticket-transcripts.md)
 * [Owner database viewer](administration/database-viewer.md)
 * [Moderator case workspace](features/moderator-cases.md)
 * [Player assistance](features/player-assistance.md)
@@ -146,6 +151,7 @@
   * [Redis security](security/redis-security.md)
   * [Release verification](security/release-verification.md)
   * [Incident response](security/incident-response.md)
+  * [Incoming webhook limits](security/webhook-limits.md)
   * [Audit, 2026-11-26](security/audit-2026-11-26.md)
   * [Audit, 2026-11-16](security/audit-2026-11-16.md)
 * [Troubleshooting](troubleshooting/README.md)
@@ -177,6 +183,7 @@
   * [Design system](development/design-system.md)
   * [Shared UI helpers](development/shared-ui.md)
   * [Testing](development/testing.md)
+  * [Visual checks](development/visual-checks.md)
   * [Debugging](development/debugging.md)
   * [GitHub Actions](development/github-actions.md)
   * [Branch rulesets](development/github-branch-rulesets.md)

@@ -33,7 +33,7 @@ Console.
 <tr><td><strong>🎮 I play on the server</strong></td><td>Link your character, sign in to the dashboard and learn the commands you will use every day.</td><td><a href="players.md">players.md</a></td></tr>
 <tr><td><strong>🛠️ I run the server</strong></td><td>Install the bot and the dashboard, connect them to the Console and Discord, and keep them updated.</td><td><a href="server-owners.md">server-owners.md</a></td></tr>
 <tr><td><strong>🛡️ I am on the staff team</strong></td><td>Moderation, player reports, the Discord bot page, the owner database viewer and other staff tools.</td><td><a href="staff.md">staff.md</a></td></tr>
-<tr><td><strong>✨ What's new</strong></td><td>The latest release: bot and dashboard 2.1.0.</td><td><a href="whats-new.md">whats-new.md</a></td></tr>
+<tr><td><strong>✨ What's new</strong></td><td>The latest releases: dashboard 2.1.1 and bot 2.1.1.</td><td><a href="whats-new.md">whats-new.md</a></td></tr>
 </tbody></table>
 
 ## The documentation

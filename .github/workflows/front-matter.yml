@@ -3,6 +3,8 @@ name: Front matter
 on:
   push:
   pull_request:
+  # The Release Sync workflow starts this on its branch: its GITHUB_TOKEN pushes start no push or pull_request runs.
+  workflow_dispatch:
 
 permissions:
   contents: read

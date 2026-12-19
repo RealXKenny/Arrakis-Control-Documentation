@@ -1,6 +1,6 @@
 # Command reference
 
-Every slash command the bot registers, generated from the bot's own command definitions (bot 2.0.31). Options in
+Every slash command the bot registers, generated from the bot's own command definitions (bot 2.1.1). Options in
 `[brackets]` are optional. Commands marked with a permission are hidden from members without it unless the server
 changes that in **Server Settings → Integrations**; the bot checks access again when a command runs.
 
@@ -21,9 +21,9 @@ Run a giveaway: members press Enter and the bot draws the winners. Needs **Manag
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/giveaway start` | `prize` `duration` `[winners]` `[channel]` `[starts]` | Start a giveaway in this channel or another one. |
+| `/giveaway start` | `prize` `duration` `[winners]` `[channel]` `[starts]` `[require_linked]` `[min_level]` `[required_role]` | Start a giveaway in this channel or another one. |
 | `/giveaway end` | `id` | End a giveaway now and draw its winners, or cancel one that hasn't been posted yet. |
-| `/giveaway reroll` | `id` | Draw one more winner for a giveaway that has ended. |
+| `/giveaway reroll` | `id` `[winner]` | Replace one winner of an ended giveaway, or draw one more winner. |
 | `/giveaway list` | – | See the giveaways that are running. |
 
 ### /remind
@@ -46,6 +46,7 @@ Create and manage temporary voice rooms.
 | `/voice setup` | `join` `category` `panel` | Configure join-to-create rooms (Manage Server required). |
 | `/voice panel` | – | Restore the voice control panel (Manage Server required). |
 | `/voice disable` | – | Stop new rooms; existing rooms keep working (Manage Server required). |
+| `/voice templates` | `action` `[channel]` `[name]` `[players]` | Add, remove or list squad room templates (Manage Server required). |
 | `/voice rename` | `name` | Rename the room you own and are currently in. |
 | `/voice limit` | `users` | Set your room's user limit. |
 | `/voice lock` | – | Prevent new members from joining your room. |
@@ -119,13 +120,18 @@ Music requests, playback and controls.
 | `/music play` | `query` | Request a song or playlist in the music lounge. |
 | `/music queue` | – | Show the current song and upcoming requests. |
 | `/music now` | – | Show the current song and artwork. |
-| `/music skip` | – | Skip your currently playing song. |
+| `/music skip` | – | Skip your song, or vote to skip someone else's. |
 | `/music pause` | – | Pause your currently playing song. |
 | `/music resume` | – | Resume your currently playing song. |
 | `/music volume` | `level` | Set the volume while your song is playing. |
-| `/music stop` | – | Clear requests and return to waiting music (Owner role required). |
-| `/music clear` | – | Clear upcoming songs (Owner role required). |
+| `/music stop` | – | Clear requests and return to waiting music (Owner or DJ role). |
+| `/music clear` | – | Clear upcoming songs (Owner or DJ role). |
 | `/music panel` | – | Publish or refresh the music controls (Manage Server). |
+| `/music playlist save` | `name` | Save the current song and queue as a playlist (up to 10). |
+| `/music playlist play` | `playlist` | Queue one of your playlists, or a shared one by its code. |
+| `/music playlist list` | – | Show your playlists and their share codes. |
+| `/music playlist delete` | `name` | Delete one of your playlists. |
+| `/music playlist import` | `link` | Queue a Spotify, YouTube or other playlist or album (up to 200 songs). |
 
 ### /roles
 
@@ -137,6 +143,8 @@ Choose which roles members can pick on the role panel. Needs **Manage Roles** by
 | `/roles remove` | `role` | Take a role off the role panel. Members keep it until they change their roles. |
 | `/roles list` | – | See every role on the role panel and any that can't be shown. |
 | `/roles refresh` | – | Rebuild the role panel post now. |
+| `/roles guilds` | `action` `[min-members]` | Give linked members a role for their in-game guild, or turn that off. |
+| `/roles factions` | `action` | Give linked members an Atreides or Harkonnen role from their reputation, or turn that off. |
 
 ### /sticky
 
@@ -166,6 +174,73 @@ Open a play-money Texas Hold'em table as a Discord Activity.
 | --- | --- | --- |
 | `/poker` | – | Open a play-money Texas Hold'em table as a Discord Activity. |
 
+### /lfg
+
+Find a group for a dungeon, PvP or a Deep Desert trip.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/lfg` | `[template]` `[activity]` `[spots]` `[title]` `[ping]` `[open-for]` `[note]` | Find a group for a dungeon, PvP or a Deep Desert trip. |
+
+### /notify
+
+Choose which DMs the bot sends you: upkeep, market, reminders, events and more.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/notify` | – | Choose which DMs the bot sends you: upkeep, market, reminders, events and more. |
+
+### /language
+
+Choose the language Arrakis Control answers you in, here and on the dashboard.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/language` | `[language]` | Choose the language Arrakis Control answers you in, here and on the dashboard. |
+
+### /poll
+
+Run a community poll: members vote once, and results show in Discord and on the dashboard. Needs **Manage Server** by default.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/poll create` | `question` `answers` `duration` `[role]` `[channel]` | Start a poll in this channel or another one. |
+| `/poll end` | `id` | Close a poll now and post its result. |
+| `/poll results` | `id` | See a poll's votes so far, privately. |
+| `/poll list` | – | See the polls that are running. |
+
+### /guild
+
+See your guild at a glance: who is online, the guild bank, operations and guild wars.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/guild` | – | See your guild at a glance: who is online, the guild bank, operations and guild wars. |
+
+### /friends
+
+Follow friends and get a DM when they log into the game.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/friends add` | `player` | Follow a player and get a DM when they log in (up to 20). |
+| `/friends remove` | `player` | Stop following a player. |
+| `/friends list` | – | Show the players you follow. |
+| `/friends alerts` | `state` | Pause or resume all friend alerts without unfollowing anyone. |
+| `/friends hide` | – | Stop others from following your linked character. |
+| `/friends show` | – | Let others follow your linked character again. |
+
+### /crowd-alerts
+
+Get a DM when the game server becomes quiet enough to join, or busy.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/crowd-alerts quiet` | `players` | Get a DM when this many players or fewer are online. |
+| `/crowd-alerts busy` | `players` | Get a DM when this many players or more are online. |
+| `/crowd-alerts show` | – | Show your server alerts. |
+| `/crowd-alerts off` | `[which]` | Turn your server alerts off. |
+
 ## Economy and trading
 
 ### /bank
@@ -177,6 +252,32 @@ See your player bank and take Solaris or items out to your character.
 | `/bank balance` | – | See your stored Solaris, items and recent transfers. |
 | `/bank withdraw solaris` | `amount` | Move Solaris from your bank to your character while you are logged out. |
 | `/bank withdraw item` | `item` `[quantity]` | Move an item from your bank to your character while you are logged out. |
+
+### /trade
+
+Trade Solaris and items with another player, held safely in both banks until you both agree.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/trade offer` | `[solaris]` `[item]` `[quantity]` `[partner]` | Offer Solaris or an item from your bank and get a code for the other player. |
+| `/trade answer` | `code` `[solaris]` `[item]` `[quantity]` | Answer a trade code with what you give in return, then confirm. |
+| `/trade list` | – | See your recent trades and accept or cancel them. |
+
+### /daily
+
+See your daily login streak and collect its Solaris rewards into your bank.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/daily` | – | See your daily login streak and collect its Solaris rewards into your bank. |
+
+### /season
+
+See your season pass level, points and next reward, and which rewards you have claimed.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/season` | – | See your season pass level, points and next reward, and which rewards you have claimed. |
 
 ### /bounty
 
@@ -219,6 +320,16 @@ See how an item's lowest market price moved over the last five days.
 | --- | --- | --- |
 | `/market-history` | `item` `[grade]` `[public]` | See how an item's lowest market price moved over the last five days. |
 
+### /market-watch
+
+Get a DM when a market item's price reaches yours, using your dashboard market planner watchlist.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/market-watch add` | `item` `[below]` `[above]` `[grade]` `[cooldown]` | Watch a market item and get a DM when its lowest price reaches yours. |
+| `/market-watch list` | – | Show the market items you are watching. |
+| `/market-watch remove` | `watch` | Stop watching a market item. |
+
 ## Game and server info
 
 ### /dune
@@ -237,13 +348,21 @@ See your bases' water, generator fuel and how long they last.
 | --- | --- | --- |
 | `/base` | `[public]` `[alerts]` | See your bases' water, generator fuel and how long they last. |
 
+### /whereami
+
+See where your character is on the map, with the nearest named place.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/whereami` | – | See where your character is on the map, with the nearest named place. |
+
 ### /factions
 
 See how many players are Atreides, Harkonnen or neutral.
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/factions` | `[private]` | See how many players are Atreides, Harkonnen or neutral. |
+| `/factions` | `[private]` `[role]` | See how many players are Atreides, Harkonnen or neutral. |
 
 ### /storm
 
@@ -283,7 +402,7 @@ Browse the bot command directory.
 
 | Command | Options | What it does |
 | --- | --- | --- |
-| `/help` | `[category]` | Browse the bot command directory. |
+| `/help` | `[category]` `[search]` | Browse the bot command directory. |
 
 ## Staff and owner
 
@@ -298,6 +417,14 @@ Moderation commands and controls.
 | `/moderation kick` | `user` `[reason]` | Kick a member from the server. |
 | `/moderation timeout` | `user` `minutes` `[reason]` | Timeout a member. |
 | `/moderation purge` | `amount` | Delete recent messages from this channel. |
+| `/moderation warn` | `user` `reason` `[points]` | Warn a member. Warning points add up and time the member out at set totals. |
+| `/moderation warnings` | `user` | See a member's warnings and the points that count right now. |
+| `/moderation unwarn` | `warning` | Remove a warning so its points stop counting. |
+| `/moderation automod` | `[action]` `[alert-channel]` | Set up AutoMod rules against scam links, mass mentions and invite spam. |
+| `/moderation raid` | `action` `[slowmode]` `[pause-invites]` `[hold-joins]` `[review-channel]` `[member]` `[held]` | Raid mode: slowmode, paused invites and new members held for review. |
+| `/moderation slowmode-schedule` | `action` `[channel]` `[seconds]` `[start]` `[end]` `[days]` `[time-zone]` `[id]` | Turn slow mode on in a channel at set times, and off again at the end time. |
+| `/moderation allowed-links` | `action` `[channel]` `[sites]` | Choose which websites may be linked in a channel; other links are removed. |
+| `/moderation message-log` | `[kind]` `[member]` `[channel]` `[from]` `[to]` `[page]` | Search deleted and edited messages by member, channel and date. |
 
 ### /player
 
@@ -354,6 +481,9 @@ Server commands and controls.
 | Command | Options | What it does |
 | --- | --- | --- |
 | `/server event-attendance` | `[channel]` `[event]` | Mark the signed-up members in the event voice channel as attended. |
+| `/server lfg-templates` | `action` `[name]` `[activity]` `[spots]` `[title]` `[note]` `[open-for]` | Add, change or remove the ready-made groups members pick in /lfg. |
+| `/server chat-relay` | `action` `[channel]` `[map-chat]` `[proximity-chat]` `[to-game]` | Choose which game chats each bridge channel shows and whether it sends to the game. |
+| `/server broadcast` | `action` `[message]` | Send one staff message to every game chat, or list recent broadcasts. |
 | `/server restart` | `[immediate]` | Restart all Dune server services. |
 | `/server start` | – | Start the Dune server. |
 | `/server stop` | – | Stop the Dune server. |
