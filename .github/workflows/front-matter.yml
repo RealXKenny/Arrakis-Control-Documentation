@@ -1,0 +1,39 @@
+name: Front matter
+
+on:
+  push:
+  pull_request:
+  # The Release Sync workflow starts this on its branch: its GITHUB_TOKEN pushes start no push or pull_request runs.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  yaml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python .github/scripts/check-front-matter.py home bot dashboard game-guides
+
+  links:
+    name: Links and navigation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+      - name: Site structure matches the GitBook schema
+        run: |
+          curl -fsSL https://api.gitbook.com/gitbook-docs.yaml -o /tmp/gitbook-docs.schema.yaml
+          python -c "import yaml, jsonschema; jsonschema.validate(yaml.safe_load(open('gitbook-docs.yaml')), yaml.safe_load(open('/tmp/gitbook-docs.schema.yaml'))); print('gitbook-docs.yaml is valid')"
+      - name: Relative links stay inside their space
+        run: python .github/scripts/check-links.py home bot dashboard game-guides
+      - name: Every page is in its space's SUMMARY.md
+        run: python .github/scripts/check-summary.py home bot dashboard game-guides
