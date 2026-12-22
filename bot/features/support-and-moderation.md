@@ -82,7 +82,9 @@ The member gets a DM with the reason, their points and any timeout. The staff re
 - `/moderation warnings user` shows the points that count now and the 15 newest warnings, with expired and removed ones marked. Only you see it.
 - `/moderation unwarn warning` takes a warning back by its number so its points stop counting. The record stays, and a timeout it caused stays too; lift that in Discord.
 
-Warnings need PostgreSQL (`DATABASE_URL`); the bot creates the `bot_member_warnings` table itself. Staff can only warn members below their own top role, like the other moderation commands. `WARN_TIMEOUT_STEPS=off` keeps the points without timeouts.
+Every `/moderation` warn, unwarn, timeout, kick, ban and unban also gets a case number, shown under the reply and counted from 1 in each server. `/moderation case number` shows one case, and `/moderation cases user` lists a member's 15 newest. Only you see either. Actions the bot takes by itself (AutoMod, the automatic timeout from warning points) and actions taken in Discord's own menus get no case number.
+
+Warnings and cases need PostgreSQL (`DATABASE_URL`); the bot creates the `bot_moderation_cases` table itself, and the `bot_member_warnings` one. Staff can only warn members below their own top role, like the other moderation commands. `WARN_TIMEOUT_STEPS=off` keeps the points without timeouts.
 
 ## Raid mode
 
@@ -166,7 +168,7 @@ Staff search the message archive (see [Message archive and edit/delete logs](sup
 
 - `kind`: **Deleted and edited** (default), **Deleted only** or **Edited only**.
 - `member` and `channel` narrow the search to one member or one channel or thread.
-- `from` and `to` are whole days written as `YYYY-MM-DD` in UTC; `to` is included, so `from:2027-04-01 to:2027-04-02` covers both days. A date that does not exist (such as `2027-02-30`) or a first day after the last day is refused.
+- `from` and `to` are whole days written as `YYYY-MM-DD` in New York time; `to` is included, so `from:2027-04-01 to:2027-04-02` covers both days. A date that does not exist (such as `2027-02-30`) or a first day after the last day is refused.
 - Results are newest first, five per page; the footer says when there is a `page:` after this one.
 
 Each result shows who wrote the message, the channel, when it was deleted or edited (in the reader's own time zone) and how many attachments it had. A deletion shows the text that was removed; an edit shows the text before and after, with a link to the message. Text is shortened to 220 characters, Markdown is shown as typed and mentions never ping. Messages from bots and webhooks (such as the relayed game chat) are not listed, as in the activity log.
@@ -181,7 +183,7 @@ at the end time, with `/moderation slowmode-schedule`:
 - `action:Add a schedule channel: seconds: start: end: [days] [time-zone]`: `start` and `end` are 24-hour `HH:MM`;
   an end earlier than the start runs past midnight (Friday 22:00 to 02:00 is Friday night). `days` is `daily`
   (default), `weekdays`, `weekends` or day names such as `fri,sat`; the day is the day the window starts. `time-zone`
-  is a name such as `Europe/Berlin`, defaulting to `SLOWMODE_SCHEDULE_TIME_ZONE` or UTC. Adding a schedule during its
+  is a name such as `Europe/Berlin`, defaulting to `SLOWMODE_SCHEDULE_TIME_ZONE` or America/New_York. Adding a schedule during its
   window turns slow mode on right away.
 - `action:List schedules` shows each schedule's number, channel, delay, days, times and zone, and which are running.
 - `action:Remove a schedule id:` removes one; if it was running, the channel's earlier slow mode is put back.

@@ -16,7 +16,7 @@ Set `STORM_CHANNEL_ID` in `.env` to enable one persistent Coriolis storm panel w
 | Wipe and reset | The cycle boundary | Deep Desert structures, vehicles, containers and loot are wiped; spice fields, resource nodes and points of interest move |
 | Post-storm | Up to 6 hours after the wipe | The panel says the Deep Desert is fresh, then counts down to the next storm |
 
-The panel also lists what the storm wipes and what stays safe (character, skills, Hagga Basin bases and anything stored outside the Deep Desert). When the Console reports no cycle, can't be reached, or reports one that has passed, the bot uses the weekly schedule in `STORM_FALLBACK_SCHEDULE` (default `tue 10:00` UTC, official North America; Europe is `tue 05:00`; `off` turns the fallback off) and says so on the panel. The panel is edited in place whenever the cycle or stage changes.
+The panel also lists what the storm wipes and what stays safe (character, skills, Hagga Basin bases and anything stored outside the Deep Desert). When the Console reports no cycle, can't be reached, or reports one that has passed, the bot uses the weekly schedule in `STORM_FALLBACK_SCHEDULE` (written in UTC and shown in New York time; default `tue 10:00`, official North America; Europe is `tue 05:00`; `off` turns the fallback off) and says so on the panel. The panel is edited in place whenever the cycle or stage changes.
 
 The Console API key needs read access to the `map` namespace. The bot accepts an ISO timestamp, Unix seconds, or Unix milliseconds from the API. When the reported cycle has passed, the panel shows the post-storm stage and the fallback schedule until the Console reports the next cycle.
 
@@ -103,7 +103,7 @@ Set `STAT_COUNTERS` to a comma-separated list of counters and the bot makes a ca
 
 | Counter | Example name | Comes from |
 |---|---|---|
-| `time` | 🕘 9:00 AM UTC | The clock in `STAT_COUNTERS_TIME_ZONE` (default UTC), in 10-minute steps |
+| `time` | 🕘 9:00 AM EST | The clock in `STAT_COUNTERS_TIME_ZONE` (default America/New_York), in 10-minute steps |
 | `status` | 🟢 Server online | The Console's `GET /api/server/status` summary: READY is online, starting or updating is starting, anything else offline. Two failed reads in a row show "Server status unknown" |
 | `players` | 🎮 Players online: 12/60 | The Console's online player list, counted like the live player list, out of `SERVER_MAX_PLAYERS` |
 | `members` | 👥 Members: 1,234 | The server's members, without bots |
@@ -129,7 +129,7 @@ It needs Discord's presence intent: switch on **Presence Intent** in the Develop
 
 `/server status` shows how busy the server has been over the last seven days, under the population line. With `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` set, the bot reads the player counts the dashboard samples for its portal (dashboard 2.1.1, `GET /api/v1/bot/population`).
 
-- **Chart:** one bar per hour for the average players online and a mark for that hour's peak, in UTC. Hours the dashboard did not sample stay blank; they are not drawn as an empty server.
+- **Chart:** one bar per hour for the average players online and a mark for that hour's peak, in New York time. Hours the dashboard did not sample stay blank; they are not drawn as an empty server.
 - **Peak and average:** the busiest hour of the week (shown in each member's own time) and the average while sampled.
 - **Busiest times:** the three busiest hours of the day, as Discord times so every member sees them in their own time zone.
 

@@ -2,6 +2,50 @@
 
 <!-- docs/changelog/bot.md 的译文。须与原文的章节和条目数量一致，否则不会使用此译文。 -->
 
+## [3.0.1] - 2026-12-21
+
+### Added
+
+- Times are now New York time (ET): reminders, game chat, charts, message log dates, the daily cleanup and command counts. Slow mode schedules, the time counter and the daily tip default to America/New_York when no zone is set.
+- Blocked words and floods stay out of game chat (#185, #218): words in `AUTOMOD_BLOCKED_WORDS` are not relayed, and one member can send five messages per ten seconds from a channel.
+- `/friends online` (#217) lists which of the players you follow are in game.
+- Moderation evidence and yearly totals (#167, #243): `/moderation evidence` attaches a note or link to a case, and `/moderation report` counts a year's cases by kind.
+- `/duty on` and `/duty off` (#166) give staff the role set in `DUTY_ROLE_ID`.
+- `/answer` (#215): staff save replies and post them by name.
+- `/temprole` (#212): staff give a role that is taken back on time. Roles with staff powers are refused.
+- `/report-scam` (#213): members pass a scam direct message to staff privately, with its links disarmed.
+- `/lyrics` (#186) shows the lyrics of the song playing now.
+- Weekly hall of fame post (#181): set `HALL_OF_FAME_CHANNEL_ID`.
+- `BOT_TEXT_ONLY` (#132) leaves the generated banner pictures out of replies.
+- Slow database queries are logged without their values (#189); `DATABASE_SLOW_QUERY_MS` sets the limit.
+- `/bank history` (#121): your past deposits and withdrawals, ten to a page. Needs dashboard 3.0.1.
+- `/bounty mine` (#123): the bounties you posted, running ones first, then how the finished ones ended. Needs dashboard 3.0.1.
+- The bot is now published under the MIT license.
+- Daily market report (#124): set `MARKET_REPORT_CHANNEL_ID` for a daily post of the biggest price moves. Needs dashboard 3.0.1.
+- Custom rank cards (#126): `/level card` picks one of five colors for your `/level rank` card.
+- Secret achievements (#127): four hidden achievements on the `/achievements` board, shown as `???` until found.
+- Voice XP (#125): muted members no longer earn voice XP or count as company for someone else.
+- Duels (#122): `/duel` challenges a member to a coin flip or dice throw for equal stakes from your player banks, with no house cut. Needs dashboard 3.0.1.
+- Moderation case numbers (#128): every staff warn, unwarn, timeout, kick, ban and unban gets one. `/moderation case` looks one up and `/moderation cases` lists a member's. Needs the database.
+
+### Fixed
+
+- The monthly leaderboard recap now turns over at 12:00 AM New York time, and the daily market report posts from 8:00 AM New York time.
+- A dashboard too old for `/bank pay` is now reported as such, instead of "The bank did not answer".
+
+## [3.0.0] - 2026-12-21
+
+### Added
+
+- `/bank pay` (#120): send Solaris from your player bank to another linked member, with an optional note. Large payments ask you to confirm, and both members get a receipt by DM. Needs dashboard 3.0.0.
+- Separate log channels for moderation, bot, member join, member leave, map, message, voice, AutoMod and system logs. Each is optional and an empty one keeps the previous channel; map and voice logs are new and off until set. See [guides/logging.md](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/logging.md).
+- `/bot restore-member-posts` (owner) re-posts missing welcome and goodbye cards without pinging anyone.
+- XP boosts and level roles from the dashboard (#88). Administrators schedule double XP and pick roles for community levels on the dashboard's **Discord bot** page; the bot announces each boost's start and end in `LEVEL_ANNOUNCEMENT_CHANNEL_ID` and gives and removes the level roles. Roles with moderation or admin permissions are never handed out. New tables `community_level_boosts` and `community_level_custom_roles`, created on start. Needs dashboard 3.0.0.
+
+### Changed
+
+- Redesigned log, welcome and goodbye cards: a colour and icon per kind, the member's avatar, clickable mentions, and IDs in small print. The large welcome and goodbye banner images are gone, and command autocomplete is no longer logged.
+
 ## [2.1.2] - 2026-12-19
 
 ### Fixed

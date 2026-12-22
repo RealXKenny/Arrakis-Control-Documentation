@@ -32,7 +32,7 @@ With dashboard 2.0.43 or later and its player bank switched on, the same channel
 
 ### Monthly leaderboard recap
 
-Set `MONTHLY_RECAP_CHANNEL_ID` (or pick **Monthly recap channel** on the dashboard's Discord bot page) and, on the first of each month (UTC), the bot posts last month's recap there once, with the Translate button:
+Set `MONTHLY_RECAP_CHANNEL_ID` (or pick **Monthly recap channel** on the dashboard's Discord bot page) and, on the first of each month (New York time), the bot posts last month's recap there once, with the Translate button:
 
 - **Solaris, PvP and playtime:** the top three at the end of the month and the three biggest climbers, meaning those who gained the most Solari, kills or hours during the month, with how many places they moved up.
 - **Dungeons:** how many dungeon runs were completed and the records set or beaten during the month.
@@ -69,13 +69,16 @@ Each item's lowest ask shows how it moved since yesterday, such as **1,250 Solar
 
 ## Import Base panel
 
-Set `BASE_IMPORT_PANEL_CHANNEL_ID` to publish a persistent **Import Base** panel. A member presses **Import Base**, uploads one `.json` file (a base download from the Console's Download base, or a base backup, 64 MiB at most) and gets a private answer. The bot only checks that the file is JSON from Discord's CDN and passes it to the dashboard (`POST /api/v1/bot/base-backups`); the dashboard rebuilds it from its learned pieces exactly like its **Base Backups** page and sends it to the member's own linked character. Storage boxes and other containers come back empty and no items are copied. The website and Discord share the limits: five tries a minute and three imports per member per UTC day; an import the server did not confirm tells the member to check the in-game base backup tool before trying again. It needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`) and dashboard 2.0.39 or later; with an older dashboard members are told it needs a newer one.
+Set `BASE_IMPORT_PANEL_CHANNEL_ID` to publish a persistent **Import Base** panel. A member presses **Import Base**, uploads one `.json` file (a base download from the Console's Download base, or a base backup, 64 MiB at most) and gets a private answer. The bot only checks that the file is JSON from Discord's CDN and passes it to the dashboard (`POST /api/v1/bot/base-backups`); the dashboard rebuilds it from its learned pieces exactly like its **Base Backups** page and sends it to the member's own linked character. Storage boxes and other containers come back empty and no items are copied. The website and Discord share the limits: five tries a minute and three imports per member per day (New York time); an import the server did not confirm tells the member to check the in-game base backup tool before trying again. It needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`) and dashboard 2.0.39 or later; with an older dashboard members are told it needs a newer one.
 
 ## Player bank
+
+`/duel member amount` (3.0.1, dashboard 3.0.1) challenges another member to a coin flip, or to a dice throw with `game:Dice`, for equal stakes from your player banks. The challenge is public and ends after 5 minutes; only the challenged member can accept it, and either of the two can call it off. Nothing moves until it is accepted. Then the dashboard holds both stakes, draws the result and pays the winner, with no house cut; tied dice are thrown again. It needs the bank and Solaris play switched on, the casino's stake cap and daily limits apply, and a member taking a casino break cannot duel.
 
 `/bank` gives members their dashboard player bank in Discord. It needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`), and the dashboard must have the bank switched on (`BANK_ENABLED=true`, egg "Player Bank Enabled"); while it is off, members can still see what they stored but cannot take anything out. Every answer is private.
 
 - `/bank balance` shows the member's stored Solaris, up to 15 stored items, their five newest transfers and a link to the dashboard's bank page.
+- `/bank history [page]` lists the member's past deposits and withdrawals, ten to a page, from the newest 200 the dashboard keeps. Payments and trades are not part of this list. Needs dashboard 3.0.1.
 - `/bank pay member amount [note]` sends Solaris from the member's bank to another linked member's bank. From the large-trade amount set on the dashboard (100,000 Solaris when none is set) the bot asks to confirm first. Both members get a receipt by DM.
 - `/bank withdraw solaris amount` and `/bank withdraw item item [quantity]` move Solaris or an item from the bank to the member's linked character. The item option suggests the member's own stored items as they type. Withdrawals work only while the character is logged out, exactly as on the dashboard, and are waiting in the inventory at the next login. Deposits stay on the dashboard, where the member picks the backpack item.
 
@@ -133,10 +136,13 @@ The dashboard owns the season, the points and every claim (`POST /api/v1/bot/sea
 - `/bounty post target amount` puts Solaris from the member's player bank on a player's character (at least 1,000). The target option suggests characters with recorded PvP history as the member types. The Solaris stay reserved in the poster's bank until the target is killed in PvP or the bounty runs out after 7 days and comes back.
 - `/bounty cancel bounty` takes down one of the member's own open bounties and returns the Solaris. Once a kill is recorded only dashboard administrators can remove it.
 - `/bounty collect` collects every bounty the member's linked character earned with a recorded PvP kill into their player bank, and says why any was refused.
+- `/bounty mine` lists the member's own bounties: the running ones, then how the finished ones ended (collected, ran out, taken down by them or by staff), up to 15. Needs dashboard 3.0.1.
 
 The dashboard does all the work (`POST /api/v1/bot/bounties`): it reads kills from the game's recorded PvP history every minute and applies Kenny's strict rules: nobody collects their own bounty, nobody in the target's guild collects one on them, and each hunter collects one kill of the same player per day. A refused claim puts the bounty back on the board. A recorded kill that is not collected within 24 hours goes back on the board too. Each `/bounty post` is keyed by its Discord interaction, so one command never posts two bounties. The poster gets a DM, in their language, when their bounty is collected, runs out or is taken down (`bounty` items in the reminders feed).
 
 ### Bounty claimed posts
+
+With `MARKET_REPORT_CHANNEL_ID` set (dashboard 3.0.1), the bot posts a daily market report in that channel from 8:00 AM New York time (#124): up to five items whose lowest asking price rose the most and five that fell the most over the last 24 hours, among the most listed items. A day with nothing to report has no post.
 
 With `BOUNTY_CLAIMS_CHANNEL_ID` set, the bot posts every collected bounty in that channel (#73): who collected it, on whom and the reward, such as "**Paul** collected the **25,000 Solaris** bounty on **Feyd**.", with a link to the dashboard's bounty board. It uses character names only, as the public board does, and never names the poster or pings anyone. Empty or `off` turns the posts off; the channel can also be set on the dashboard's Discord bot page. The bot reads `GET /api/v1/bot/bounty-claims` (dashboard 2.1.1) once a minute on shard 0 and posts each bounty once, recorded in `bot_dashboard_notices` (so it needs `DATABASE_URL`). When the posts are first turned on, bounties collected in the previous 24 hours are posted too.
 
