@@ -6,6 +6,8 @@
 
 `/leaderboard friends` ranks only the players you follow with `/friends`, by the same Solari total, and only you see the answer.
 
+`/leaderboard rival player:<name>` compares your linked character with another player on Solaris, playtime and PvP kills: both ranks and who is ahead. Only you see the answer.
+
 `/leaderboard playtime` ranks every character in the player directory by total time played (`total_playtime_seconds`, the same value `/profile` shows), cached for five minutes.
 
 `/leaderboard pvp` ranks players by PvP kills from the Console's recorded combat history (`GET /api/players/combat?leaderboardLimit=all`, the same source as the PvP line on `/profile`), then by fewest deaths, and shows each player's deaths and K/D ratio. Deaths count only deaths to other players; storms, sandworms and self-inflicted deaths are left out, and players with no PvP kill or death are not listed. It is cached for one minute. A Console that does not record combat yet gets a short notice instead of an empty board.

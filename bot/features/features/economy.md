@@ -2,6 +2,8 @@
 
 `/leaderboard friends` ranks only the players you follow with `/friends`, by the same Solari total, and only you see the answer.
 
+`/leaderboard rival player:<name>` compares your linked character with another player on Solaris, playtime and PvP kills: both ranks and who is ahead. Only you see the answer.
+
 ## Leaderboard command
 
 `/leaderboard solaris` shows the wealthiest Dune players. A player's total is their banked Solari Credit (`GET /api/players/{playerId}/currency`, the row labelled "Solari Credit"), plus the Solaris coins they carry (`GET /api/players/{playerId}/solaris-coin`), plus the Solaris coins stored at the bases they own (`GET /api/players/{playerId}/bases?access=owner`, then `GET /api/bases/{baseId}/inventory`; co-owned bases count only for their owner); each row shows the total and the split. A player whose bases cannot be read is counted as unavailable rather than shown short. The bot pages the Dune Console player directory (`GET /api/players`, up to 2,000 players; each row's id is `actor_id`) and reads both balances per player with bounded concurrency, since the Console has no bulk balance endpoint. A directory whose rows carry no usable id is reported as an error instead of an empty ranking.
