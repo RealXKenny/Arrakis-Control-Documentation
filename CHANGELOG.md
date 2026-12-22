@@ -5,7 +5,7 @@ section below with the same number.
 
 ## [3.0.1]
 
-- Bot pages: added `/bank history` and `/bounty mine`, with the refreshed command reference.
+- Bot pages: added `/bank history`, `/bounty mine` and moderation case numbers, with the refreshed command reference.
 - Dashboard pages: updated the bank and bounties guides for 3.0.1.
 - Synced the bot and dashboard changelogs.
 - Added a security policy and Dependabot configuration.

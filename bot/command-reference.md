@@ -419,6 +419,8 @@ Moderation commands and controls.
 | `/moderation unban` | `user` `[reason]` | Unban a member, and lift their linked character's game ban. |
 | `/moderation kick` | `user` `[reason]` | Kick a member from the server. |
 | `/moderation timeout` | `user` `minutes` `[reason]` | Timeout a member. |
+| `/moderation case` | `number` | Look up a moderation case by its number. |
+| `/moderation cases` | `user` | See a member's moderation cases, newest first. |
 | `/moderation purge` | `amount` | Delete recent messages from this channel. |
 | `/moderation warn` | `user` `reason` `[points]` | Warn a member. Warning points add up and time the member out at set totals. |
 | `/moderation warnings` | `user` | See a member's warnings and the points that count right now. |
