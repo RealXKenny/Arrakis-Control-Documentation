@@ -212,3 +212,7 @@ Answers that used earlier messages have a **Start fresh** button. Only the membe
 ## Dashboard links in chatbot answers
 
 With `DASHBOARD_URL` set, a chatbot answer about the market, bank, casino, achievements, map, guilds, events, vehicles or bases ends with a link to that dashboard page. Answers in game chat have no link.
+
+## Patch notes in the chatbot
+
+The chatbot reads the three newest patch notes from Funcom's site, at most every six hours, and answers questions about them with a short extract and the article's link.
