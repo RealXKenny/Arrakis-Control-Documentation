@@ -149,3 +149,7 @@ Music recovery starts immediately and keeps retrying until Lavalink is ready, wa
 Connection drops, track-load failures, stuck tracks and playback exceptions preserve the current request and retry it from the last known position. A watchdog checks progress every five seconds; after 30 seconds without progress it schedules reconnection after 10 seconds, including when playback never starts or the player disappears without an error. Paused songs are excluded. Duplicate failure events do not postpone an already scheduled retry. This detects stalled playback positions, not silence in the audio itself.
 
 Failures do not automatically skip songs. If a source is permanently unavailable, the requester can use `/music skip`, or an Owner-role member can use `/music stop` or `/music clear`. These saved-queue controls also work while Lavalink is disconnected. Only a normal finished event advances the queue automatically.
+
+## Sound presets
+
+`/music sound` changes how the music sounds: Normal, Bass boost, Clear highs, Nightcore, Slowed or 8D. It follows the same rules as `/music volume`, and returns to Normal when the bot restarts.
