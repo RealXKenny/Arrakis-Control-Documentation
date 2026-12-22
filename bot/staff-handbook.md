@@ -56,6 +56,9 @@ with `/moderation ban` can be appealed when the appeal channel is set up; decide
 **Two-staff bans.** If your server has `BAN_SECOND_APPROVAL=true`, `/moderation ban` waits: a second staff member who could
 ban that member presses **Approve ban** within 24 hours. Waiting requests are forgotten if the bot restarts.
 
+**Link reminder.** With `LINK_REMINDER=true`, members who joined 3 to 14 days ago and have not linked a character get one direct
+message, at most 20 a day and never twice.
+
 ## Other staff tools
 
 - `/temprole give` gives a role that removes itself later.
