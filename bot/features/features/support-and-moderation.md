@@ -212,3 +212,7 @@ Its Status button privately shows members caught and moderation totals. Counts p
 ## Weekly AutoMod summary
 
 With `AUTOMOD_SUMMARY_CHANNEL_ID` set to a private staff channel, the bot posts what AutoMod blocked, flagged and timed out in the last seven days, every Monday at or after 9:00 Eastern. It lists the most triggered rules and channels and members caught more than once, never the message text. It needs `DATABASE_URL` and View Audit Log.
+
+## Moderation report
+
+`/moderation report` totals cases by kind and by moderator for this year, a chosen year, or with `period` the last 7 or 30 days. Only you see it.
