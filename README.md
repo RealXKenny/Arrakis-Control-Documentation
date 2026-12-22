@@ -61,6 +61,12 @@ python scripts/command-reference.py ../Arrakis-Control-Bot
 A new top-level command is listed under "Other commands" until it gets a `GROUPS` entry in
 `scripts/command-reference.py`; the sync prints its name.
 
+## Releases
+
+`VERSION` holds the documentation version and `CHANGELOG.md` its notes. When a pull request that raises `VERSION` is
+merged and the checks pass on `main`, the **Release** workflow (`.github/workflows/release.yml`) tags `vX.Y.Z` and
+publishes the GitHub release. Merges that leave `VERSION` unchanged publish nothing.
+
 ## Checks
 
 The **Front matter** workflow runs on every push and pull request (and on the Release Sync branch, which starts it by hand):

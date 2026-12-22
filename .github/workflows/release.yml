@@ -1,0 +1,76 @@
+name: Release
+
+# Publishes a GitHub release for each documentation version. VERSION names it and CHANGELOG.md holds its notes.
+# It starts only after the Front matter checks pass on a push to main, so nothing is released before a pull request
+# is merged. A push that leaves VERSION at an already released number (such as a Release Sync merge) does nothing.
+on:
+  workflow_run:
+    workflows: [Front matter]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Release / Publish
+    if: >-
+      github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Publish this version if it is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$HEAD_SHA" HEAD || { echo "::error::$HEAD_SHA is not on main." >&2; exit 1; }
+          git checkout --quiet --detach "$HEAD_SHA"
+
+          version=$(tr -d '[:space:]' < VERSION)
+          if ! [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::VERSION must be a version such as 1.2.3, not '$version'." >&2
+            exit 1
+          fi
+          tag="v$version"
+          if git rev-parse --verify --quiet "refs/tags/$tag" >/dev/null; then
+            echo "::notice::$tag already exists; nothing to do."
+            exit 0
+          fi
+
+          latest=$(git tag --list 'v[0-9]*' --sort=-version:refname | head -n 1)
+          if [ -n "$latest" ] && [ "$(printf '%s\n%s\n' "${latest#v}" "$version" | sort -V | tail -n 1)" != "$version" ]; then
+            echo "::error::VERSION $version is older than the latest release $latest." >&2
+            exit 1
+          fi
+
+          notes="$RUNNER_TEMP/notes.md"
+          awk -v heading="## [$version]" '
+            { sub(/\r$/, "") }
+            $0 == heading || index($0, heading " - ") == 1 { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > "$notes"
+          if ! grep -q '[^[:space:]]' "$notes"; then
+            echo "::error::CHANGELOG.md needs a '## [$version]' section with notes." >&2
+            exit 1
+          fi
+
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$HEAD_SHA" \
+            --title "Arrakis Control Documentation $version" --notes-file "$notes"
