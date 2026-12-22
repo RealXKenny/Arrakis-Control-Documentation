@@ -2,6 +2,26 @@
 
 All notable changes to Arrakis Control Dashboard are documented here.
 
+## [3.0.2] - 2026-12-22
+
+### New Features
+
+* **A clearer roadmap**: progress by status at a glance, grouping by quarter, status or app, simpler filters and a detail panel for every item with its description and linked items.
+* **Every roadmap item explained**: all items now have a description and a stable eight-character ID. Votes and follows carry over, and work shipped in 3.0.1 shows as Released.
+* **Christmas countdown**: from December 1 a banner counts down to midnight Eastern Time on December 25. It can be made smaller and links to the advent calendar.
+* **A Christmas Day surprise**: on December 25 the banner offers a gift to unwrap, with a thank-you message and a keepsake card. It gives no in-game reward.
+* **Santa takes new routes**: the sleigh now appears on phones too, comes in from different places on different paths, flies above everything without blocking clicks, and sometimes has an elf peeking out.
+* **Lights that flicker one by one**: every light on the corner pines now flickers on its own.
+* **Season ranking on the races**: each month's weekly top tens add up to a season table.
+* **Your race records**: the Achievements page shows your best score, best place and weeks placed.
+* **Casino statistics**: rounds, wins, amount staked and biggest win, per game, on the casino history page.
+* **Solari price index**: the Market page charts how prices move as a whole.
+* **Achievement badges** can be added to your player card.
+* **Weekly guild wars report** in Discord on Mondays. Needs bot 3.0.2.
+* **Export and import the bot's settings** on the Bot page.
+* **Quicker on phones**: Market and Bank shortcuts for the installed app and larger map controls on touch screens.
+* **New guides**: setting up a new community, an owner guide and a generated list of API routes.
+
 ## [3.0.1] - 2026-12-21
 
 ### New Features

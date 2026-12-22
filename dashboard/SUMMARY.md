@@ -11,6 +11,7 @@
   * [Quick start](getting-started/getting-started/quick-start.md)
   * [First run](getting-started/getting-started/first-run.md)
   * [End-to-end setup with RedBlink](getting-started/getting-started/end-to-end-redblink-setup.md)
+  * [Setting up a new community](getting-started/getting-started/new-community.md)
 * [Installation](getting-started/installation/README.md)
   * [Pterodactyl](getting-started/installation/pterodactyl.md)
   * [Production on Linux or Windows](getting-started/installation/production.md)
@@ -132,6 +133,7 @@
 * [Administration](running-the-dashboard/administration/README.md)
   * [Backups and restore](running-the-dashboard/administration/backups.md)
   * [Maintenance](running-the-dashboard/administration/maintenance.md)
+  * [Owner guide](running-the-dashboard/administration/owner-guide.md)
   * [Monitoring](running-the-dashboard/administration/monitoring.md)
   * [Service status board](running-the-dashboard/administration/service-monitoring.md)
   * [Disaster recovery](running-the-dashboard/administration/disaster-recovery.md)
@@ -173,6 +175,7 @@
   * [Server, maps, market and bot](api/api/server.md)
   * [Errors](api/api/errors.md)
   * [Rate limits](api/api/rate-limits.md)
+  * [All routes](api/api/routes.md)
 
 ## Development
 

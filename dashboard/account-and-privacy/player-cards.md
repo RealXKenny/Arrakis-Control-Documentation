@@ -14,6 +14,7 @@ The member picks the sections:
 | Processed Ice         | off     | Processed Ice and its rank                                                                                |
 | Base building         | off     | Base building figures and rank                                                                            |
 | Hall of fame wins     | on      | Weekly race wins and podiums from the [hall of fame](../leaderboards-and-rewards/hall-of-fame.md)         |
+| Achievement badges    | off     | Names of the game and Discord achievements the member has earned                             |
 | Ko-fi supporter badge | off     | A badge when the member supported the server on Ko-fi ([Ko-fi donations](../community/kofi-donations.md)) |
 
 Everything on a card already shows on the signed-in leaderboards. A card adds no private data: no Discord identity, bases, positions or inventory, and the supporter badge never shows an amount, a count or a date. Links shared in chat apps get a preview picture (`src/app/card/[slug]/opengraph-image.tsx`).
