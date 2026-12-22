@@ -53,6 +53,9 @@ chatbot an answer instead, use `/chat teach`.
 Warning points expire (30 days by default) and can time a member out automatically when they reach a step. Bans made
 with `/moderation ban` can be appealed when the appeal channel is set up; decide appeals from the card in that channel.
 
+**Two-staff bans.** If your server has `BAN_SECOND_APPROVAL=true`, `/moderation ban` waits: a second staff member who could
+ban that member presses **Approve ban** within 24 hours. Waiting requests are forgotten if the bot restarts.
+
 ## Other staff tools
 
 - `/temprole give` gives a role that removes itself later.
