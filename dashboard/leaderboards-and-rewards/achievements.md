@@ -34,3 +34,7 @@ The bot's existing leveling achievements (King of Spam, Voice of the Sietch, Pat
 ## API
 
 `GET /api/v2/achievements` (members, 20 per account per minute) and `POST /api/v2/achievements` with `{ "action": "claim", "id": "pvp-kills-1" }` (same origin, 10 per account per minute). The bot route answers `{ ok, apiVersion: "1", rewards: [{ id, state: "paid" | "waiting" | "none", amount }], url }`; see `tests/fixtures/bot-api/achievements.json`.
+
+## Suggested goals
+
+The page shows the next PvP and playtime milestone you are closest to, when a character is linked.
