@@ -65,6 +65,7 @@ View community levels and message activity.
 | Command | Options | What it does |
 | --- | --- | --- |
 | `/level rank` | `[member]` | View your community level or another member's level. |
+| `/level card` | `color` | Choose the color of your rank card. |
 | `/level leaderboard` | – | View the server's top community levels. |
 | `/level event schedule` | `duration-minutes` `[starts-at]` | Schedule a double-XP window now or at an ISO date and time. |
 | `/level event status` | – | Show the scheduled or active double-XP event. |
