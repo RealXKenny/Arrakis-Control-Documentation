@@ -265,6 +265,14 @@ Trade Solaris and items with another player, held safely in both banks until you
 | `/trade answer` | `code` `[solaris]` `[item]` `[quantity]` | Answer a trade code with what you give in return, then confirm. |
 | `/trade list` | – | See your recent trades and accept or cancel them. |
 
+### /duel
+
+Challenge a member to a coin flip or dice throw for Solaris.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/duel` | `member` `amount` `[game]` | Challenge a member to a coin flip or dice throw for Solaris. |
+
 ### /daily
 
 See your daily login streak and collect its Solaris rewards into your bank.

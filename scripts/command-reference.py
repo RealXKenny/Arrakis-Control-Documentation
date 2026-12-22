@@ -19,7 +19,7 @@ PAGE = pathlib.Path(__file__).resolve().parent.parent / "bot" / "command-referen
 GROUPS = {
     "Community": ["giveaway", "remind", "voice", "level", "achievements", "chat", "suggestions", "music", "roles",
                   "sticky", "advent", "poker", "lfg", "notify", "language", "poll", "guild", "friends", "crowd-alerts"],
-    "Economy and trading": ["bank", "trade", "daily", "season", "bounty", "leaderboard", "market", "market-history", "market-watch"],
+    "Economy and trading": ["bank", "trade", "duel", "daily", "season", "bounty", "leaderboard", "market", "market-history", "market-watch"],
     "Game and server info": ["dune", "base", "whereami", "factions", "storm", "server-usage", "changelog", "roadmap", "help"],
     "Staff and owner": ["moderation", "player", "server", "backup", "bot", "update"],
 }
