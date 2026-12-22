@@ -601,6 +601,42 @@ Staff: give a role that takes itself back after a while.
 | `/temprole remove` | `member` `role` | Take a temporary role back now. |
 | `/temprole list` | `member` | See a member's temporary roles. |
 
+## Other commands
+
+### /maintenance
+
+Staff: announce planned maintenance in this channel.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/maintenance` | `in_minutes` `length_minutes` `[note]` | Staff: announce planned maintenance in this channel. |
+
+### /spotlight
+
+Staff: celebrate a member in this channel.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/spotlight` | `member` `reason` | Staff: celebrate a member in this channel. |
+
+### /tickets
+
+Staff: the ticket queue, ticket priority and earlier tickets like this one.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/tickets queue` | – | See the open tickets, most urgent and oldest first. |
+| `/tickets priority` | `level` | Set how urgent the ticket in this channel is. |
+| `/tickets similar` | – | Find closed tickets like the one in this channel. |
+
+### /trivia
+
+Test what you know about Dune with one question.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/trivia` | – | Test what you know about Dune with one question. |
+
 ## Message and user menu commands
 
 Right-click a message or member, then **Apps**:
