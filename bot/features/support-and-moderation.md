@@ -168,7 +168,7 @@ Staff search the message archive (see [Message archive and edit/delete logs](sup
 
 - `kind`: **Deleted and edited** (default), **Deleted only** or **Edited only**.
 - `member` and `channel` narrow the search to one member or one channel or thread.
-- `from` and `to` are whole days written as `YYYY-MM-DD` in UTC; `to` is included, so `from:2027-04-01 to:2027-04-02` covers both days. A date that does not exist (such as `2027-02-30`) or a first day after the last day is refused.
+- `from` and `to` are whole days written as `YYYY-MM-DD` in New York time; `to` is included, so `from:2027-04-01 to:2027-04-02` covers both days. A date that does not exist (such as `2027-02-30`) or a first day after the last day is refused.
 - Results are newest first, five per page; the footer says when there is a `page:` after this one.
 
 Each result shows who wrote the message, the channel, when it was deleted or edited (in the reader's own time zone) and how many attachments it had. A deletion shows the text that was removed; an edit shows the text before and after, with a link to the message. Text is shortened to 220 characters, Markdown is shown as typed and mentions never ping. Messages from bots and webhooks (such as the relayed game chat) are not listed, as in the activity log.
@@ -183,7 +183,7 @@ at the end time, with `/moderation slowmode-schedule`:
 - `action:Add a schedule channel: seconds: start: end: [days] [time-zone]`: `start` and `end` are 24-hour `HH:MM`;
   an end earlier than the start runs past midnight (Friday 22:00 to 02:00 is Friday night). `days` is `daily`
   (default), `weekdays`, `weekends` or day names such as `fri,sat`; the day is the day the window starts. `time-zone`
-  is a name such as `Europe/Berlin`, defaulting to `SLOWMODE_SCHEDULE_TIME_ZONE` or UTC. Adding a schedule during its
+  is a name such as `Europe/Berlin`, defaulting to `SLOWMODE_SCHEDULE_TIME_ZONE` or America/New_York. Adding a schedule during its
   window turns slow mode on right away.
 - `action:List schedules` shows each schedule's number, channel, delay, days, times and zone, and which are running.
 - `action:Remove a schedule id:` removes one; if it was running, the channel's earlier slow mode is put back.

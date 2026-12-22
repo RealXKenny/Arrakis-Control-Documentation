@@ -32,7 +32,7 @@ With dashboard 2.0.43 or later and its player bank switched on, the same channel
 
 ### Monthly leaderboard recap
 
-Set `MONTHLY_RECAP_CHANNEL_ID` (or pick **Monthly recap channel** on the dashboard's Discord bot page) and, on the first of each month (UTC), the bot posts last month's recap there once, with the Translate button:
+Set `MONTHLY_RECAP_CHANNEL_ID` (or pick **Monthly recap channel** on the dashboard's Discord bot page) and, on the first of each month (New York time), the bot posts last month's recap there once, with the Translate button:
 
 - **Solaris, PvP and playtime:** the top three at the end of the month and the three biggest climbers, meaning those who gained the most Solari, kills or hours during the month, with how many places they moved up.
 - **Dungeons:** how many dungeon runs were completed and the records set or beaten during the month.
