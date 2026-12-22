@@ -208,3 +208,7 @@ For 10 minutes after each answer, the bot keeps your last few messages in mind, 
 The second question is answered as "how cold does the Polar Sink get at night?". Short follow-ups such as "and what about X?", "how about X?" and "and X?" swap X into your previous question; it works for game questions, lookups such as weather ("weather in London", then "what about Paris?") and dictionary or Steam questions. Small talk in between ("thanks!") doesn't lose your question. With its own AI model on, the model also sees the last four exchanges.
 
 Answers that used earlier messages have a **Start fresh** button. Only the member the answer was for can press it; it makes the bot forget that conversation, so the next question starts on its own. Saying "start over", "reset" or "new topic" does the same, also in game chat. After 10 minutes without a question the conversation is forgotten anyway. Conversations are kept in memory only, never saved, and are forgotten on a restart.
+
+## Dashboard links in chatbot answers
+
+With `DASHBOARD_URL` set, a chatbot answer about the market, bank, casino, achievements, map, guilds, events, vehicles or bases ends with a link to that dashboard page. Answers in game chat have no link.
