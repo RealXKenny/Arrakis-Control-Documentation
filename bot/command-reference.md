@@ -227,6 +227,7 @@ Follow friends and get a DM when they log into the game.
 | `/friends add` | `player` | Follow a player and get a DM when they log in (up to 20). |
 | `/friends remove` | `player` | Stop following a player. |
 | `/friends list` | – | Show the players you follow. |
+| `/friends online` | – | See which of the players you follow are in game now. |
 | `/friends alerts` | `state` | Pause or resume all friend alerts without unfollowing anyone. |
 | `/friends hide` | – | Stop others from following your linked character. |
 | `/friends show` | – | Let others follow your linked character again. |
@@ -241,6 +242,22 @@ Get a DM when the game server becomes quiet enough to join, or busy.
 | `/crowd-alerts busy` | `players` | Get a DM when this many players or more are online. |
 | `/crowd-alerts show` | – | Show your server alerts. |
 | `/crowd-alerts off` | `[which]` | Turn your server alerts off. |
+
+### /report-scam
+
+Privately tell staff about a scam message someone sent you.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/report-scam` | `sender` `message` | Privately tell staff about a scam message someone sent you. |
+
+### /lyrics
+
+Read the lyrics of the song playing now.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/lyrics` | – | Read the lyrics of the song playing now. |
 
 ## Economy and trading
 
@@ -430,6 +447,8 @@ Moderation commands and controls.
 | `/moderation timeout` | `user` `minutes` `[reason]` | Timeout a member. |
 | `/moderation case` | `number` | Look up a moderation case by its number. |
 | `/moderation cases` | `user` | See a member's moderation cases, newest first. |
+| `/moderation evidence` | `number` `note` | Attach a note or a link to a moderation case. |
+| `/moderation report` | `[year]` | Count a year's moderation cases by kind. |
 | `/moderation purge` | `amount` | Delete recent messages from this channel. |
 | `/moderation warn` | `user` `reason` `[points]` | Warn a member. Warning points add up and time the member out at set totals. |
 | `/moderation warnings` | `user` | See a member's warnings and the points that count right now. |
@@ -551,6 +570,36 @@ Update commands and controls.
 | `/update runtime repair` | – | Repair the update runtime installation. |
 | `/update stack apply` | – | Apply available server stack updates. |
 | `/update stack check` | – | Check for server stack updates. |
+
+### /duty
+
+Staff: go on or off duty, which gives or removes the duty role.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/duty on` | – | Go on duty and get the duty role. |
+| `/duty off` | – | Go off duty and drop the duty role. |
+
+### /answer
+
+Staff: post a saved answer, or manage the saved answers.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/answer send` | `name` | Post a saved answer in this channel. |
+| `/answer save` | `name` `text` | Save a new answer or replace one. |
+| `/answer remove` | `name` | Delete a saved answer. |
+| `/answer list` | – | See the names of the saved answers. |
+
+### /temprole
+
+Staff: give a role that takes itself back after a while.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/temprole give` | `member` `role` `for` | Give a member a role for a set time. |
+| `/temprole remove` | `member` `role` | Take a temporary role back now. |
+| `/temprole list` | `member` | See a member's temporary roles. |
 
 ## Message and user menu commands
 
