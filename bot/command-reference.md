@@ -1,6 +1,6 @@
 # Command reference
 
-Every slash command the bot registers, generated from the bot's own command definitions (bot 3.0.0). Options in
+Every slash command the bot registers, generated from the bot's own command definitions (bot 3.0.1). Options in
 `[brackets]` are optional. Commands marked with a permission are hidden from members without it unless the server
 changes that in **Server Settings → Integrations**; the bot checks access again when a command runs.
 
@@ -245,11 +245,12 @@ Get a DM when the game server becomes quiet enough to join, or busy.
 
 ### /bank
 
-See your player bank, take Solaris or items out, or pay another member.
+See your player bank and its history, take Solaris or items out, or pay a member.
 
 | Command | Options | What it does |
 | --- | --- | --- |
 | `/bank balance` | – | See your stored Solaris, items and recent transfers. |
+| `/bank history` | `[page]` | See your past deposits and withdrawals. |
 | `/bank pay` | `member` `amount` `[note]` | Send Solaris from your bank to another linked member. |
 | `/bank withdraw solaris` | `amount` | Move Solaris from your bank to your character while you are logged out. |
 | `/bank withdraw item` | `item` `[quantity]` | Move an item from your bank to your character while you are logged out. |
@@ -287,6 +288,7 @@ Put Solaris on another player's head, or collect a bounty you earned in PvP.
 | Command | Options | What it does |
 | --- | --- | --- |
 | `/bounty board` | – | See the open bounties and your own. |
+| `/bounty mine` | – | See the bounties you posted and how they ended. |
 | `/bounty post` | `target` `amount` | Put Solaris from your bank on a player; whoever kills them in PvP collects it. |
 | `/bounty cancel` | `bounty` | Take down one of your open bounties and get the Solaris back. |
 | `/bounty collect` | – | Collect every bounty you earned with a PvP kill into your bank. |
