@@ -47,6 +47,7 @@
 * [Vehicles](your-character-and-the-world/vehicles.md)
 * [Fleet tools and expeditions](your-character-and-the-world/vehicle-expeditions.md)
 * [Live map](your-character-and-the-world/maps.md)
+* [PvP hot spots and explorers](your-character-and-the-world/game-records.md)
 * [Live map stream](your-character-and-the-world/live-map-stream.md)
 * [Live game chat](your-character-and-the-world/live-chat.md)
 * [Notifications](your-character-and-the-world/notifications.md)
