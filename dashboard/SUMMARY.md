@@ -187,6 +187,7 @@
   * [Design system](development/development/design-system.md)
   * [Shared UI helpers](development/development/shared-ui.md)
   * [Testing](development/development/testing.md)
+  * [Demo Mode](development/development/demo-mode.md)
   * [Visual checks](development/development/visual-checks.md)
   * [Debugging](development/development/debugging.md)
   * [GitHub Actions](development/development/github-actions.md)
