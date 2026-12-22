@@ -155,3 +155,6 @@ A member is told only when the count crosses their number between two reads, nev
 
 How it works: shard 0 reads the Console's online list (`GET /api/players?status=online`, the same count as the stat channels) every 2 minutes, but only while at least one member has an alert. The first read after a start only remembers the count, so a restart never alerts, and a failed read keeps the previous count, so a Console outage never looks like the server emptying. Each alert is claimed in PostgreSQL with one `UPDATE` that compares the previous and current count with every member's number, skips members alerted in the last 24 hours and stamps the time before any DM is sent, so two processes or a restart never send the same alert twice. It needs `DATABASE_URL` (table `bot_crowd_alerts`, created at start) and a working Dune Console; it has no settings of its own besides `SERVER_MAX_PLAYERS` for the "of N players" text.
 
+## PvP kill feed
+
+With `PVP_FEED_CHANNEL_ID` set, the bot checks the Console's combat records every minute and posts who defeated whom. The Console reads deaths about every 30 seconds, so a kill appears within a couple of minutes. Kills older than ten minutes are never posted. It needs `DATABASE_URL`.
