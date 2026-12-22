@@ -5,8 +5,8 @@ site:
     - type: section
       key: section-home
       title: Home
-      description: Start here
       path: home
+      description: Start here
       default: true
       children:
         - type: space
@@ -19,8 +19,8 @@ site:
     - type: section
       key: section-dashboard
       title: Dashboard
-      description: Install, configure and use the website
       path: dashboard
+      description: Install, configure and use the website
       children:
         - type: space
           key: space-dashboard-docs
@@ -32,8 +32,8 @@ site:
     - type: section
       key: section-bot
       title: Bot
-      description: Install, configure and use the Discord bot
       path: bot
+      description: Install, configure and use the Discord bot
       children:
         - type: space
           key: space-bot-guides
@@ -45,8 +45,8 @@ site:
     - type: section
       key: section-game-guides
       title: Game guides
-      description: "Member how-tos and Dune: Awakening guides"
       path: game-guides
+      description: "Member how-tos and Dune: Awakening guides"
       children:
         - type: space
           key: space-game-guides
