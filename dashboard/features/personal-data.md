@@ -62,3 +62,7 @@ Running-app review evidence: [desktop](../assets/screenshots/personal-data-deskt
 If the summary cannot load, do not assume there is no saved content. Restore Redis access and explicitly reload. A corrupt record needs an authorized, careful repair rather than a forced client overwrite. If a download is blocked, check the browser's download controls. Deleted content has no undo; existing exports are private copies and are not automatically restored.
 
 [N100 saved activity views](activity-views.md) add a separate `views` scope for configuration and planning references. It exports the versioned saved-view record and erases it through its own atomic revision fence; normal portal preferences and task notes remain unchanged. No merge or deployment is authorized by this feature.
+
+## Bank and casino records
+
+**Download your bank and casino records** on the Personal data page saves your bank transfers and trades, and your casino wallet entries and transfers, as a JSON file. These records cannot be erased there.
