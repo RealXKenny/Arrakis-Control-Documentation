@@ -5,6 +5,7 @@ section below with the same number.
 
 ## [3.0.2]
 
+- Added a staff handbook page for the bot (#97).
 - Dashboard pages: the roadmap guide now covers the new layout, item details and stable item IDs, and the dashboard guide covers the Christmas countdown, the Christmas Day surprise and `HOLIDAY_THEME`.
 - Synced the bot and dashboard changelogs for 3.0.2.
 

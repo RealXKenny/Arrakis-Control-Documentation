@@ -20,6 +20,7 @@
 * [Honeypot](features/honeypot.md)
 * [Staff applications](features/staff-applications.md)
 * [Staff roles](features/staff-roles.md)
+* [Staff handbook](staff-handbook.md)
 * [Voice rooms](features/voice-rooms.md)
 * [Log channels](features/logging.md)
 * [Music](features/music.md)
