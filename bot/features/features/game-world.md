@@ -158,3 +158,7 @@ How it works: shard 0 reads the Console's online list (`GET /api/players?status=
 ## PvP kill feed
 
 With `PVP_FEED_CHANNEL_ID` set, the bot checks the Console's combat records every minute and posts who defeated whom. The Console reads deaths about every 30 seconds, so a kill appears within a couple of minutes. Kills older than ten minutes are never posted. It needs `DATABASE_URL`.
+
+## Server queue
+
+`/server queue` shows how many players are online against the server's slots (`SERVER_MAX_PLAYERS`, default 60) and says when it is full. The game does not publish a queue length, so none is shown.
