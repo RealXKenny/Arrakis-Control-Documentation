@@ -201,8 +201,9 @@ jobs:
           CHECKS_FAILED: ${{ steps.sync.outputs.failed }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commits carry the maintainer's name, so no bot is listed as a contributor.
+          git config user.name "Kenny Cline"
+          git config user.email "realxkenny@users.noreply.github.com"
           git switch --quiet --create "$BRANCH"
           git commit --quiet --message "Sync the site with dashboard $DASHBOARD_TAG and bot $BOT_TAG" \
             --message "Refreshes the copied pages and pictures with scripts/sync-from-apps.py from the released apps."
