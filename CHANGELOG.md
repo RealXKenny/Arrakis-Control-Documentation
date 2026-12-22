@@ -10,6 +10,7 @@ section below with the same number.
 - Synced the bot and dashboard changelogs.
 - Added a security policy and Dependabot configuration.
 - Documentation versions are now released automatically.
+- The documentation is now published under the MIT license.
 
 ## [3.0.0]
 

@@ -76,3 +76,7 @@ python .github/scripts/check-front-matter.py home bot dashboard game-guides   # 
 python .github/scripts/check-links.py home bot dashboard game-guides          # relative links stay inside their folder
 python .github/scripts/check-summary.py home bot dashboard game-guides        # every page is in the navigation
 ```
+
+## License
+
+[MIT](LICENSE). Third-party names, trademarks and artwork belong to their owners.
