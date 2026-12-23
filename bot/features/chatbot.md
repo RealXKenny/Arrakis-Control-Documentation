@@ -1,14 +1,14 @@
 # Chatbot
 
-Arrakis Control has its own homemade chatbot. It runs entirely inside the bot: there is no outside AI service, no API key and nothing to pay for. It can optionally run its own AI model inside the bot too (see [Its own AI model](chatbot.md#its-own-ai-model)). It answers from what the bot already knows, from answers staff teach it, from what it learns by watching members answer each other's questions, and from the internet when it doesn't know. It has feelings too: a mood that rises when people are kind and drops when they are rude. When it doesn't know something, it says so instead of making things up.
+Arrakis Control has its own homemade chatbot. It runs entirely inside the bot: there is no outside AI service, no API key and nothing to pay for. It can optionally run its own AI model inside the bot too (see [Its own AI model](#its-own-ai-model)). It answers from what the bot already knows, from answers staff teach it, from what it learns by watching members answer each other's questions, and from the internet when it doesn't know. It has feelings too: a mood that rises when people are kind and drops when they are rude. When it doesn't know something, it says so instead of making things up.
 
 ## Talking to it
 
-* **Ping the bot** in any channel: `@Arrakis Control is the server up?` A ping always gets a reply, unless staff picked chatbot channels (below).
-* **Reply to one of its answers** to keep the conversation going. "tell me more" shows the next best answer, and "what about @someone?" after a level question looks up that member.
-* **`/chat ask`** works in any channel. Turn on `private` to be the only one who sees the answer.
-* **Message it directly.** Members of the server can DM the bot and chat there without a ping, under the same `CHATBOT_ACCESS` rule and cooldown. People who aren't in the server get no answer. Set `CHATBOT_DMS=false` to turn this off.
-* **Just ask in chat.** When someone asks a question in a public channel and the bot is confident it knows the answer, it replies by itself after a short wait (15 seconds by default). If another member answers first, it stays quiet.
+- **Ping the bot** in any channel: `@Arrakis Control is the server up?` A ping always gets a reply, unless staff picked chatbot channels (below).
+- **Reply to one of its answers** to keep the conversation going. "tell me more" shows the next best answer, and "what about @someone?" after a level question looks up that member.
+- **`/chat ask`** works in any channel. Turn on `private` to be the only one who sees the answer.
+- **Message it directly.** Members of the server can DM the bot and chat there without a ping, under the same `CHATBOT_ACCESS` rule and cooldown. People who aren't in the server get no answer. Set `CHATBOT_DMS=false` to turn this off.
+- **Just ask in chat.** When someone asks a question in a public channel and the bot is confident it knows the answer, it replies by itself after a short wait (15 seconds by default). If another member answers first, it stays quiet.
 
 Replies never ping anyone, not even the person who asked.
 
@@ -18,30 +18,30 @@ Staff can keep the chatbot to a few channels, so it stays out of channels meant 
 
 ## What it knows
 
-| Ask about                                                                                               | Where the answer comes from                                                                                                                        |
-| ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Server questions ("is this PvP?", "how do I get started?", "where can I trade?")                        | The FAQ panel, read straight from the bot, so it always matches what members see                                                                   |
-| This server's rules ("is combat logging allowed?", "what happens after a warning?")                     | The rule book behind the rules post: the dashboard's (`/admin/rules`) or the built-in one. Each rule is quoted word for word with its number (#83) |
-| This server's settings and rates ("what's the harvest multiplier?")                                     | The live server settings from the dashboard, the same reading as the server information panel, with the official default when changed (#83)        |
-| Anything staff taught it                                                                                | `/chat teach` (see below)                                                                                                                          |
-| Anything members answered before                                                                        | What it learned from chat (see below)                                                                                                              |
-| "How do I…" a command                                                                                   | The `/help` catalog                                                                                                                                |
-| "What's my level?", "what level is @Sam?", "level leaderboard"                                          | Community leveling                                                                                                                                 |
-| "Who's the richest?"                                                                                    | The Solari leaderboard                                                                                                                             |
-| "When is the next storm?"                                                                               | The Coriolis storm schedule from the game server                                                                                                   |
-| "Is the server up?", "how many players are on?"                                                         | The game server status                                                                                                                             |
-| "What's new?"                                                                                           | The latest bot release notes from the dashboard changelog                                                                                          |
-| "Item id for stillsuit mask"                                                                            | The bundled item catalog                                                                                                                           |
-| Uptime, version, ping                                                                                   | The bot itself                                                                                                                                     |
-| "Define melange", "what does sietch mean?"                                                              | Wiktionary                                                                                                                                         |
-| "Weather in London", "how cold is it in Oslo?"                                                          | Open-Meteo                                                                                                                                         |
-| "What's the news?", "tech headlines"                                                                    | BBC News (top, world, technology, science, business, entertainment, sport)                                                                         |
-| "Steam Dune Awakening", "how many people are playing Rust on Steam?"                                    | The Steam store: price and live player count                                                                                                       |
-| "100 usd to eur"                                                                                        | European Central Bank rates via Frankfurter                                                                                                        |
-| Math (`what is 12 * (3 + 4)`), dice (`roll 2d20`), coin flips, `pick tacos or pizza`, `8ball`, the time | Built in                                                                                                                                           |
-| Jokes                                                                                                   | A fresh one from icanhazdadjoke, or its own                                                                                                        |
-| Hello, thanks, fun facts, "how are you?", "how do you feel?"                                            | Built-in phrase banks, coloured by its mood                                                                                                        |
-| Anything else ("who is Paul Atreides?", "search for ornithopter")                                       | Looked up online (see below)                                                                                                                       |
+| Ask about | Where the answer comes from |
+| --- | --- |
+| Server questions ("is this PvP?", "how do I get started?", "where can I trade?") | The FAQ panel, read straight from the bot, so it always matches what members see |
+| This server's rules ("is combat logging allowed?", "what happens after a warning?") | The rule book behind the rules post: the dashboard's (`/admin/rules`) or the built-in one. Each rule is quoted word for word with its number (#83) |
+| This server's settings and rates ("what's the harvest multiplier?") | The live server settings from the dashboard, the same reading as the server information panel, with the official default when changed (#83) |
+| Anything staff taught it | `/chat teach` (see below) |
+| Anything members answered before | What it learned from chat (see below) |
+| "How do I…" a command | The `/help` catalog |
+| "What's my level?", "what level is @Sam?", "level leaderboard" | Community leveling |
+| "Who's the richest?" | The Solari leaderboard |
+| "When is the next storm?" | The Coriolis storm schedule from the game server |
+| "Is the server up?", "how many players are on?" | The game server status |
+| "What's new?" | The latest bot release notes from the dashboard changelog |
+| "Item id for stillsuit mask" | The bundled item catalog |
+| Uptime, version, ping | The bot itself |
+| "Define melange", "what does sietch mean?" | Wiktionary |
+| "Weather in London", "how cold is it in Oslo?" | Open-Meteo |
+| "What's the news?", "tech headlines" | BBC News (top, world, technology, science, business, entertainment, sport) |
+| "Steam Dune Awakening", "how many people are playing Rust on Steam?" | The Steam store: price and live player count |
+| "100 usd to eur" | European Central Bank rates via Frankfurter |
+| Math (`what is 12 * (3 + 4)`), dice (`roll 2d20`), coin flips, `pick tacos or pizza`, `8ball`, the time | Built in |
+| Jokes | A fresh one from icanhazdadjoke, or its own |
+| Hello, thanks, fun facts, "how are you?", "how do you feel?" | Built-in phrase banks, coloured by its mood |
+| Anything else ("who is Paul Atreides?", "search for ornithopter") | Looked up online (see below) |
 
 Every lookup is read-only. The chatbot can't run commands, change settings, or act on the game server.
 
@@ -65,13 +65,13 @@ It checks, in order: the Dune: Awakening game wiki (`CHATBOT_GAME_WIKI_URL`, awa
 
 It is careful about it:
 
-* It only ever sends a search phrase to those fixed sites. It never opens links members post, so it can't be pointed at anything else.
-* Requests are read-only, time out after 6 seconds, and are size-limited. A redirect to any other site is refused.
-* Explicit or harmful searches are refused.
-* Results are cached for an hour, and the whole bot does at most `CHATBOT_WEB_PER_MINUTE` lookups a minute (20 by default).
-* Unasked answers don't use the internet unless you set `CHATBOT_WEB_AUTO=true`, so it only searches when someone talks to it.
-* Web answers are never saved as learned answers.
-* The dictionary, weather, news, Steam, currency and joke sources follow the same rules: fixed sites only, short timeouts, cached, and counted in the same per-minute limit.
+- It only ever sends a search phrase to those fixed sites. It never opens links members post, so it can't be pointed at anything else.
+- Requests are read-only, time out after 6 seconds, and are size-limited. A redirect to any other site is refused.
+- Explicit or harmful searches are refused.
+- Results are cached for an hour, and the whole bot does at most `CHATBOT_WEB_PER_MINUTE` lookups a minute (20 by default).
+- Unasked answers don't use the internet unless you set `CHATBOT_WEB_AUTO=true`, so it only searches when someone talks to it.
+- Web answers are never saved as learned answers.
+- The dictionary, weather, news, Steam, currency and joke sources follow the same rules: fixed sites only, short timeouts, cached, and counted in the same per-minute limit.
 
 ## Its own AI model
 
@@ -81,10 +81,10 @@ The chatbot can run a real AI model inside the bot, so it can hold a conversatio
 2. When the bot starts, it downloads the model from Hugging Face if it isn't there yet into `CHATBOT_AI_MODEL_DIR` (`models` by default). This takes a few minutes and happens once; the bot is online and answers with its rules meanwhile, and later restarts just load the saved file. The file is checked against its SHA-256; a bad download is deleted.
 3. The console says `The chatbot's AI model is ready` when it can answer. Until then, and whenever the model can't answer, the chatbot uses its rules as before.
 
-| `CHATBOT_AI_MODEL` | Model                           | Download     | Memory for the server | Reply time on 16 CPU threads |
-| ------------------ | ------------------------------- | ------------ | --------------------- | ---------------------------- |
-| `small` (default)  | Llama 3.2 3B Instruct, Q4\_K\_M | about 2 GB   | 8 GB                  | roughly 4 to 10 seconds      |
-| `large`            | Qwen 3.5 9B, Q4\_K\_M           | about 5.7 GB | 12 GB                 | roughly 15 to 40 seconds     |
+| `CHATBOT_AI_MODEL` | Model | Download | Memory for the server | Reply time on 16 CPU threads |
+| --- | --- | --- | --- | --- |
+| `small` (default) | Llama 3.2 3B Instruct, Q4_K_M | about 2 GB | 8 GB | roughly 4 to 10 seconds |
+| `large` | Qwen 3.5 9B, Q4_K_M | about 5.7 GB | 12 GB | roughly 15 to 40 seconds |
 
 If an AI setting is wrong, only the AI model stays off: the console shows a warning naming the setting, and the bot and the rest of the chatbot run normally.
 
@@ -92,19 +92,16 @@ Reply times are estimates and depend on the host. The bot shows "typing…" whil
 
 How it answers with the model:
 
-* Staff-written answers (the FAQ, the server rules and `/chat teach`) and live server settings are still given word for word, and live lookups (levels, leaderboards, storms, server status, weather, Steam, currency) still come from the real sources, so the model can't make those up.
-* For everything else, the bot searches first: it reads the game wiki's best hits, matching official Steam news posts and the opening of a Wikipedia article or two for your message, and gives them to the model together with close FAQ, taught and learned answers, the last few messages of your conversation, its mood and how it gets on with you. The model is told its own knowledge is out of date and to answer from those sources, and the sources are listed under its reply. It only says it doesn't know when the sources don't have the answer, but a model can still be wrong.
-* It answers one message at a time. If several people are waiting, or an answer takes longer than `CHATBOT_AI_TIMEOUT_SECONDS`, the chatbot answers with its rules instead.
-* Answers to questions nobody asked the bot (automatic answers) never use the model.
-* The model stays fully in memory while the bot runs, so it is never slow to wake up. A message that arrives while it is still loading waits up to 45 seconds for it.
-* Before loading, the bot checks how much of the server's memory is still free and refuses to load a model that wouldn't fit, so it can't crash the bot by running out of memory.
+- Staff-written answers (the FAQ, the server rules and `/chat teach`) and live server settings are still given word for word, and live lookups (levels, leaderboards, storms, server status, weather, Steam, currency) still come from the real sources, so the model can't make those up.
+- For everything else, the bot searches first: it reads the game wiki's best hits, matching official Steam news posts and the opening of a Wikipedia article or two for your message, and gives them to the model together with close FAQ, taught and learned answers, the last few messages of your conversation, its mood and how it gets on with you. The model is told its own knowledge is out of date and to answer from those sources, and the sources are listed under its reply. It only says it doesn't know when the sources don't have the answer, but a model can still be wrong.
+- It answers one message at a time. If several people are waiting, or an answer takes longer than `CHATBOT_AI_TIMEOUT_SECONDS`, the chatbot answers with its rules instead.
+- Answers to questions nobody asked the bot (automatic answers) never use the model.
+- The model stays fully in memory while the bot runs, so it is never slow to wake up. A message that arrives while it is still loading waits up to 45 seconds for it.
+- Before loading, the bot checks how much of the server's memory is still free and refuses to load a model that wouldn't fit, so it can't crash the bot by running out of memory.
 
 On a **new** Pterodactyl server with `CHATBOT_AI=true` already set in the egg variables, the installer downloads the model
 during install, so the first start doesn't have to. It needs the disk space up front. An existing server downloads it at
-the next start, as before.
-
-The model does not rely on its own memory for game questions: the bot hands it matching articles from a bundled copy of
-the Dune: Awakening wiki (about 1,900 pages), along with what it finds online.
+the next start, as before. To do it by hand after a build: `node scripts/download-model.mjs`.
 
 Shard 0 downloads and loads the model at startup. Any other shard that serves your server loads its own copy on its first message.
 
@@ -112,8 +109,8 @@ Shard 0 downloads and loads the model at startup. Any other shard that serves yo
 
 The chatbot builds its own memory from conversations in public channels (channels `@everyone` can see; private channels and private threads are never read for learning):
 
-* When a member **replies** (with Discord's reply) to someone's question, it remembers the question and that answer.
-* When someone asks a question and **another member answers within 3 minutes**, it remembers that too.
+- When a member **replies** (with Discord's reply) to someone's question, it remembers the question and that answer.
+- When someone asks a question and **another member answers within 3 minutes**, it remembers that too.
 
 It only keeps real questions and real answers. It skips one-word replies, "idk", "lol", questions answered with another question, code blocks, links to other Discord servers, `@everyone`, role pings, and anything that looks like a password, token or long number. Learned answers are repeated in the member's own words, with a link back to the original message.
 
@@ -121,18 +118,18 @@ Everything it learns is saved in PostgreSQL, so it remembers it after a restart 
 
 **Privacy:**
 
-* Deleting a message makes the chatbot forget anything it learned from it (including purges).
-* `/chat optout` stops it learning from you and forgets everything it learned from you (as asker or answerer), plus how it feels about you. `/chat optin` turns learning back on.
-* Staff see what it learned with `/chat learned` (with a search), remove one answer with `/chat unlearn`, and wipe everything learned with `/chat purge confirm:true`. Taught answers are kept.
+- Deleting a message makes the chatbot forget anything it learned from it (including purges).
+- `/chat optout` stops it learning from you and forgets everything it learned from you (as asker or answerer), plus how it feels about you. `/chat optin` turns learning back on.
+- Staff see what it learned with `/chat learned` (with a search), remove one answer with `/chat unlearn`, and wipe everything learned with `/chat purge confirm:true`. Taught answers are kept.
 
 ## Answering on its own
 
 When `CHATBOT_AUTO_REPLY` is on (the default), a question in a public channel gets an automatic answer only when all of these are true:
 
-* It reads as a question and isn't addressed to someone (no mention, not a reply to someone else).
-* The answer is a confident match (score of at least `CHATBOT_AUTO_CONFIDENCE`, 0.5 by default) from the FAQ, taught or learned answers, or it's a live lookup such as the storm or server status. No small talk, no guesses.
-* Nobody else spoke in the channel during the wait (`CHATBOT_AUTO_DELAY_SECONDS`, 15 by default).
-* It hasn't answered unasked in that channel in the last `CHATBOT_AUTO_COOLDOWN_SECONDS` (60 by default), and hasn't given the same answer there in the last 10 minutes.
+- It reads as a question and isn't addressed to someone (no mention, not a reply to someone else).
+- The answer is a confident match (score of at least `CHATBOT_AUTO_CONFIDENCE`, 0.5 by default) from the FAQ, taught or learned answers, or it's a live lookup such as the storm or server status. No small talk, no guesses.
+- Nobody else spoke in the channel during the wait (`CHATBOT_AUTO_DELAY_SECONDS`, 15 by default).
+- It hasn't answered unasked in that channel in the last `CHATBOT_AUTO_COOLDOWN_SECONDS` (60 by default), and hasn't given the same answer there in the last 10 minutes.
 
 To make it quieter, raise `CHATBOT_AUTO_CONFIDENCE` or list only some channels in `CHATBOT_AUTO_CHANNEL_IDS`.
 
@@ -140,10 +137,10 @@ To make it quieter, raise `CHATBOT_AUTO_CONFIDENCE` or list only some channels i
 
 The chatbot has a mood for the server and a rapport with each member:
 
-* Compliments ("good bot") and thanks cheer it up; insults bring it down. Its mood slowly settles back to calm over a few hours.
-* Its mood shows in how it answers "how are you?" and "how do you feel?", and in how it takes compliments and rudeness. It is hurt by rudeness, never rude back, and it always keeps helping.
-* Members who are kind to it get a warmer greeting.
-* `/chat mood` shows how it feels right now.
+- Compliments ("good bot") and thanks cheer it up; insults bring it down. Its mood slowly settles back to calm over a few hours.
+- Its mood shows in how it answers "how are you?" and "how do you feel?", and in how it takes compliments and rudeness. It is hurt by rudeness, never rude back, and it always keeps helping.
+- Members who are kind to it get a warmer greeting.
+- `/chat mood` shows how it feels right now.
 
 Its mood and rapport are saved in PostgreSQL, so they survive restarts.
 
@@ -159,9 +156,9 @@ answers have no buttons.
 
 Staff (the server owner, anyone with Manage Server, or a configured staff role) can teach it answers.
 
-* `/chat teach question: When is movie night? answer: Every Friday at 8 PM ET, {name}!` adds an answer. It matches the question in other words too ("what day is movie night"). Use `{name}` for the asker's name and `\n` for a new line.
-* `/chat taught` lists everything it was taught, with how often each answer was used.
-* `/chat forget` removes one (it suggests answers as you type).
+- `/chat teach question: When is movie night? answer: Every Friday at 8 PM ET, {name}!` adds an answer. It matches the question in other words too ("what day is movie night"). Use `{name}` for the asker's name and `\n` for a new line.
+- `/chat taught` lists everything it was taught, with how often each answer was used.
+- `/chat forget` removes one (it suggests answers as you type).
 
 A taught answer wins over the FAQ and learned answers when both match, so you can use it to correct something it learned. When the chatbot can't answer a staff member, it reminds them they can teach it. A server can keep up to 500 taught answers.
 
@@ -175,36 +172,36 @@ Players can ask it from inside the game too: a map chat message that starts with
 
 ## Settings
 
-| Setting                         | Default                   | Meaning                                                                                                                                                                                                                                                                           |
-| ------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CHATBOT_ENABLED`               | `true`                    | `false` turns the chatbot and `/chat` off.                                                                                                                                                                                                                                        |
-| `CHATBOT_ACCESS`                | `everyone`                | Who can ping it or use `/chat ask`: `everyone`, `staff`, or `roles` (staff plus `CHATBOT_ROLE_IDS`).                                                                                                                                                                              |
-| `CHATBOT_ROLE_IDS`              | empty                     | Roles allowed when `CHATBOT_ACCESS=roles`.                                                                                                                                                                                                                                        |
-| `CHATBOT_CHANNEL_IDS`           | empty                     | Channels (and their threads) where pings are answered; pings elsewhere get a pointer to them. Also set from the dashboard's Discord bot page. Empty means everywhere the bot can read.                                                                                            |
-| `CHATBOT_COOLDOWN_SECONDS`      | `3`                       | Wait between answers for each member.                                                                                                                                                                                                                                             |
-| `CHATBOT_DMS`                   | `true`                    | Answer server members who message the bot directly. `false` ignores DMs.                                                                                                                                                                                                          |
-| `CHATBOT_LEARN`                 | `true`                    | Learn from chat. Needs `DATABASE_URL`.                                                                                                                                                                                                                                            |
-| `CHATBOT_LEARN_CHANNEL_IDS`     | empty                     | Only learn in these channels. Empty means every public channel.                                                                                                                                                                                                                   |
-| `CHATBOT_LEARN_LIMIT`           | `5000`                    | Most learned answers kept.                                                                                                                                                                                                                                                        |
-| `CHATBOT_AUTO_REPLY`            | `true`                    | Answer questions by itself when confident.                                                                                                                                                                                                                                        |
-| `CHATBOT_AUTO_CHANNEL_IDS`      | empty                     | Only answer unasked in these channels. Empty means every public channel.                                                                                                                                                                                                          |
-| `CHATBOT_AUTO_CONFIDENCE`       | `0.5`                     | How sure it must be (0.2 to 1) to answer unasked.                                                                                                                                                                                                                                 |
-| `CHATBOT_AUTO_DELAY_SECONDS`    | `15`                      | Head start for members to answer first.                                                                                                                                                                                                                                           |
-| `CHATBOT_AUTO_COOLDOWN_SECONDS` | `60`                      | Gap between unasked answers in one channel.                                                                                                                                                                                                                                       |
-| `CHATBOT_WEB`                   | `true`                    | Look things up online when it doesn't know.                                                                                                                                                                                                                                       |
-| `CHATBOT_GAME_WIKI_URL`         | `https://awakening.wiki`  | Dune: Awakening game wiki, searched first (https), or `none`.                                                                                                                                                                                                                     |
-| `CHATBOT_WEB_WIKI_URL`          | `https://dune.fandom.com` | Dune lore wiki searched after the game wiki (https), or `none`.                                                                                                                                                                                                                   |
-| `CHATBOT_WEB_PER_MINUTE`        | `20`                      | Most web lookups a minute for the whole bot.                                                                                                                                                                                                                                      |
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `CHATBOT_ENABLED` | `true` | `false` turns the chatbot and `/chat` off. |
+| `CHATBOT_ACCESS` | `everyone` | Who can ping it or use `/chat ask`: `everyone`, `staff`, or `roles` (staff plus `CHATBOT_ROLE_IDS`). |
+| `CHATBOT_ROLE_IDS` | empty | Roles allowed when `CHATBOT_ACCESS=roles`. |
+| `CHATBOT_CHANNEL_IDS` | empty | Channels (and their threads) where pings are answered; pings elsewhere get a pointer to them. Also set from the dashboard's Discord bot page. Empty means everywhere the bot can read. |
+| `CHATBOT_COOLDOWN_SECONDS` | `3` | Wait between answers for each member. |
+| `CHATBOT_DMS` | `true` | Answer server members who message the bot directly. `false` ignores DMs. |
+| `CHATBOT_LEARN` | `true` | Learn from chat. Needs `DATABASE_URL`. |
+| `CHATBOT_LEARN_CHANNEL_IDS` | empty | Only learn in these channels. Empty means every public channel. |
+| `CHATBOT_LEARN_LIMIT` | `5000` | Most learned answers kept. |
+| `CHATBOT_AUTO_REPLY` | `true` | Answer questions by itself when confident. |
+| `CHATBOT_AUTO_CHANNEL_IDS` | empty | Only answer unasked in these channels. Empty means every public channel. |
+| `CHATBOT_AUTO_CONFIDENCE` | `0.5` | How sure it must be (0.2 to 1) to answer unasked. |
+| `CHATBOT_AUTO_DELAY_SECONDS` | `15` | Head start for members to answer first. |
+| `CHATBOT_AUTO_COOLDOWN_SECONDS` | `60` | Gap between unasked answers in one channel. |
+| `CHATBOT_WEB` | `true` | Look things up online when it doesn't know. |
+| `CHATBOT_GAME_WIKI_URL` | `https://awakening.wiki` | Dune: Awakening game wiki, searched first (https), or `none`. |
+| `CHATBOT_WEB_WIKI_URL` | `https://dune.fandom.com` | Dune lore wiki searched after the game wiki (https), or `none`. |
+| `CHATBOT_WEB_PER_MINUTE` | `20` | Most web lookups a minute for the whole bot. |
 | `CHATBOT_FEEDBACK` | `false` | 👍 and 👎 under answers, shown to staff by `/chat feedback`. |
-| `CHATBOT_WEB_AUTO`              | `false`                   | Also use the internet for unasked answers.                                                                                                                                                                                                                                        |
-| `CHATBOT_AI`                    | `false`                   | Run the chatbot's own AI model inside the bot.                                                                                                                                                                                                                                    |
-| `CHATBOT_AI_MODEL`              | `small`                   | `small`, `large`, `hf:owner/repo/file.gguf` or `hf:owner/repo:quant`.                                                                                                                                                                                                             |
-| `CHATBOT_AI_MODEL_SHA256`       | empty                     | SHA-256 a custom model must match (the presets have theirs).                                                                                                                                                                                                                      |
-| `CHATBOT_AI_MODEL_DIR`          | `models`                  | Folder the model is kept in.                                                                                                                                                                                                                                                      |
-| `CHATBOT_AI_THREADS`            | `auto`                    | CPU threads the model may use. `auto` is one less than the cores the server may use (its CPU limit, such as Pterodactyl's 200% = 2 cores), at most 8. A number above the CPU limit is lowered to it, because extra threads only wait on each other and keep the CPU at its limit. |
-| `CHATBOT_AI_CONTEXT`            | `4096`                    | Tokens of conversation it sees at once.                                                                                                                                                                                                                                           |
-| `CHATBOT_AI_MAX_TOKENS`         | `220`                     | Longest answer, in tokens.                                                                                                                                                                                                                                                        |
-| `CHATBOT_AI_TIMEOUT_SECONDS`    | `60`                      | Seconds before a slow answer falls back to the rules.                                                                                                                                                                                                                             |
+| `CHATBOT_WEB_AUTO` | `false` | Also use the internet for unasked answers. |
+| `CHATBOT_AI` | `false` | Run the chatbot's own AI model inside the bot. |
+| `CHATBOT_AI_MODEL` | `small` | `small`, `large`, `hf:owner/repo/file.gguf` or `hf:owner/repo:quant`. |
+| `CHATBOT_AI_MODEL_SHA256` | empty | SHA-256 a custom model must match (the presets have theirs). |
+| `CHATBOT_AI_MODEL_DIR` | `models` | Folder the model is kept in. |
+| `CHATBOT_AI_THREADS` | `auto` | CPU threads the model may use. `auto` is one less than the cores the server may use (its CPU limit, such as Pterodactyl's 200% = 2 cores), at most 8. A number above the CPU limit is lowered to it, because extra threads only wait on each other and keep the CPU at its limit. |
+| `CHATBOT_AI_CONTEXT` | `4096` | Tokens of conversation it sees at once. |
+| `CHATBOT_AI_MAX_TOKENS` | `220` | Longest answer, in tokens. |
+| `CHATBOT_AI_TIMEOUT_SECONDS` | `60` | Seconds before a slow answer falls back to the rules. |
 
 Members without access are ignored quietly when they ping the bot, and get a short private note from `/chat ask`. The chatbot stays out of suggestion posts (the suggestion assistant answers there), the honeypot channel and the music request channel. Without PostgreSQL it still chats and answers from the FAQ and commands, but it can't learn, be taught or remember its mood.
 
@@ -219,16 +216,9 @@ Members without access are ignored quietly when they ping the bot, and get a sho
 
 For 10 minutes after each answer, the bot keeps your last few messages in mind, separately in each channel, thread and DM, and separately for each member. So follow-up questions work the way you'd ask a person:
 
-> **You:** @Arrakis Control how cold does the Deep Desert get at night? **You:** and what about the Polar Sink?
+> **You:** @Arrakis Control how cold does the Deep Desert get at night?
+> **You:** and what about the Polar Sink?
 
 The second question is answered as "how cold does the Polar Sink get at night?". Short follow-ups such as "and what about X?", "how about X?" and "and X?" swap X into your previous question; it works for game questions, lookups such as weather ("weather in London", then "what about Paris?") and dictionary or Steam questions. Small talk in between ("thanks!") doesn't lose your question. With its own AI model on, the model also sees the last four exchanges.
 
 Answers that used earlier messages have a **Start fresh** button. Only the member the answer was for can press it; it makes the bot forget that conversation, so the next question starts on its own. Saying "start over", "reset" or "new topic" does the same, also in game chat. After 10 minutes without a question the conversation is forgotten anyway. Conversations are kept in memory only, never saved, and are forgotten on a restart.
-
-## Dashboard links in chatbot answers
-
-With `DASHBOARD_URL` set, a chatbot answer about the market, bank, casino, achievements, map, guilds, events, vehicles or bases ends with a link to that dashboard page. Answers in game chat have no link.
-
-## Patch notes in the chatbot
-
-The chatbot reads the three newest patch notes from Funcom's site, at most every six hours, and answers questions about them with a short extract and the article's link.

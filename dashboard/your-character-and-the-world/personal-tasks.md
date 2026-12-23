@@ -1,15 +1,14 @@
 # Personal tasks
-
 [Personal data controls (N099)](../account-and-privacy/personal-data.md) provide a versioned export and separately confirmed erasure of the entire private task/project/goal list, including notes and completed entries. Erasure retains an empty revision fence to reject stale editors; normal per-entry editing remains here.
 
 Open **More → Personal tasks** (`/tasks`). Create private tasks, personal project entries and personal goals with a title, notes, normal/high priority and an optional due date. No game guild or character link is required. Entries belong to the dashboard account, not its current linked pawn.
 
 ## Daily workflow
 
-* Create or edit an entry and explicitly **Save entry**. Completion/reopening is manual, with server-owned creation/update/completion timestamps. Marking a task complete never verifies an achievement, grants XP, transfers resources or changes game state.
-* Filter by open/completed status and task/project/goal type, or search titles and notes. Results sort by high priority, calendar due date and creation time. Due dates are calendar dates, not timed notifications or automatic deadlines.
-* Link tasks to existing private project/goal entries. A planning link focuses that entry even if normal filters would hide it. Referenced plans cannot be deleted or changed to another kind until dependent links are edited or removed. Planning entries cannot link to each other, preventing cycles. Titles update through the referenced entry rather than stale copied labels.
-* **Delete entry** requires a separate inline confirmation. Other entries are never automatically evicted. **Cancel editing** leaves the saved record unchanged. New/edit/delete controls prevent replacing an active editor accidentally. Reloading explicitly discards an open editor and reads the current saved list.
+- Create or edit an entry and explicitly **Save entry**. Completion/reopening is manual, with server-owned creation/update/completion timestamps. Marking a task complete never verifies an achievement, grants XP, transfers resources or changes game state.
+- Filter by open/completed status and task/project/goal type, or search titles and notes. Results sort by high priority, calendar due date and creation time. Due dates are calendar dates, not timed notifications or automatic deadlines.
+- Link tasks to existing private project/goal entries. A planning link focuses that entry even if normal filters would hide it. Referenced plans cannot be deleted or changed to another kind until dependent links are edited or removed. Planning entries cannot link to each other, preventing cycles. Titles update through the referenced entry rather than stale copied labels.
+- **Delete entry** requires a separate inline confirmation. Other entries are never automatically evicted. **Cancel editing** leaves the saved record unchanged. New/edit/delete controls prevent replacing an active editor accidentally. Reloading explicitly discards an open editor and reads the current saved list.
 
 Projects and goals here are private planning entries within this task list. They are not the [N011 character goal board](progression.md) or N051 guild project-budget system. No guild project API, achievement evidence or permissions are invented.
 
@@ -57,10 +56,10 @@ Browser coverage includes solo/unlinked planning, project/goal links, completion
 
 ### Validation evidence (15 November 2026)
 
-* Local unit/API/architecture: 1,663 passed; 32 existing Windows platform cases skipped. Formatting, typecheck, lint, documentation/AI checks, build and both production smoke suites passed.
-* Complete Chromium browser rerun: all 193 tests passed. All four focused task workflows also passed after stabilizing screenshot capture with font/paint readiness.
-* [Corrected implementation CI](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43750646840) includes standalone Redis coverage: 181 passed, four Cluster-only skips. All six personal-task storage cases passed, including blank/corrupt records and a Unicode edit exceeding the byte quota without data loss.
-* [Six-node Redis Cluster](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43750641726) passed all 185 tests, including the same six personal-task cases and existing topology/failover checks.
+- Local unit/API/architecture: 1,663 passed; 32 existing Windows platform cases skipped. Formatting, typecheck, lint, documentation/AI checks, build and both production smoke suites passed.
+- Complete Chromium browser rerun: all 193 tests passed. All four focused task workflows also passed after stabilizing screenshot capture with font/paint readiness.
+- [Corrected implementation CI](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43750646840) includes standalone Redis coverage: 181 passed, four Cluster-only skips. All six personal-task storage cases passed, including blank/corrupt records and a Unicode edit exceeding the byte quota without data loss.
+- [Six-node Redis Cluster](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43750641726) passed all 185 tests, including the same six personal-task cases and existing topology/failover checks.
 
 The initial browser run exposed a base-text selector ambiguity from the new context link and an accessibility audit sampling a casino chip mid-fade. The assertion now targets the base heading, and the audit waits for fonts and finite animations to settle. No contrast assertions, route coverage or reduced-motion tests were removed. Planning-link focus now scrolls after saved entries load; blank existing Redis values fail closed rather than appearing to be missing lists.
 

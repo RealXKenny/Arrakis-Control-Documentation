@@ -1,4 +1,4 @@
-# RabbitMQ ↔ Discord chat bridge
+# RabbitMQ ↔ Discord setup for Dune: Awakening
 
 ## Setup order and machines
 
@@ -33,11 +33,11 @@ If a listener needs publishing, modify the hosting stack's persistent configurat
 
 The persona is a synthetic chat sender, not a Steam login. Its three identity values serve different purposes:
 
-| Value          | Example               | Used by                                        |
-| -------------- | --------------------- | ---------------------------------------------- |
-| Hex/FLS ID     | `5E121CE000000004`    | RabbitMQ username, AMQP userId, account `user` |
-| Funcom ID      | `ArrakisControl#0001` | `CHAT_BRIDGE_FUNCOM_ID`, game sender lookup    |
-| Character name | `Arrakis Control`     | Game display name                              |
+| Value | Example | Used by |
+| --- | --- | --- |
+| Hex/FLS ID | `5E121CE000000004` | RabbitMQ username, AMQP userId, account `user` |
+| Funcom ID | `ArrakisControl#0001` | `CHAT_BRIDGE_FUNCOM_ID`, game sender lookup |
+| Character name | `Arrakis Control` | Game display name |
 
 Account IDs, player-state row IDs and actor IDs are numeric database identifiers, not interchangeable with that hex string. One persona can send to all configured maps; do not create seven copies of it.
 
@@ -72,7 +72,7 @@ Use [create-chat-persona.sql](https://github.com/RealXKenny/Arrakis-Control-Bot/
 
 Run the whole transaction together. The template aborts on an existing persona, occupied actor IDs or missing server/partition. It supplies synthetic platform metadata and keeps the persona `Offline` with an `Active` character. SQL-only creation is specific to this schema and must be checked against future releases. The template was derived from the inspected schema and existing persona repair; it has not been executed against a fresh live game database.
 
-If the persona already exists, skip creation. Inspect its lookup and fix only missing fields. [repair-arrakis-control-persona.sql](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/sql/repair-arrakis-control-persona.sql) preserves the earlier repair for account 57/state row 17 and its specific server ID. It is a deployment-specific reference, not an install script or something to rerun after a successful setup. It intentionally aborts if actor links already exist, and its server ID no longer exists on this deployment. To bring a persona back after a wipe, use [restore-chat-persona.sql](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/sql/restore-chat-persona.sql) instead (see [Persona missing after a server wipe](rabbitmq-discord.md#persona-missing-after-a-server-wipe)).
+If the persona already exists, skip creation. Inspect its lookup and fix only missing fields. [repair-arrakis-control-persona.sql](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/sql/repair-arrakis-control-persona.sql) preserves the earlier repair for account 57/state row 17 and its specific server ID. It is a deployment-specific reference, not an install script or something to rerun after a successful setup. It intentionally aborts if actor links already exist, and its server ID no longer exists on this deployment. To bring a persona back after a wipe, use [restore-chat-persona.sql](https://github.com/RealXKenny/Arrakis-Control-Bot/blob/main/guides/sql/restore-chat-persona.sql) instead (see [Persona missing after a server wipe](#persona-missing-after-a-server-wipe)).
 
 ### Verify the actual game lookup
 
@@ -176,7 +176,7 @@ Discord markup is turned into readable text before it reaches game chat (#82), b
 
 Pictures never reach the game (#138): game chat only gets a short note on the same line, after the name of who posted them. Several of one kind are counted (`[Discord] Kenny: our base [3 images]`), GIFs say `[GIF]`, spoilered attachments say so (`[spoiler image]`), and an attachment without a type is named from its file extension. A bare link to a picture or GIF (Tenor, Giphy, or a link ending in `.png`, `.jpg`, `.gif` and similar, such as a Discord attachment link) becomes `[GIF]` or `[image]` where it stood. A link in `<…>` (preview turned off in Discord) or a masked link stays a link. No image data, attachment link or file name is sent to the game. Names come from what Discord sent with the message and the bot's caches; the relay never waits on extra Discord requests, so an unknown mention shows as `@member`, `#channel` or `@role`. Unicode emoji are passed through unchanged.
 
-The optional bridge connects directly from the bot machine to the game's RabbitMQ server. Each configured Discord channel sends human messages to its mapped game maps and receives their chat. Repeat a channel ID with different map keys to share one channel across maps. Discord messages appear through the registered game persona with `[Discord] Display Name: message` attribution. The first `:` ends the name, so a colon in a display name is written without the space after it (`Shai: Hulud` appears as `[Discord] Shai:Hulud: message`); line breaks and other control characters in a name become spaces, and names are cut to 80 characters. Incoming messages display the in-game character name resolved from the Console player directory, using the exact Funcom ID in the AMQP message.
+The optional bridge connects directly from the bot machine to the game's RabbitMQ server. Each configured Discord channel sends human messages to its mapped game maps and receives their chat. Repeat a channel ID with different map keys to share one channel across maps. Discord messages appear through the registered game persona with `[Discord] Display Name: message` attribution. The first `: ` ends the name, so a colon in a display name is written without the space after it (`Shai: Hulud` appears as `[Discord] Shai:Hulud: message`); line breaks and other control characters in a name become spaces, and names are cut to 80 characters. Incoming messages display the in-game character name resolved from the Console player directory, using the exact Funcom ID in the AMQP message.
 
 Add these variables to the bot machine's `.env` (replace the example IDs, host and password):
 
@@ -208,7 +208,7 @@ The broker user needs access to the game's vhost, publishing and reading `chat.m
 rabbitmqctl set_permissions -p / "5E121CE000000004" '^amq\.gen-.*$' '^(chat\.map|amq\.gen-.*)$' '^(chat\.map|amq\.gen-.*)$'
 ```
 
-The game's `chat.map` exchange must already exist. The bridge binds a separate temporary queue to the exact map keys; it does not consume player queues. Map chat uses `chat.map`; proximity chat is optional and off by default, see [Proximity chat](rabbitmq-discord.md#proximity-chat). Verify that your game deployment publishes the desired map traffic through `chat.map`. Map keys are case-sensitive. The example includes all seven requested keys: `HaggaBasin.0`, `Survival_1.dim_1`, `DeepDesert_1.0`, `DeepDesert_1.dim_1`, `SH_Arrakeen.0`, `SH_HarkoVillage.0`, `Survival_1.dim_0`. These are configurable routing keys, not a fixed allowlist: add future maps in `CHAT_BRIDGE_ROUTES` and restart the bot. Verify exact keys against the live broker bindings; map names and dimensions can differ by deployment. Incoming Discord messages retain their source map label. Game messages are not rebroadcast into other game maps. A Discord channel can have multiple map routes; multiple channels can also share a map. Duplicate channel/map pairs are rejected. Each outgoing map publish has its own message ID and confirmation; a failed route does not prevent attempts to the remaining maps. The shard owning each configured guild starts that guild's routes. Run only one bot deployment.
+The game's `chat.map` exchange must already exist. The bridge binds a separate temporary queue to the exact map keys; it does not consume player queues. Map chat uses `chat.map`; proximity chat is optional and off by default, see [Proximity chat](#proximity-chat). Verify that your game deployment publishes the desired map traffic through `chat.map`. Map keys are case-sensitive. The example includes all seven requested keys: `HaggaBasin.0`, `Survival_1.dim_1`, `DeepDesert_1.0`, `DeepDesert_1.dim_1`, `SH_Arrakeen.0`, `SH_HarkoVillage.0`, `Survival_1.dim_0`. These are configurable routing keys, not a fixed allowlist: add future maps in `CHAT_BRIDGE_ROUTES` and restart the bot. Verify exact keys against the live broker bindings; map names and dimensions can differ by deployment. Incoming Discord messages retain their source map label. Game messages are not rebroadcast into other game maps. A Discord channel can have multiple map routes; multiple channels can also share a map. Duplicate channel/map pairs are rejected. Each outgoing map publish has its own message ID and confirmation; a failed route does not prevent attempts to the remaining maps. The shard owning each configured guild starts that guild's routes. Run only one bot deployment.
 
 Enable **Message Content Intent** in the Discord Developer Portal. Grant View Channel, Send Messages, Read Message History and Manage Webhooks in each mapped channel; members who can write there can send to game chat. Only new human text messages are relayed. Bots, webhooks, DMs, attachments-only messages and edits are ignored. Discord mentions are disabled for game messages. Echoes from the bridge persona and recent duplicate game message IDs are suppressed.
 
@@ -218,20 +218,24 @@ After enabling, send one message in the configured Discord channel and one in th
 
 ### Map reference
 
-| Routing key supplied for this setup | Discord label   |
-| ----------------------------------- | --------------- |
-| `HaggaBasin.0`                      | Hagga Basin     |
-| `Survival_1.dim_1`                  | Hagga Basin PvP |
-| `DeepDesert_1.0`                    | Deep Desert PvP |
-| `DeepDesert_1.dim_1`                | Deep Desert PvE |
-| `SH_Arrakeen.0`                     | Arrakeen        |
-| `SH_HarkoVillage.0`                 | Harko Village   |
-| `Survival_1.dim_0`                  | World Overmap   |
-| `PolarCap_1.0`                      | Polar Cap       |
+| Routing key supplied for this setup | Discord label |
+| --- | --- |
+| `HaggaBasin.0` | Hagga Basin |
+| `Survival_1.dim_1` | Hagga Basin PvP |
+| `DeepDesert_1.0` | Deep Desert PvP |
+| `DeepDesert_1.dim_1` | Deep Desert PvE |
+| `SH_Arrakeen.0` | Arrakeen |
+| `SH_HarkoVillage.0` | Harko Village |
+| `Survival_1.dim_0` | World Overmap |
+| `PolarCap_1.0` | Polar Cap |
 
 Use actual broker bindings to resolve discrepancies with these labels. Configuring a key does not create a game map. Because the bridge has its own receive queue, a broker confirmation can occur even when no game player is subscribed to that map.
 
-Discord displays readable labels such as `**[Hagga Basin] Player#1234:** hello`. The labels affect presentation and delivery-failure replies only; `.env` routes, AMQP publishing, queue bindings and duplicate detection keep the original keys. Unknown future map keys are displayed unchanged until a label is added in `src/modules/chat/mapChatLabel.ts`.
+Discord displays readable labels such as `**[Hagga Basin] Player#1234:** hello`.
+The labels affect presentation and delivery-failure replies only; `.env` routes,
+AMQP publishing, queue bindings and duplicate detection keep the original keys.
+Unknown future map keys are displayed unchanged until a label is added in
+`src/modules/chat/mapChatLabel.ts`.
 
 The configuration example shares one Discord channel across all seven maps. Replace both example Discord IDs with your server/channel IDs (enable Developer Mode in Discord to copy them). To separate maps, use a different `channelId` on each desired route. The parser accepts up to 100 unique channel/map pairs and keys of the form `Name.Dimension`, with letters, digits and underscores in each component. Arbitrary new keys following that format require only a configuration change; different future protocols may require code updates.
 
@@ -251,7 +255,7 @@ Verify startup logs list all configured routes and report that the map consumer 
 
 ### How game chat looks in Discord
 
-Each game line is posted under the player's name and the chat it came from, such as **Keane · Hagga Basin** or **Keane · Proximity**, with the player's own Dune icon, so Discord groups a player's lines like a normal conversation. Game chat AI answers show as **Arrakis AI · Hagga Basin** with the bot's avatar. The bot posts these through one webhook per channel named `Arrakis Chat Bridge`, which it creates the first time (it needs **Manage Webhooks**) and reuses after that. Without that permission it posts plain lines as itself instead, like ``**Keane** `Hagga Basin` text``, logs it once, and tries again after 10 minutes. `CHAT_BRIDGE_WEBHOOKS=off` always uses the plain lines. A character name containing "discord" or "clyde" (which Discord refuses for webhooks) also gets a plain line.
+Each game line is posted under the player's name and the chat it came from, such as **Keane · Hagga Basin** or **Keane · Proximity**, with the player's own Dune icon, so Discord groups a player's lines like a normal conversation. Game chat AI answers show as **Arrakis AI · Hagga Basin** with the bot's avatar. The bot posts these through one webhook per channel named `Arrakis Chat Bridge`, which it creates the first time (it needs **Manage Webhooks**) and reuses after that. Without that permission it posts plain lines as itself instead, like `` **Keane** `Hagga Basin` text ``, logs it once, and tries again after 10 minutes. `CHAT_BRIDGE_WEBHOOKS=off` always uses the plain lines. A character name containing "discord" or "clyde" (which Discord refuses for webhooks) also gets a plain line.
 
 Each player gets one of 120 icons, picked at random from the unused ones the first time they speak and stored in the `bot_chat_avatars` table (one row per Funcom ID; an icon belongs to one player only, and `last_seen_at` records when they last spoke). Once all 120 are taken, a new player gets the icon of the player who has been quiet longest, if that player has not spoken in relayed chat for 30 days; the quiet player gets a new icon when they come back. Only when all 120 owners spoke in the last 30 days do new players get one of Discord's default avatars (logged once). The pictures are served by the dashboard at `<DASHBOARD_URL>/api/assets/chat-avatars/001.png` to `120.png`, so this needs `DASHBOARD_URL`, PostgreSQL and webhooks; without them players get default avatars. Deleting a row frees that icon.
 
@@ -309,15 +313,15 @@ After restarting, the log shows `RabbitMQ chat.intercept listener ready; only ch
 
 The routes above decide which Discord channels are bridge channels and for which maps. Staff with **Manage Channels** then choose, per bridge channel, what it carries with `/server chat-relay` (replies are private):
 
-| Choice          | Option           | What it does                                                                                                    |
-| --------------- | ---------------- | --------------------------------------------------------------------------------------------------------------- |
-| Map chat        | `map-chat`       | Shows the game's map chat (and the game chat AI's map replies) in the channel.                                  |
-| Proximity chat  | `proximity-chat` | Shows proximity chat in the channel, when the proximity relay is on and the channel is one of its destinations. |
-| Discord to game | `to-game`        | Sends messages written in the channel into the game's map chat. Off makes the channel read-only for the game.   |
+| Choice | Option | What it does |
+|---|---|---|
+| Map chat | `map-chat` | Shows the game's map chat (and the game chat AI's map replies) in the channel. |
+| Proximity chat | `proximity-chat` | Shows proximity chat in the channel, when the proximity relay is on and the channel is one of its destinations. |
+| Discord to game | `to-game` | Sends messages written in the channel into the game's map chat. Off makes the channel read-only for the game. |
 
-* `/server chat-relay action:set channel:#map-chat to-game:False` keeps the channel showing game chat but stops it sending. Options left out keep their current value; a channel never changed carries everything, as before.
-* `/server chat-relay action:list` shows every bridge channel in the server and what it carries.
-* `/server chat-relay action:reset channel:#map-chat` goes back to everything the routes allow.
+- `/server chat-relay action:set channel:#map-chat to-game:False` keeps the channel showing game chat but stops it sending. Options left out keep their current value; a channel never changed carries everything, as before.
+- `/server chat-relay action:list` shows every bridge channel in the server and what it carries.
+- `/server chat-relay action:reset channel:#map-chat` goes back to everything the routes allow.
 
 A choice can only turn off what the routes carry: turning on proximity chat for a channel that is not a proximity destination is refused, and so is turning everything off (remove the channel from the routes instead). Changes apply at once, without a restart; other bot processes pick them up within five minutes. Choices are stored in the `bot_chat_relay_settings` table (created on start), so the command needs `DATABASE_URL`. Guild chat channels always relay both ways and are not covered.
 
@@ -325,8 +329,8 @@ A choice can only turn off what the routes carry: turning on proximity chat for 
 
 Staff send one message to the game chat of every bridged map at once with `/server broadcast` (#139), for example before a restart or when an event starts. It needs a configured staff role, the bridge and `DATABASE_URL`, and every reply is private.
 
-* `/server broadcast action:send message:<text>` shows the line exactly as players will see it, `[Staff] <text>`, and the maps it goes to. Nothing is sent until the same staff member presses **Send to game chat** (valid once, for 5 minutes; **Cancel** drops it). The staff role is checked again on the press. Messages are one line of up to 500 characters; mentions, channels and emoji read as names, like relayed Discord messages.
-* `/server broadcast action:history` lists the ten newest broadcasts with who sent them, when, how many maps confirmed them and the text.
+- `/server broadcast action:send message:<text>` shows the line exactly as players will see it, `[Staff] <text>`, and the maps it goes to. Nothing is sent until the same staff member presses **Send to game chat** (valid once, for 5 minutes; **Cancel** drops it). The staff role is checked again on the press. Messages are one line of up to 500 characters; mentions, channels and emoji read as names, like relayed Discord messages.
+- `/server broadcast action:history` lists the ten newest broadcasts with who sent them, when, how many maps confirmed them and the text.
 
 Every broadcast is written to the `bot_game_broadcasts` table (created on start) before the first map is sent, so a broadcast that cannot be logged is not sent at all. It is then said once by **Arrakis Control** in each map listed in `CHAT_BRIDGE_ROUTES` for this server, copied to the maps' Discord bridge channels (the bot's own game lines are not relayed back otherwise), and a card goes to `AUDIT_CHANNEL_ID`. A map whose RabbitMQ publish is not confirmed is listed in the reply and the log and is never resent, because an unconfirmed publish may still have reached the game. As with every bridge message, broker confirmation is not proof that players saw it in game. Guild chats are not included.
 
@@ -338,7 +342,7 @@ With the bridge running, storm, Deep Desert wipe and reboot warnings are also sa
 
 Players can ask the bot's chatbot a question straight from game chat. They start a **map chat** message with `Arrakis` and the question, and the answer comes back in the same map's chat a moment later:
 
-```
+```text
 Desert Walker: Arrakis when is the next storm?
 Arrakis Control: [Arrakis AI] @Desert Walker The next Coriolis storm hits in 2 hours.
 ```
@@ -362,11 +366,11 @@ GAME_CHAT_AI_MAX_LENGTH=400
 
 What to know:
 
-* It only listens on maps in `CHAT_BRIDGE_ROUTES`, and answers with the knowledge of the Discord server that map is routed to.
-* Answers go to the chat the question came from. In map chat everyone on that map sees them. Guild chat is optional, see below. Proximity and whisper chat are never answered.
-* Answers are sent by the bridge persona, the same way Discord messages reach the game, so they need no extra broker permissions. The bot never answers its own messages.
-* Game players aren't Discord members, so `CHATBOT_ACCESS` and `CHATBOT_CHANNEL_IDS` don't apply. Reminders ("remind me in 10 minutes…") only work in Discord.
-* Discord formatting is removed for the game: no bold, links, mentions or emoji, and Discord timestamps become New York times.
+- It only listens on maps in `CHAT_BRIDGE_ROUTES`, and answers with the knowledge of the Discord server that map is routed to.
+- Answers go to the chat the question came from. In map chat everyone on that map sees them. Guild chat is optional, see below. Proximity and whisper chat are never answered.
+- Answers are sent by the bridge persona, the same way Discord messages reach the game, so they need no extra broker permissions. The bot never answers its own messages.
+- Game players aren't Discord members, so `CHATBOT_ACCESS` and `CHATBOT_CHANNEL_IDS` don't apply. Reminders ("remind me in 10 minutes…") only work in Discord.
+- Discord formatting is removed for the game: no bold, links, mentions or emoji, and Discord timestamps become New York times.
 
 ### Guild chat
 
@@ -401,38 +405,38 @@ GUILD_CHAT_CATEGORY_NAME=
 
 How it works:
 
-* Every 5 minutes (on shard 0) the bot makes one channel per guild role, named like the server's other channels (`🛡️・sand-walkers`, with the `GUILD_ROLES_EMOJI` emoji; `guild-<guild name>` when that is `none`), and renames it when the guild is renamed. At most 5 channels are created and 10 changes made per pass; the rest follow on the next pass. A guild that loses its role loses its channel. A channel deleted by hand is made again.
-* The channels go in one category: yours (`GUILD_CHAT_CATEGORY_ID`) or one the bot makes, `༺・🛡️ GUILDS・༻` (`GUILD_CHAT_CATEGORY_NAME`), in the style of categories like `༺・🌵 THE SIETCH・༻`. The bot's category is hidden from `@everyone` (each channel opens itself to its guild) and starts at the bottom of the channel list: move it where you like, rename it if you want, and the bot leaves it there. It is made again only if Discord says it was deleted. Channels made before the category, outside any category, are moved into it; a channel staff moved to another category stays there.
-* Inside the category the guild channels are kept A–Z among the places they hold, so channels staff add to the category (rules, info) keep their places.
-* Each channel hides from `@everyone` and lets the guild role view, write and read history. If the role's permission entry is removed by hand, the next pass puts it back. Administrators can still see every channel, as Discord always allows them.
-* Game to Discord: the guild's chat from `chat.guild.<id>` is posted in its channel with the speaker's character name, through the same `chat.intercept` listener as the game chat AI's guild chat. That listener now runs for every guild with a channel, even with `GAME_CHAT_AI_GUILD_CHAT` off.
-* Discord to game: a message in the channel goes to that guild's chat as `[Discord] Name: text` only when the writer holds the guild role. Anyone else who can see the channel (an administrator, for example) is not relayed. Like map chat, a send is not retried; if it can't be confirmed the bot replies in the channel.
-* The bot needs **Manage Channels** and **Manage Roles**; without them the log says so and nothing is created. The broker user needs the guild chat permissions shown under [Guild chat](rabbitmq-discord.md#guild-chat).
-* To turn the feature off, set `GUILD_CHAT_CHANNELS=remove` and restart: every channel the bot made is deleted (their history goes with them), and so is the bot's category once nothing else is in it. Then set it to `off`. Setting `off` straight away leaves the channels in place, unrelayed.
+- Every 5 minutes (on shard 0) the bot makes one channel per guild role, named like the server's other channels (`🛡️・sand-walkers`, with the `GUILD_ROLES_EMOJI` emoji; `guild-<guild name>` when that is `none`), and renames it when the guild is renamed. At most 5 channels are created and 10 changes made per pass; the rest follow on the next pass. A guild that loses its role loses its channel. A channel deleted by hand is made again.
+- The channels go in one category: yours (`GUILD_CHAT_CATEGORY_ID`) or one the bot makes, `༺・🛡️ GUILDS・༻` (`GUILD_CHAT_CATEGORY_NAME`), in the style of categories like `༺・🌵 THE SIETCH・༻`. The bot's category is hidden from `@everyone` (each channel opens itself to its guild) and starts at the bottom of the channel list: move it where you like, rename it if you want, and the bot leaves it there. It is made again only if Discord says it was deleted. Channels made before the category, outside any category, are moved into it; a channel staff moved to another category stays there.
+- Inside the category the guild channels are kept A–Z among the places they hold, so channels staff add to the category (rules, info) keep their places.
+- Each channel hides from `@everyone` and lets the guild role view, write and read history. If the role's permission entry is removed by hand, the next pass puts it back. Administrators can still see every channel, as Discord always allows them.
+- Game to Discord: the guild's chat from `chat.guild.<id>` is posted in its channel with the speaker's character name, through the same `chat.intercept` listener as the game chat AI's guild chat. That listener now runs for every guild with a channel, even with `GAME_CHAT_AI_GUILD_CHAT` off.
+- Discord to game: a message in the channel goes to that guild's chat as `[Discord] Name: text` only when the writer holds the guild role. Anyone else who can see the channel (an administrator, for example) is not relayed. Like map chat, a send is not retried; if it can't be confirmed the bot replies in the channel.
+- The bot needs **Manage Channels** and **Manage Roles**; without them the log says so and nothing is created. The broker user needs the guild chat permissions shown under [Guild chat](#guild-chat).
+- To turn the feature off, set `GUILD_CHAT_CHANNELS=remove` and restart: every channel the bot made is deleted (their history goes with them), and so is the bot's category once nothing else is in it. Then set it to `off`. Setting `off` straight away leaves the channels in place, unrelayed.
 
 The bot records the channels in the table `bot_guild_chat_channels` and its category in `bot_guild_layout` (both created on start). Like guild chat answers, sending into guild chat is not live-tested yet; the same note applies. **Rollback:** an older release ignores the table; run `GUILD_CHAT_CHANNELS=remove` once first (or delete the channels in Discord), then `DROP TABLE bot_guild_chat_channels;` (and `bot_guild_layout` once guild roles are gone too).
 
 ## Troubleshooting by symptom
 
-| Symptom                                    | Check                                                                                                                                                                                                                                                |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No bridge startup logs                     | `RABBITMQ_URL` is set in the running process environment; restart after edits.                                                                                                                                                                       |
-| Connection refused or timeout              | Remote address, published AMQP listener, firewall and container health.                                                                                                                                                                              |
-| Certificate not trusted                    | Correct issuing CA/public self-signed certificate and readable bot-local PEM path.                                                                                                                                                                   |
-| `ERR_TLS_CERT_ALTNAME_INVALID`             | URL hostname or `RABBITMQ_TLS_SERVERNAME` matches the intended certificate identity.                                                                                                                                                                 |
-| Password rejected / denied by HTTP service | Raw password, URL escaping, effective cache/HTTP/internal backend order.                                                                                                                                                                             |
-| Access refused while binding/publishing    | Vhost and configure/write/read permissions for `chat.map` and `amq.gen-*`.                                                                                                                                                                           |
-| Discord messages never reach publish       | Correct channel/guild IDs, Message Content Intent and bot permissions; only new human text is relayed.                                                                                                                                               |
-| Game → Discord works, reverse fails        | Inspect the game log for sender lookup errors; verify the persona via `get_players_info` and restart the game after repair. After a server wipe, see [Persona missing after a server wipe](rabbitmq-discord.md#persona-missing-after-a-server-wipe). |
-| Broker confirms but no player sees text    | Confirm live player bindings and client logs; broker confirms do not acknowledge display.                                                                                                                                                            |
-| Only one map fails                         | Verify that exact case-sensitive map key against bindings while a player is there.                                                                                                                                                                   |
-| Duplicate messages                         | Stop duplicate bot deployments; check whether multiple separate channels intentionally share the map.                                                                                                                                                |
+| Symptom | Check |
+| --- | --- |
+| No bridge startup logs | `RABBITMQ_URL` is set in the running process environment; restart after edits. |
+| Connection refused or timeout | Remote address, published AMQP listener, firewall and container health. |
+| Certificate not trusted | Correct issuing CA/public self-signed certificate and readable bot-local PEM path. |
+| `ERR_TLS_CERT_ALTNAME_INVALID` | URL hostname or `RABBITMQ_TLS_SERVERNAME` matches the intended certificate identity. |
+| Password rejected / denied by HTTP service | Raw password, URL escaping, effective cache/HTTP/internal backend order. |
+| Access refused while binding/publishing | Vhost and configure/write/read permissions for `chat.map` and `amq.gen-*`. |
+| Discord messages never reach publish | Correct channel/guild IDs, Message Content Intent and bot permissions; only new human text is relayed. |
+| Game → Discord works, reverse fails | Inspect the game log for sender lookup errors; verify the persona via `get_players_info` and restart the game after repair. After a server wipe, see [Persona missing after a server wipe](#persona-missing-after-a-server-wipe). |
+| Broker confirms but no player sees text | Confirm live player bindings and client logs; broker confirms do not acknowledge display. |
+| Only one map fails | Verify that exact case-sensitive map key against bindings while a player is there. |
+| Duplicate messages | Stop duplicate bot deployments; check whether multiple separate channels intentionally share the map. |
 
 ### Inspect the game client log
 
 On the Windows game client, the usual path is:
 
-```
+```text
 %LOCALAPPDATA%\DuneSandbox\Saved\Logs\DuneSandbox.log
 ```
 
@@ -442,7 +446,7 @@ Select-String -Path "$env:LOCALAPPDATA\DuneSandbox\Saved\Logs\DuneSandbox.log" -
 
 The failure resolved during setup was:
 
-```
+```text
 Received RMQ Message (Type: text_chat)
 GetPlayerInfos - Couldn't get some of the playerinfos
 StoreMessageInternal | Failed getting sender info!

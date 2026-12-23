@@ -1,12 +1,12 @@
 # Leaderboards, bank and market
 
-`/leaderboard friends` ranks only the players you follow with `/friends`, by the same Solari total, and only you see the answer.
-
-`/leaderboard rival player:<name>` compares your linked character with another player on Solaris, playtime and PvP kills: both ranks and who is ahead. Only you see the answer.
-
 ## Leaderboard command
 
 `/leaderboard solaris` shows the wealthiest Dune players. A player's total is their banked Solari Credit (`GET /api/players/{playerId}/currency`, the row labelled "Solari Credit"), plus the Solaris coins they carry (`GET /api/players/{playerId}/solaris-coin`), plus the Solaris coins stored at the bases they own (`GET /api/players/{playerId}/bases?access=owner`, then `GET /api/bases/{baseId}/inventory`; co-owned bases count only for their owner); each row shows the total and the split. A player whose bases cannot be read is counted as unavailable rather than shown short. The bot pages the Dune Console player directory (`GET /api/players`, up to 2,000 players; each row's id is `actor_id`) and reads both balances per player with bounded concurrency, since the Console has no bulk balance endpoint. A directory whose rows carry no usable id is reported as an error instead of an empty ranking.
+
+`/leaderboard friends` ranks only the players you follow with `/friends`, by the same Solari total, and only you see the answer.
+
+`/leaderboard rival player:<name>` compares your linked character with another player on Solaris, playtime and PvP kills: both ranks and who is ahead. Only you see the answer.
 
 `/leaderboard playtime` ranks every character in the player directory by total time played (`total_playtime_seconds`, the same value `/profile` shows), cached for five minutes.
 
@@ -21,8 +21,6 @@
 With `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` set, `/leaderboard solaris`, `dungeons`, `pvp` and `playtime` (and their live posts) also show the dashboard's weekly race above the all-time board: the top three this week (most Solaris earned, most dungeon runs cleared, most PvP kills, or most time played), the prize for each place, and last week's winners with their prize and whether it was paid. The dashboard runs the races and pays the prizes (`SOLARIS_WEEKLY_PRIZES`, `DUNGEON_WEEKLY_PRIZES` in the game once the winner logs out; `PVP_WEEKLY_PRIZES`, `PLAYTIME_WEEKLY_PRIZES` into the winner's player bank, collected on the dashboard's PvP or Playtime page, so their status reads "in their bank" or "not collected yet"); the bot reads `GET /api/v1/bot/weekly-leaderboards`, cached for a minute. Without the dashboard the weekly section is simply left out.
 
 `/leaderboard pvp` and the live PvP post also show the dashboard's guild wars scoreboard under the weekly race: the top five guilds this week by the PvP kills their members got (each member's kills and deaths count for the guild they are in at the time), with deaths, K/D and top fighter, the three biggest rivalries between guilds, and last week's top guilds. The dashboard keeps the scoreboard; the bot only shows it.
-
-With `GUILD_WARS_REPORT_CHANNEL_ID` set (dashboard 3.0.2), the bot posts last week's guild war result in that channel on Monday from 9:00 AM New York time (#119): the top three guilds with their kills and deaths, and up to three rivalries. A week without a winner has no post.
 
 Solari balances are kept as decimal strings and sorted without precision loss. Both boards are shown ten per page with First, Previous, Next, and Last buttons. The optional one-based `page` argument sets the initial page. The ranking is cached process-locally for five minutes (simultaneous requests share one crawl), players whose balance cannot be read are counted as unavailable rather than ranked, and controls are bound to the requesting member and expire after 15 minutes. The output is public, and live Console behavior should be confirmed on a real server.
 
@@ -149,6 +147,8 @@ The dashboard does all the work (`POST /api/v1/bot/bounties`): it reads kills fr
 ### Bounty claimed posts
 
 With `MARKET_REPORT_CHANNEL_ID` set (dashboard 3.0.1), the bot posts a daily market report in that channel from 8:00 AM New York time (#124): up to five items whose lowest asking price rose the most and five that fell the most over the last 24 hours, among the most listed items. A day with nothing to report has no post.
+
+With `GUILD_WARS_REPORT_CHANNEL_ID` set (dashboard 3.0.2), the bot posts last week's guild war result in that channel on Monday from 9:00 AM New York time (#119): the top three guilds with their kills and deaths, and up to three rivalries. A week without a winner has no post.
 
 With `BOUNTY_CLAIMS_CHANNEL_ID` set, the bot posts every collected bounty in that channel (#73): who collected it, on whom and the reward, such as "**Paul** collected the **25,000 Solaris** bounty on **Feyd**.", with a link to the dashboard's bounty board. It uses character names only, as the public board does, and never names the poster or pings anyone. Empty or `off` turns the posts off; the channel can also be set on the dashboard's Discord bot page. The bot reads `GET /api/v1/bot/bounty-claims` (dashboard 2.1.1) once a minute on shard 0 and posts each bounty once, recorded in `bot_dashboard_notices` (so it needs `DATABASE_URL`). When the posts are first turned on, bounties collected in the previous 24 hours are posted too.
 

@@ -1,4 +1,4 @@
-# Console connection
+# Console connection problems
 
 Background: [Dune Console](../../getting-started/configuration/dune-console.md), [RedBlink integration](../../getting-started/integrations/redblink-dune-docker.md).
 
@@ -44,4 +44,5 @@ curl -sS -H "Authorization: Bearer $DUNE_API_KEY" "$DUNE_API_URL/api/integration
 
 ## Logs
 
-Dashboard log lines: `Provider network failure`, `Console API request failed` (with route and attempt, without credentials). On the game host: `dune status`, `dune ps`, and the Console's Logs panel.
+Dashboard log lines: `Provider network failure`, `Console API request failed` (with route and attempt, without credentials). On the game host:
+`dune status`, `dune ps`, and the Console's Logs panel.

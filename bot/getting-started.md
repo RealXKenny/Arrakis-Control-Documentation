@@ -82,7 +82,7 @@ Most features switch on when you give them a channel or a role. A few to start w
 | Live leaderboards               | `LEADERBOARD_*_CHANNEL_ID`                                                                |
 | Game chat bridge                | The RabbitMQ settings, see [RabbitMQ ↔ Discord](setup-and-operations/rabbitmq-discord.md) |
 
-The [feature reference](features/features/) lists the settings of every feature, and once the dashboard is connected its **Admin → Discord bot → Settings** tab changes channels and roles without editing the environment.
+The [feature reference](features/features) lists the settings of every feature, and once the dashboard is connected its **Admin → Discord bot → Settings** tab changes channels and roles without editing the environment.
 
 ## Next steps
 

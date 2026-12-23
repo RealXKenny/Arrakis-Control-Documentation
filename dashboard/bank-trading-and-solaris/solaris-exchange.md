@@ -1,14 +1,14 @@
-# The Solaris Exchange (casino)
+# The Solaris Exchange
 
 Dune-themed casino for Arrakis Control. Every wager is **real in-game Solaris**: there are no demo or play-money credits. The Solaris Exchange is **closed by default**: the server refuses every deposit, withdrawal and wager unless `CASINO_SOLARIS_ENABLED=true`. See the [progress file](../development/project-history/solaris-casino-progress.md) for status and what remains.
 
 ## Money model
 
-* One currency, `solaris`, per member and game server. Solaris reaches the casino wallet only by a deposit the Console has confirmed, and leaves it only by a confirmed withdrawal; in between it is spent and won at the tables. There is no operation that creates balance from nothing.
-* Storage is Redis only. Each account is a set of keys sharing a `{casino:<owner>:<server>}` hash tag, and every ledger change is one Lua script, so it is atomic on standalone Redis and single-slot on Cluster.
-* Amounts are exact integers (decimal strings on the wire). A wallet bucket is capped at 9,000,000,000,000,000 so Redis Lua doubles stay exact. A single transfer is capped at the Console's documented 1,000,000,000,000.
-* The ledger is append-only, idempotent by key, and funds move through holds (reserve, release, settle).
-* Table ceilings protect the house and the member: `CASINO_MAX_WAGER` (default 10,000) caps any single wager, and `CASINO_MAX_PAYOUT` (default 1,000,000) caps what one round can pay. A round that would pay more is paid the ceiling and says so in its result (`payoutCapped`); only the far tail of Mines and Crash can reach it.
+- One currency, `solaris`, per member and game server. Solaris reaches the casino wallet only by a deposit the Console has confirmed, and leaves it only by a confirmed withdrawal; in between it is spent and won at the tables. There is no operation that creates balance from nothing.
+- Storage is Redis only. Each account is a set of keys sharing a `{casino:<owner>:<server>}` hash tag, and every ledger change is one Lua script, so it is atomic on standalone Redis and single-slot on Cluster.
+- Amounts are exact integers (decimal strings on the wire). A wallet bucket is capped at 9,000,000,000,000,000 so Redis Lua doubles stay exact. A single transfer is capped at the Console's documented 1,000,000,000,000.
+- The ledger is append-only, idempotent by key, and funds move through holds (reserve, release, settle).
+- Table ceilings protect the house and the member: `CASINO_MAX_WAGER` (default 10,000) caps any single wager, and `CASINO_MAX_PAYOUT` (default 1,000,000) caps what one round can pay. A round that would pay more is paid the ceiling and says so in its result (`payoutCapped`); only the far tail of Mines and Crash can reach it.
 
 ## Solaris transfers
 
@@ -16,11 +16,11 @@ Deposits move Solaris from the member's game character to the casino wallet; wit
 
 ### What the Console does (verified from real replies)
 
-* `GET /api/players/{id}/currency` returns `{ capabilities, rows: [{ currency_id: 0, balance: "12533085", label: "Solari Credit" }, { currency_id: 1, ... }] }`. Solaris is currency 0 and balances are strings. The dashboard reads currency 0 only and refuses any other shape.
-* `POST /api/players/{id}/add-currency` with `{ currencyId: 0, amount, confirmation: "ADD CURRENCY" }` replies `{ supported, backupCreated, result: { ok, player: { onlineStatus }, currencyId, amount, balance: { balance }, message } }`.
-* The change is **written to the database and loaded when the player next joins**. If the player is online, their live session could overwrite it, destroying or duplicating Solaris. So the character must be **offline**:
-  * a transfer is refused unless a fresh check says the character is `Offline` (anything unclear counts as online);
-* Still not known: transaction IDs, idempotency keys, a way to query a past adjustment, and the exact error codes. The reply's after-balance lets a transfer be verified without them, but the client treats every unclear outcome as uncertain.
+- `GET /api/players/{id}/currency` returns `{ capabilities, rows: [{ currency_id: 0, balance: "12533085", label: "Solari Credit" }, { currency_id: 1, ... }] }`. Solaris is currency 0 and balances are strings. The dashboard reads currency 0 only and refuses any other shape.
+- `POST /api/players/{id}/add-currency` with `{ currencyId: 0, amount, confirmation: "ADD CURRENCY" }` replies `{ supported, backupCreated, result: { ok, player: { onlineStatus }, currencyId, amount, balance: { balance }, message } }`.
+- The change is **written to the database and loaded when the player next joins**. If the player is online, their live session could overwrite it, destroying or duplicating Solaris. So the character must be **offline**:
+  - a transfer is refused unless a fresh check says the character is `Offline` (anything unclear counts as online);
+- Still not known: transaction IDs, idempotency keys, a way to query a past adjustment, and the exact error codes. The reply's after-balance lets a transfer be verified without them, but the client treats every unclear outcome as uncertain.
 
 ### States
 
@@ -42,22 +42,30 @@ Rules:
 
 ### Resolving stuck transfers
 
-Administrators (see [administrators](../staff-tools/administrators.md)) open **/admin/transfers** to see every unfinished transfer with its member, player, amount, direction, state and age. A transfer in `needs_reconciliation` can be resolved after checking the player's Solaris in the Console:
+Administrators (see [administrators](../staff-tools/administrators.md)) open **/admin/transfers** to see every
+unfinished transfer with its member, player, amount, direction, state and age. A transfer in `needs_reconciliation`
+can be resolved after checking the player's Solaris in the Console:
 
-* **Mark completed**: the game side did happen. The wallet step finishes (a deposit is credited; a withdrawal's reservation is spent). The member sees "Done".
-* **Mark failed**: the game balance never changed. A withdrawal's reservation returns to the wallet. The member sees that an administrator confirmed nothing moved.
+- **Mark completed**: the game side did happen. The wallet step finishes (a deposit is credited; a withdrawal's
+  reservation is spent). The member sees "Done".
+- **Mark failed**: the game balance never changed. A withdrawal's reservation returns to the wallet. The member sees
+  that an administrator confirmed nothing moved.
 
-A reason is required, the action needs an administrator [step-up](../staff-tools/administrators.md#step-up-before-changing-anything), nothing is ever sent to the Console, and the change is compare-and-set from the state the administrator reviewed, with a per-transfer lock so two administrators cannot settle it twice. The resolution is audited as `casino.<kind>.resolved` with the administrator, transfer, amount and outcome; the stored transfer keeps `resolvedBy` and the reason.
+A reason is required, the action needs an administrator [step-up](../staff-tools/administrators.md#step-up-before-changing-anything),
+nothing is ever sent to the Console, and the change is compare-and-set from the state the administrator reviewed, with
+a per-transfer lock so two administrators cannot settle it twice. The resolution is audited as
+`casino.<kind>.resolved` with the administrator, transfer, amount and outcome; the stored transfer keeps `resolvedBy`
+and the reason.
 
 ## Provably fair randomness
 
 Each account has a server seed (secret), a client seed (the player may change it), and a nonce that counts rounds. Before any round uses a server seed, its commitment `SHA256(serverSeed)` is stored and shown to the player.
 
-* Random stream: `block(i) = HMAC_SHA256(key = serverSeed hex string, message = "<clientSeed>:<nonce>:<i>")`, concatenated for i = 0, 1, 2, and so on.
-* Integers `int(n)`: read 4 bytes big-endian and discard any draw at or above `2^32 - (2^32 mod n)` (rejection sampling), then take it modulo `n`. This is exactly uniform; there is no modulo bias.
-* Floats: 6 bytes as a 48-bit integer divided by `2^48`.
-* Shuffles: Fisher-Yates from the end, `for i = n-1 down to 1: swap a[i] with a[int(i + 1)]`.
-* Payouts use integer basis points, `floor(wager * bps / 10000)`, so fractions round in the house's favour.
+- Random stream: `block(i) = HMAC_SHA256(key = serverSeed hex string, message = "<clientSeed>:<nonce>:<i>")`, concatenated for i = 0, 1, 2, and so on.
+- Integers `int(n)`: read 4 bytes big-endian and discard any draw at or above `2^32 - (2^32 mod n)` (rejection sampling), then take it modulo `n`. This is exactly uniform; there is no modulo bias.
+- Floats: 6 bytes as a 48-bit integer divided by `2^48`.
+- Shuffles: Fisher-Yates from the end, `for i = n-1 down to 1: swap a[i] with a[int(i + 1)]`.
+- Payouts use integer basis points, `floor(wager * bps / 10000)`, so fractions round in the house's favour.
 
 A seed is revealed only when it is rotated. Rotation is refused while any round is open, so a seed that protects hidden state (a Mines board, a Blackjack shoe, a Crash point) can never be revealed mid-round. After rotation anyone can check that the revealed seed matches the commitment and replay `start` plus the recorded actions to reproduce the settlement. Games are labelled "provably fair" only when that replay is implemented and tested for them.
 
@@ -79,15 +87,15 @@ Pick a House symbol (scarab or crescent), then wager 10 to 100,000. A fair coin 
 
 Wager 10 to 50,000.
 
-* 6 decks, freshly shuffled for every round from the committed seed.
-* Deal order: player, dealer up card, player, dealer hole card. The dealer checks for blackjack when showing an ace or ten-value card.
-* The dealer stands on all 17s, including soft 17.
-* Blackjack pays 3:2 rounded down. Both blackjack is a push. A 21 made any other way, including after a split, pays 1:1.
-* Double down on any first two cards, also after a split (not split aces): one card, then the hand stands.
-* Split two cards of the same rank once (no re-split). Split aces get one card each and stand.
-* No insurance and no surrender.
-* The shoe and the dealer's hole card are never sent to the browser while the round is open. The full action list is stored with the round, so after the seed is retired anyone can replay it.
-* A double down or split reserves an extra wager first. If that reservation is interrupted, the round recovers it; a round abandoned for 24 hours is refunded.
+- 6 decks, freshly shuffled for every round from the committed seed.
+- Deal order: player, dealer up card, player, dealer hole card. The dealer checks for blackjack when showing an ace or ten-value card.
+- The dealer stands on all 17s, including soft 17.
+- Blackjack pays 3:2 rounded down. Both blackjack is a push. A 21 made any other way, including after a split, pays 1:1.
+- Double down on any first two cards, also after a split (not split aces): one card, then the hand stands.
+- Split two cards of the same rank once (no re-split). Split aces get one card each and stand.
+- No insurance and no surrender.
+- The shoe and the dealer's hole card are never sent to the browser while the round is open. The full action list is stored with the round, so after the seed is retired anyone can replay it.
+- A double down or split reserves an extra wager first. If that reservation is interrupted, the round recovers it; a round abandoned for 24 hours is refunded.
 
 ### The Spice Wheel (European Roulette)
 
@@ -128,17 +136,23 @@ Timing is entirely server-side. The multiplier is computed from the server clock
 
 A small share of every settled round goes into a weekly jackpot that one player wins.
 
-* **Share.** `CASINO_JACKPOT_SHARE_BPS` sets the share in basis points of the round's opening wager (100 = 1%, at most 1,000 = 10%), rounded down to whole Solaris. It comes out of what the house keeps: a player's odds, wagers and payouts at the tables do not change. The default `0` switches the jackpot off, and the casino page then shows nothing about it. Extra stakes added during a round (a blackjack double or split) do not add to the share.
-* **Tickets.** Every settled round earns its player one ticket in the week it settled in. Weeks are the same weeks starting Monday at 12:00 AM New York time as the weekly races, so a week ends on Sunday evening in the Americas. Voided (refunded) rounds earn nothing.
-* **Draw.** The leased `casino-jackpot` worker (every five minutes) draws each week that has ended and has tickets: one ticket number is picked with `crypto.randomInt` and the winner is found by walking the entrants ordered by account id. The draw is stored once (`SET NX`), so it never happens twice. A week nobody played has no pot and no draw.
-* **Payout.** The whole pot is credited to the winner's player bank as the idempotent vault step `jackpot:<week>` (economy flow `casino-jackpot`). While the bank is closed (`BANK_ENABLED` off) or the winner's vault cannot hold it, the pot waits and the worker tries again on every tick; that refusal is audited once. Any other vault failure is retried with the same step key, so the pot lands exactly once. Nothing is sent to the game.
-* **Audit log.** `casino.jackpot_drawn` (week, pot, total tickets, the winning ticket number, the winner's ticket count and the number of entrants, actor = winner), `casino.jackpot_paid`, `casino.jackpot_payout_waiting` and, if a contribution could not be stored, `casino.jackpot_contribution_failed`.
-* **Casino page.** A Weekly community jackpot card shows this week's pot, your tickets, all tickets, the share and when the draw happens, plus how last week's draw went for you. It never names another player; only the winner learns they won.
-* **Records.** `arrakis:casino-jackpot:v1:week:<week>` (hash: `pot`, `tickets`, `t:<account>`; one Lua script per round; ten weeks) and `arrakis:casino-jackpot:v1:draw:<week>` (JSON; 26 weeks). A contribution is made once, right after the round's version-checked step to settled; if Redis fails at that moment the round still settles and only that round's share and ticket are lost.
+- **Share.** `CASINO_JACKPOT_SHARE_BPS` sets the share in basis points of the round's opening wager (100 = 1%, at most 1,000 = 10%), rounded down to whole Solaris. It comes out of what the house keeps: a player's odds, wagers and payouts at the tables do not change. The default `0` switches the jackpot off, and the casino page then shows nothing about it. Extra stakes added during a round (a blackjack double or split) do not add to the share.
+- **Tickets.** Every settled round earns its player one ticket in the week it settled in. Weeks are the same weeks starting Monday at 12:00 AM New York time as the weekly races, so a week ends on Sunday evening in the Americas. Voided (refunded) rounds earn nothing.
+- **Draw.** The leased `casino-jackpot` worker (every five minutes) draws each week that has ended and has tickets: one ticket number is picked with `crypto.randomInt` and the winner is found by walking the entrants ordered by account id. The draw is stored once (`SET NX`), so it never happens twice. A week nobody played has no pot and no draw.
+- **Payout.** The whole pot is credited to the winner's player bank as the idempotent vault step `jackpot:<week>` (economy flow `casino-jackpot`). While the bank is closed (`BANK_ENABLED` off) or the winner's vault cannot hold it, the pot waits and the worker tries again on every tick; that refusal is audited once. Any other vault failure is retried with the same step key, so the pot lands exactly once. Nothing is sent to the game.
+- **Audit log.** `casino.jackpot_drawn` (week, pot, total tickets, the winning ticket number, the winner's ticket count and the number of entrants, actor = winner), `casino.jackpot_paid`, `casino.jackpot_payout_waiting` and, if a contribution could not be stored, `casino.jackpot_contribution_failed`.
+- **Casino page.** A Weekly community jackpot card shows this week's pot, your tickets, all tickets, the share and when the draw happens, plus how last week's draw went for you. It never names another player; only the winner learns they won.
+- **Records.** `arrakis:casino-jackpot:v1:week:<week>` (hash: `pot`, `tickets`, `t:<account>`; one Lua script per round; ten weeks) and `arrakis:casino-jackpot:v1:draw:<week>` (JSON; 26 weeks). A contribution is made once, right after the round's version-checked step to settled; if Redis fails at that moment the round still settles and only that round's share and ticket are lost.
 
 ## Live updates
 
-Open casino tabs stay current without refreshing. A wager, payout, transfer or top-up publishes a bare "changed" signal on a per-member Redis channel (named by a SHA-256 of the member, never their ID), and every open `GET /api/v2/casino/events` stream of that member (server-sent events) forwards it; each tab then re-reads its own wallet with its own session. No balances, rounds or transfers travel over the stream, so nothing about another member can reach it. Tabs of the same browser also ping each other directly. A member may hold six streams at once; each ends after 30 minutes and the browser reconnects (re-checking the session). If the stream is unavailable, tabs fall back to refreshing when they regain focus.
+Open casino tabs stay current without refreshing. A wager, payout, transfer or top-up publishes a bare "changed"
+signal on a per-member Redis channel (named by a SHA-256 of the member, never their ID), and every open
+`GET /api/v2/casino/events` stream of that member (server-sent events) forwards it; each tab then re-reads its own
+wallet with its own session. No balances, rounds or transfers travel over the stream, so nothing about another member
+can reach it. Tabs of the same browser also ping each other directly. A member may hold six streams at once; each
+ends after 30 minutes and the browser reconnects (re-checking the session). If the stream is unavailable, tabs fall
+back to refreshing when they regain focus.
 
 ## Pages and API
 
@@ -159,15 +173,15 @@ The owner is always the signed-in member. Request bodies may not name an owner, 
 
 ## Responsible play
 
-* Real Solaris is at stake and every table says so. Odds, house edges and rules are published for every table.
-* A voluntary break (1 hour, 24 hours, 7 days or 30 days) blocks new rounds and sitting down at the poker Activity, but never withdrawals. It can be extended but never shortened.
-* A daily stake limit (#125, **Wallet → Daily limit**): the most Solaris a member may put at stake per day (resets at 12:00 AM New York time). Every wager reserve counts, so the opening wager and every double or split; winnings do not raise it, and a refunded round still counts. Setting a first limit or lowering it applies at once; raising or removing it waits 24 hours and then applies on its own (a later lowering cancels the wait). A wager or double that would pass the limit is refused (`403 DAILY_LIMIT`) before anything is reserved, and a member who has reached it cannot sit down at poker either (poker chips are not Solaris, so poker does not use up the limit).
-  * Storage (`features/casino/server/play-limits.ts`): `dailyLimit`, `pendingLimit`, `pendingAt` in the existing `casinoRoundKeys.limits` hash (no expiry), and `casinoRoundKeys.stakes(owner, server, day)` with `used` plus one `k:<ledger key>` field per counted stake (expires after two days). Each check-and-count is one Lua script under the member's `{casino:…}` tag, so two tables cannot both fit under the limit and a retried reserve counts once. A reserve that fails for lack of funds gives its count back.
-  * The engine calls the optional `EngineDeps.stakeLimit` port before reserving (`startRound` before the round record exists, `actOnRound` before marking a pending double). If the limit cannot be read, play is refused (`503 LIMITS_UNAVAILABLE`), never treated as unlimited. Changes are audited as `casino.limit.set`.
-* An optional 30-minute reminder is stored only in the member's browser and is off by default.
-* Results are announced to assistive technology and animations are disabled under `prefers-reduced-motion`. There are no near-miss effects, streak bonuses or fake activity.
-* Unfinished rounds resume after a reload; one left for 24 hours is played out by the game's own rule (Blackjack stands, Mines banks), or refunded if the player had learned nothing.
-* Wager and payout ceilings (`CASINO_MAX_WAGER`, `CASINO_MAX_PAYOUT`) and a cap of 5 unfinished rounds limit exposure.
+- Real Solaris is at stake and every table says so. Odds, house edges and rules are published for every table.
+- A voluntary break (1 hour, 24 hours, 7 days or 30 days) blocks new rounds and sitting down at the poker Activity, but never withdrawals. It can be extended but never shortened.
+- A daily stake limit (#125, **Wallet → Daily limit**): the most Solaris a member may put at stake per day (resets at 12:00 AM New York time). Every wager reserve counts, so the opening wager and every double or split; winnings do not raise it, and a refunded round still counts. Setting a first limit or lowering it applies at once; raising or removing it waits 24 hours and then applies on its own (a later lowering cancels the wait). A wager or double that would pass the limit is refused (`403 DAILY_LIMIT`) before anything is reserved, and a member who has reached it cannot sit down at poker either (poker chips are not Solaris, so poker does not use up the limit).
+  - Storage (`features/casino/server/play-limits.ts`): `dailyLimit`, `pendingLimit`, `pendingAt` in the existing `casinoRoundKeys.limits` hash (no expiry), and `casinoRoundKeys.stakes(owner, server, day)` with `used` plus one `k:<ledger key>` field per counted stake (expires after two days). Each check-and-count is one Lua script under the member's `{casino:…}` tag, so two tables cannot both fit under the limit and a retried reserve counts once. A reserve that fails for lack of funds gives its count back.
+  - The engine calls the optional `EngineDeps.stakeLimit` port before reserving (`startRound` before the round record exists, `actOnRound` before marking a pending double). If the limit cannot be read, play is refused (`503 LIMITS_UNAVAILABLE`), never treated as unlimited. Changes are audited as `casino.limit.set`.
+- An optional 30-minute reminder is stored only in the member's browser and is off by default.
+- Results are announced to assistive technology and animations are disabled under `prefers-reduced-motion`. There are no near-miss effects, streak bonuses or fake activity.
+- Unfinished rounds resume after a reload; one left for 24 hours is played out by the game's own rule (Blackjack stands, Mines banks), or refunded if the player had learned nothing.
+- Wager and payout ceilings (`CASINO_MAX_WAGER`, `CASINO_MAX_PAYOUT`) and a cap of 5 unfinished rounds limit exposure.
 
 ## Security review
 
@@ -188,11 +202,11 @@ The owner is always the signed-in member. Request bodies may not name an owner, 
 
 ### Residual risks and what is not verified
 
-* The Redis scripts were checked against an independent model of the ledger rules in an emulator (24,000 random operations, all error paths, no differences), and the browser tests run an in-memory emulation of them. The real Redis integration suite now exercises wallets, transfer intents and orchestration, seeds and rounds, including concurrency, uncertain outcomes, explicit reconciliation and recovery after reconnecting. Standalone CI has passed; check the current source-specific standalone and six-node Cluster run evidence linked from [draft PR #8](https://github.com/RealXKenny/Arrakis-Control-Dashboard/pull/8). A fixture Console port is used throughout; deployed Redis authentication/TLS and real Console transfers still require staging verification.
-* The transfer flow was run against a fake Console that mimics the replies the operator supplied. It has not been run against the real Console. Test a small deposit and withdrawal on a non-production server first.
-* A player who logs in between the offline check and the Console write is caught by the Console reply (`onlineStatus` must be `Offline`) and parked, but that depends on the real Console reporting status honestly.
-* Crash relies on the application server clock. With several instances their clocks should be NTP-synchronised.
-* The open-round cap is checked before the round starts, so a burst of simultaneous starts can briefly exceed it.
+- The Redis scripts were checked against an independent model of the ledger rules in an emulator (24,000 random operations, all error paths, no differences), and the browser tests run an in-memory emulation of them. The real Redis integration suite now exercises wallets, transfer intents and orchestration, seeds and rounds, including concurrency, uncertain outcomes, explicit reconciliation and recovery after reconnecting. Standalone CI has passed; check the current source-specific standalone and six-node Cluster run evidence linked from [draft PR #8](https://github.com/RealXKenny/Arrakis-Control-Dashboard/pull/8). A fixture Console port is used throughout; deployed Redis authentication/TLS and real Console transfers still require staging verification.
+- The transfer flow was run against a fake Console that mimics the replies the operator supplied. It has not been run against the real Console. Test a small deposit and withdrawal on a non-production server first.
+- A player who logs in between the offline check and the Console write is caught by the Console reply (`onlineStatus` must be `Offline`) and parked, but that depends on the real Console reporting status honestly.
+- Crash relies on the application server clock. With several instances their clocks should be NTP-synchronised.
+- The open-round cap is checked before the round starts, so a burst of simultaneous starts can briefly exceed it.
 
 ### Before enabling real Solaris play
 

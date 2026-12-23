@@ -1,15 +1,14 @@
 # Privacy center
-
 [Personal data controls (N099)](personal-data.md) export all private drafts and retained publication snapshots, or erase that content while atomically invalidating the old member link. Existing per-card unpublishing and revoke-all controls below preserve drafts; content erasure is a separate explicit action.
 
 Open **More → Privacy center** (`/privacy`). Every account starts with four private cards: profile, location, crafting and supply. Solo members do not need a game guild or linked character. Nothing is published until the owner reviews a card and explicitly confirms publication.
 
 ## What is shared
 
-* **Profile:** a chosen display name and introduction.
-* **Location:** a manually entered map, location description and optional note. No live position is collected.
-* **Crafting:** up to ten unique specialties, details and optional contact instructions.
-* **Supply:** up to eight unique item offers, optional exact whole-number quantities, units, details and contact instructions. Quantities stay decimal strings, including values above JavaScript's safe integer limit.
+- **Profile:** a chosen display name and introduction.
+- **Location:** a manually entered map, location description and optional note. No live position is collected.
+- **Crafting:** up to ten unique specialties, details and optional contact instructions.
+- **Supply:** up to eight unique item offers, optional exact whole-number quantities, units, details and contact instructions. Quantities stay decimal strings, including values above JavaScript's safe integer limit.
 
 These cards contain only text the owner enters. They never fetch account email, Discord identity, linked-character details, inventory, crafting unlocks or coordinates. They are self-reported coordination notes, not verified identity, ownership, stock levels or achievement evidence. Content renders as plain React text without executable HTML, Markdown or automatic external links.
 
@@ -67,9 +66,9 @@ Browser coverage exercises all four categories, draft/publication separation, au
 
 ### Validation evidence (15 November 2026)
 
-* Local unit/API/architecture suite: 1,671 passed, with 32 existing Windows platform cases skipped. Formatting, typecheck, lint, documentation/AI checks, production build and both runtime/chat-startup smoke suites passed.
-* All four focused privacy browser workflows passed, including responsive WCAG AA checks. The initial failure exposed incorrect key indexing in the disposable Redis fixture; the fixture was corrected without weakening assertions.
-* [Standalone Redis CI](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43753821071/job/132933427840): 187 passed, four Cluster-only cases skipped. All six privacy cases passed against real Redis.
-* [Six-node Redis Cluster](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43753816358): all 191 tests passed, including all six privacy cases and existing topology/failover tests.
+- Local unit/API/architecture suite: 1,671 passed, with 32 existing Windows platform cases skipped. Formatting, typecheck, lint, documentation/AI checks, production build and both runtime/chat-startup smoke suites passed.
+- All four focused privacy browser workflows passed, including responsive WCAG AA checks. The initial failure exposed incorrect key indexing in the disposable Redis fixture; the fixture was corrected without weakening assertions.
+- [Standalone Redis CI](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43753821071/job/132933427840): 187 passed, four Cluster-only cases skipped. All six privacy cases passed against real Redis.
+- [Six-node Redis Cluster](https://github.com/RealXKenny/Arrakis-Control-Dashboard/actions/runs/43753816358): all 191 tests passed, including all six privacy cases and existing topology/failover tests.
 
 Visually reviewed screenshots from the running application with disposable member data: [desktop publication review](../assets/screenshots/privacy-center-desktop.png) and [mobile publication review](../assets/screenshots/privacy-center-mobile.png). Final browser regression and final-head CI results are recorded in PR #11's checks/comments. No production account or game records were changed.

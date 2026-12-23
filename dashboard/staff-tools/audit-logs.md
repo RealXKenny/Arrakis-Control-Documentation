@@ -33,17 +33,23 @@ Retention and caps: [logging](../getting-started/configuration/logging.md#audit-
 | `security.origin_rejected`       | denied           | A mutation had a missing or foreign `Origin`                                                                               |
 | `security.control_failure`       | failure          | The rate limiter's Redis was unavailable (fail-closed), at most once a minute                                              |
 
-Fields: `id`, `at`, `event`, `outcome` (`success`, `failure`, `denied`), optional `actor` (numeric Discord ID), `ip` (IPv4 or IPv6 `/64`), and flat `data`. Secret-looking keys, nested objects and request bodies never enter the trail; strings are capped at 200 characters. Passwords and emails are never logged.
+Fields: `id`, `at`, `event`, `outcome` (`success`, `failure`, `denied`), optional `actor` (numeric Discord ID), `ip` (IPv4 or IPv6
+`/64`), and flat `data`. Secret-looking keys, nested objects and request bodies never enter the trail; strings are capped at 200
+characters. Passwords and emails are never logged.
 
 ## Reading it
 
-Operators: filter the readable stdout entries, or ship them to your log platform. Longer entries include indented detail rows; retain those rows when shipping. Existing parsers for the former `AUDIT {json}` format must be updated. Redis and the
+Operators: filter the readable stdout entries, or ship them to your log platform. Longer entries include indented detail
+rows; retain those rows when shipping. Existing parsers for the former `AUDIT {json}` format must be updated. Redis and the
 
 ```bash
 journalctl -u arrakis-dashboard | grep -A 5 'AUDIT'
 ```
 
-Staff: `/admin/audit` filters by action, person, outcome and UTC date range and exports the filtered list as CSV (administrators and owners) or JSON (owners). `GET /api/v2/staff/audit` and `GET /api/v2/staff/audit-export` take the same parameters: `q`, `actor`, `outcome`, `from`, `to` (`YYYY-MM-DD`, UTC, inclusive), `limit` (1–500) and, for the export, `format=csv`. Invalid values answer `400 INVALID_AUDIT_QUERY`. See [staff tools](staff.md).
+Staff: `/admin/audit` filters by action, person, outcome and UTC date range and exports the filtered list as CSV
+(administrators and owners) or JSON (owners). `GET /api/v2/staff/audit` and `GET /api/v2/staff/audit-export` take the
+same parameters: `q`, `actor`, `outcome`, `from`, `to` (`YYYY-MM-DD`, UTC, inclusive), `limit` (1–500) and, for the
+export, `format=csv`. Invalid values answer `400 INVALID_AUDIT_QUERY`. See [staff tools](staff.md).
 
 ## Limitations
 

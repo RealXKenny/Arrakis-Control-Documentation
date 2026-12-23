@@ -8,13 +8,13 @@ See the [complete RabbitMQ ↔ Discord setup guide](../../setup-and-operations/r
 
 Set `STORM_CHANNEL_ID` in `.env` to enable one persistent Coriolis storm panel with a modern banner, the current stage, every stage's time, and live Discord countdowns. Every minute, the bot reads `coriolisNextCycleAt` from `GET /api/map/markers`: that is the cycle boundary, when the Deep Desert is wiped and re-rolled. The stages are worked back from it with the game's own default lengths (`SandStormConfig` in UserGame.ini):
 
-| Stage          | Starts                       | What happens                                                                                                              |
-| -------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Warning        | 16 h 1 min before the wipe   | Communinet alert and strong winds; last chance to evacuate (6 hours)                                                      |
-| Build-up       | 10 h 1 min before the wipe   | The storm forms and the map starts to reshape (about 9 hours)                                                             |
-| Peak           | 1 h 1 min before the wipe    | The storm sweeps the Deep Desert                                                                                          |
-| Wipe and reset | The cycle boundary           | Deep Desert structures, vehicles, containers and loot are wiped; spice fields, resource nodes and points of interest move |
-| Post-storm     | Up to 6 hours after the wipe | The panel says the Deep Desert is fresh, then counts down to the next storm                                               |
+| Stage | Starts | What happens |
+|---|---|---|
+| Warning | 16 h 1 min before the wipe | Communinet alert and strong winds; last chance to evacuate (6 hours) |
+| Build-up | 10 h 1 min before the wipe | The storm forms and the map starts to reshape (about 9 hours) |
+| Peak | 1 h 1 min before the wipe | The storm sweeps the Deep Desert |
+| Wipe and reset | The cycle boundary | Deep Desert structures, vehicles, containers and loot are wiped; spice fields, resource nodes and points of interest move |
+| Post-storm | Up to 6 hours after the wipe | The panel says the Deep Desert is fresh, then counts down to the next storm |
 
 The panel also lists what the storm wipes and what stays safe (character, skills, Hagga Basin bases and anything stored outside the Deep Desert). When the Console reports no cycle, can't be reached, or reports one that has passed, the bot uses the weekly schedule in `STORM_FALLBACK_SCHEDULE` (written in UTC and shown in New York time; default `tue 10:00`, official North America; Europe is `tue 05:00`; `off` turns the fallback off) and says so on the panel. The panel is edited in place whenever the cycle or stage changes.
 
@@ -58,12 +58,12 @@ Set `SPICE_ALERT_QUIET_HOURS` (Eastern time, such as `23:00-07:00`, daylight sav
 
 Set `HEALTH_ALERT_CHANNEL_ID` to a staff channel and the bot checks the Dune Console every minute (shard 0 only) and posts there when something is wrong, pinging `HEALTH_ALERT_ROLE_ID` if set. It reads `/api/server/status`, `/api/server/services` and `/api/server/performance` each minute and `/api/backups` every 15 minutes, so the bot's Console key needs read access to those routes. It reports:
 
-* **Server not ready**: the Console's overall status is not `READY` for `HEALTH_ALERT_DOWN_MINUTES` (default 4), with the maps that are not ready.
-* **Service down**: a service is exited, dead, restarting, paused or unhealthy for `HEALTH_ALERT_DOWN_MINUTES`. Names in `HEALTH_ALERT_IGNORE_SERVICES` (comma-separated) are never reported.
-* **Console not answering**: the status, services and performance reads all fail for `HEALTH_ALERT_DOWN_MINUTES`.
-* **High CPU** or **High memory**: at or above `HEALTH_ALERT_CPU_PERCENT` or `HEALTH_ALERT_MEMORY_PERCENT` (default 90) on every check for `HEALTH_ALERT_LOAD_MINUTES` (default 10), so short spikes are ignored.
-* **Disk almost full**: at or above `HEALTH_ALERT_DISK_PERCENT` (default 90), at once.
-* **Backups overdue**: the newest backup is older than `HEALTH_ALERT_BACKUP_HOURS` (default 26; `0` turns this off). The Console has no "backup failed" flag, so a missed scheduled backup shows up this way. An empty or unreadable backup list is not reported.
+- **Server not ready**: the Console's overall status is not `READY` for `HEALTH_ALERT_DOWN_MINUTES` (default 4), with the maps that are not ready.
+- **Service down**: a service is exited, dead, restarting, paused or unhealthy for `HEALTH_ALERT_DOWN_MINUTES`. Names in `HEALTH_ALERT_IGNORE_SERVICES` (comma-separated) are never reported.
+- **Console not answering**: the status, services and performance reads all fail for `HEALTH_ALERT_DOWN_MINUTES`.
+- **High CPU** or **High memory**: at or above `HEALTH_ALERT_CPU_PERCENT` or `HEALTH_ALERT_MEMORY_PERCENT` (default 90) on every check for `HEALTH_ALERT_LOAD_MINUTES` (default 10), so short spikes are ignored.
+- **Disk almost full**: at or above `HEALTH_ALERT_DISK_PERCENT` (default 90), at once.
+- **Backups overdue**: the newest backup is older than `HEALTH_ALERT_BACKUP_HOURS` (default 26; `0` turns this off). The Console has no "backup failed" flag, so a missed scheduled backup shows up this way. An empty or unreadable backup list is not reported.
 
 Problems found in the same check share one message, each problem is pinged once while it lasts, and one **Server health recovered** line (no ping) follows when it clears. A check whose Console read failed never counts as a recovery. Each message ends with a small `health-open` or `health-clear` line that the bot reads back from the channel after a restart, so a restart neither pings again nor forgets an open problem. Checks pause from the daily reboot (`REBOOT_SCHEDULE`) until `HEALTH_ALERT_REBOOT_QUIET_MINUTES` after it (default 20; `0` never pauses), so the nightly reboot is not reported. The bot needs View Channel, Read Message History and Send Messages in the channel. A wrong value turns only health alerts off, with a warning in the console.
 
@@ -75,15 +75,15 @@ The same alerts also cover the bot itself: when 95% of the last hour's commands 
 
 Set `DUNE_UPDATES_CHANNEL_ID` and the bot posts Funcom's patch notes for every new Dune: Awakening update there, in full, one thread per update named for it (such as "1.5.20.0 Patch Notes"):
 
-* In a **forum** channel each update is its own forum post, the way the guide forums work, tagged **Patch notes** or **Test client**, plus a topic tag picked from the update's title so members can filter them: **Hotfix** for hotfixes, **Update** for any other update or patch notes, and **Chapter** when the title names a chapter (a chapter update gets both). The bot creates these five tags when it has Manage Channels (reusing tags with the same names). The first check after each start adds missing tags to the threads it posted before, reading Funcom's whole list for that, and never removes a tag staff added.
-* In a **text or announcement** channel the bot posts the update's name with a link to Funcom's article, then starts a thread on that message holding the full notes.
+- In a **forum** channel each update is its own forum post, the way the guide forums work, tagged **Patch notes** or **Test client**, plus a topic tag picked from the update's title so members can filter them: **Hotfix** for hotfixes, **Update** for any other update or patch notes, and **Chapter** when the title names a chapter (a chapter update gets both). The bot creates these five tags when it has Manage Channels (reusing tags with the same names). The first check after each start adds missing tags to the threads it posted before, reading Funcom's whole list for that, and never removes a tag staff added.
+- In a **text or announcement** channel the bot posts the update's name with a link to Funcom's article, then starts a thread on that message holding the full notes.
 
 The notes come from Funcom's own site, duneawakening.com: its articles tagged Patch Notes, read through the site's standard WordPress API every `PATCH_NOTES_CHECK_MINUTES` (5 to 1440, default 30; the first check is a minute after the bot starts). Headings, lists, bold text and links carry over; pictures and embedded video are left out, and long notes are split over several messages. The last message says when Funcom posted them and links to the article. The bot only ever reads that site.
 
-* **Every past update:** a minute after each start the bot reads Funcom's whole patch notes history and posts every update it has not posted yet, oldest first, one thread every five seconds, so the channel holds the game's full history in order. That includes updates an older version of the bot skipped on its first start. So the channel still reads oldest to newest, a newer thread the bot posted earlier is posted again after the older ones and its old thread deleted, but only when nobody but the bot has written or reacted in it; a thread members replied to stays where it is. Set `PATCH_NOTES_BACKFILL=off` to post only Funcom's newest notes on the first start and only new updates after that (at most three per check).
-* **Each update once:** every article the bot has seen is remembered in PostgreSQL, so a restart never posts one twice, and a thread a moderator deletes is not posted again.
-* **Hotfixes:** Funcom adds hotfixes to the same article, so when an article changes the bot edits its thread in place and adds one short "Funcom updated these patch notes" line naming the new sections (such as **1.6.0.2 Hotfix**).
-* **Public Test Client** notes are posted too; `PATCH_NOTES_TEST_CLIENT=off` leaves them out.
+- **Every past update:** a minute after each start the bot reads Funcom's whole patch notes history and posts every update it has not posted yet, oldest first, one thread every five seconds, so the channel holds the game's full history in order. That includes updates an older version of the bot skipped on its first start. So the channel still reads oldest to newest, a newer thread the bot posted earlier is posted again after the older ones and its old thread deleted, but only when nobody but the bot has written or reacted in it; a thread members replied to stays where it is. Set `PATCH_NOTES_BACKFILL=off` to post only Funcom's newest notes on the first start and only new updates after that (at most three per check).
+- **Each update once:** every article the bot has seen is remembered in PostgreSQL, so a restart never posts one twice, and a thread a moderator deletes is not posted again.
+- **Hotfixes:** Funcom adds hotfixes to the same article, so when an article changes the bot edits its thread in place and adds one short "Funcom updated these patch notes" line naming the new sections (such as **1.6.0.2 Hotfix**).
+- **Public Test Client** notes are posted too; `PATCH_NOTES_TEST_CLIENT=off` leaves them out.
 
 Needs `DATABASE_URL`. The bot needs View Channel, Send Messages and Send Messages in Threads, plus Create Posts in a forum or Create Public Threads in a text channel. Moving an older thread after the history needs Manage Threads (and Manage Messages in a text channel); without it the bot posts the update again and logs that the old thread must be deleted by hand.
 
@@ -103,17 +103,17 @@ The post is edited only when someone moves between the lists, and its "Last chan
 
 Set `STAT_COUNTERS` to a comma-separated list of counters and the bot makes a category of locked voice channels at the top of the server whose names show live numbers, one channel per counter in the order listed. Members can see them but not join them. The counters are:
 
-| Counter    | Example name                         | Comes from                                                                                                                                                                                                                                                                                                                                         |
-| ---------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `time`     | 🕘 9:00 AM EST                       | The clock in `STAT_COUNTERS_TIME_ZONE` (default America/New\_York), in 10-minute steps                                                                                                                                                                                                                                                             |
-| `status`   | 🟢 Server online                     | The Console's `GET /api/server/status` summary: READY is online, starting or updating is starting, anything else offline. Two failed reads in a row show "Server status unknown"                                                                                                                                                                   |
-| `players`  | 🎮 Players online: 12/60             | The Console's online player list, counted like the live player list, out of `SERVER_MAX_PLAYERS`                                                                                                                                                                                                                                                   |
-| `members`  | 👥 Members: 1,234                    | The server's members, without bots                                                                                                                                                                                                                                                                                                                 |
-| `goal`     | 📈 ▰▰▰▰▰▰▰▰▱▱ 266 members until 1.5K | Members without bots toward `STAT_COUNTERS_MEMBER_GOAL`, or the next round number once that goal is reached or when it is empty. The bar has 10 segments, rounds down and is full only at the goal                                                                                                                                                 |
-| `online`   | 🟢 8 · 🌙 1 · ⛔ 1 · ⚫ 30             | Members online, idle, do not disturb and offline, without bots (needs `DISCORD_PRESENCE_INTENT`); without it, 💬 Members online: 87 from Discord's online count                                                                                                                                                                                    |
-| `messages` | ✉️ Messages (7 days): 806            | The bot's message archive: members' messages in the last 7 days, without bots, webhooks (relayed game chat) or deleted messages                                                                                                                                                                                                                    |
-| `boosts`   | 💎 Boosts: 7                         | The server's boost count                                                                                                                                                                                                                                                                                                                           |
-| `storm`    | 🌪️ Storm in 2d 5h                   | Time until the next Coriolis storm forms, from the same timing as `/storm` (the game console's cycle, else `STORM_FALLBACK_SCHEDULE`). Once the storm forms it counts down to the Deep Desert wipe (🔴 Deep Desert wipe in 3h 20m), and shows 🟢 Deep Desert reset for six hours after the wipe. Whole hours past a day, 10-minute steps under one |
+| Counter | Example name | Comes from |
+|---|---|---|
+| `time` | 🕘 9:00 AM EST | The clock in `STAT_COUNTERS_TIME_ZONE` (default America/New_York), in 10-minute steps |
+| `status` | 🟢 Server online | The Console's `GET /api/server/status` summary: READY is online, starting or updating is starting, anything else offline. Two failed reads in a row show "Server status unknown" |
+| `players` | 🎮 Players online: 12/60 | The Console's online player list, counted like the live player list, out of `SERVER_MAX_PLAYERS` |
+| `members` | 👥 Members: 1,234 | The server's members, without bots |
+| `goal` | 📈 ▰▰▰▰▰▰▰▰▱▱ 266 members until 1.5K | Members without bots toward `STAT_COUNTERS_MEMBER_GOAL`, or the next round number once that goal is reached or when it is empty. The bar has 10 segments, rounds down and is full only at the goal |
+| `online` | 🟢 8 · 🌙 1 · ⛔ 1 · ⚫ 30 | Members online, idle, do not disturb and offline, without bots (needs `DISCORD_PRESENCE_INTENT`); without it, 💬 Members online: 87 from Discord's online count |
+| `messages` | ✉️ Messages (7 days): 806 | The bot's message archive: members' messages in the last 7 days, without bots, webhooks (relayed game chat) or deleted messages |
+| `boosts` | 💎 Boosts: 7 | The server's boost count |
+| `storm` | 🌪️ Storm in 2d 5h | Time until the next Coriolis storm forms, from the same timing as `/storm` (the game console's cycle, else `STORM_FALLBACK_SCHEDULE`). Once the storm forms it counts down to the Deep Desert wipe (🔴 Deep Desert wipe in 3h 20m), and shows 🟢 Deep Desert reset for six hours after the wipe. Whole hours past a day, 10-minute steps under one |
 
 Names follow the server's primary language. The bot creates the category (named `STAT_COUNTERS_CATEGORY_NAME`, default "📊 Server stats") or uses `STAT_COUNTERS_CATEGORY_ID`, then one voice channel per counter, each denying Connect to @everyone. It remembers the channels in the database (`DATABASE_URL` is required, so a restart reuses them and never makes duplicates) and only makes a channel again when Discord says it was deleted. Removing a counter from the list leaves its channel for you to delete; adding it back reuses it. The counters are read every `STAT_COUNTERS_REFRESH_MINUTES` (1 to 60, default 5). Discord allows a bot two renames per channel every 10 minutes, so each channel is renamed only when its name changed and at most once every 5 minutes, and a rename never waits behind another one. A source that can't be read leaves its channels on their last names (one warning per outage). The bot needs Manage Channels in the server. Only shard 0 updates them, and a wrong setting turns only this feature off, with a warning in the console.
 
@@ -131,9 +131,9 @@ It needs Discord's presence intent: switch on **Presence Intent** in the Develop
 
 `/server status` shows how busy the server has been over the last seven days, under the population line. With `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` set, the bot reads the player counts the dashboard samples for its portal (dashboard 2.1.1, `GET /api/v1/bot/population`).
 
-* **Chart:** one bar per hour for the average players online and a mark for that hour's peak, in New York time. Hours the dashboard did not sample stay blank; they are not drawn as an empty server.
-* **Peak and average:** the busiest hour of the week (shown in each member's own time) and the average while sampled.
-* **Busiest times:** the three busiest hours of the day, as Discord times so every member sees them in their own time zone.
+- **Chart:** one bar per hour for the average players online and a mark for that hour's peak, in New York time. Hours the dashboard did not sample stay blank; they are not drawn as an empty server.
+- **Peak and average:** the busiest hour of the week (shown in each member's own time) and the average while sampled.
+- **Busiest times:** the three busiest hours of the day, as Discord times so every member sees them in their own time zone.
 
 Without the dashboard settings, with a dashboard older than 2.1.1, or before the dashboard has any samples, the card shows as before without this section, and the Console status never waits on it for more than 8 seconds.
 
@@ -155,10 +155,3 @@ A member is told only when the count crosses their number between two reads, nev
 
 How it works: shard 0 reads the Console's online list (`GET /api/players?status=online`, the same count as the stat channels) every 2 minutes, but only while at least one member has an alert. The first read after a start only remembers the count, so a restart never alerts, and a failed read keeps the previous count, so a Console outage never looks like the server emptying. Each alert is claimed in PostgreSQL with one `UPDATE` that compares the previous and current count with every member's number, skips members alerted in the last 24 hours and stamps the time before any DM is sent, so two processes or a restart never send the same alert twice. It needs `DATABASE_URL` (table `bot_crowd_alerts`, created at start) and a working Dune Console; it has no settings of its own besides `SERVER_MAX_PLAYERS` for the "of N players" text.
 
-## PvP kill feed
-
-With `PVP_FEED_CHANNEL_ID` set, the bot checks the Console's combat records every minute and posts who defeated whom. The Console reads deaths about every 30 seconds, so a kill appears within a couple of minutes. Kills older than ten minutes are never posted. It needs `DATABASE_URL`.
-
-## Server queue
-
-`/server queue` shows how many players are online against the server's slots (`SERVER_MAX_PLAYERS`, default 60) and says when it is full. The game does not publish a queue length, so none is shown.

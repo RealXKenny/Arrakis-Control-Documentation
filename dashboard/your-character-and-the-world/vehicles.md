@@ -10,7 +10,9 @@ A linked character and `DUNE_API_KEY` Read on players/vehicles. Route: `/vehicle
 
 ## How it works
 
-The server loads `/api/players/{id}/vehicles` for the linked character, normalizes the rows (`features/vehicles/normalize.ts`) and filters to vehicles the member may access (`isVehicleAccessible`). The page shows vehicle cards with an access bar. Raw Console payloads are never sent to the browser; unknown or oversized fields are dropped.
+The server loads `/api/players/{id}/vehicles` for the linked character, normalizes the rows (`features/vehicles/normalize.ts`)
+and filters to vehicles the member may access (`isVehicleAccessible`). The page shows vehicle cards with an access bar. Raw
+Console payloads are never sent to the browser; unknown or oversized fields are dropped.
 
 ## Limitations
 

@@ -1,4 +1,4 @@
-# Rate limits
+# API: rate limits
 
 Authoritative table and tuning: [Rate limiting](../../getting-started/configuration/rate-limiting.md). Summary for API users:
 
@@ -16,9 +16,9 @@ Authoritative table and tuning: [Rate limiting](../../getting-started/configurat
 
 ## Response behaviour
 
-* `429 RATE_LIMITED` with `Retry-After` (seconds). Legacy responses also include `X-RateLimit-Limit` and `X-RateLimit-Remaining`.
-* `503 SERVER_BUSY` with `Retry-After: 2` when `API_MAX_CONCURRENCY` is reached.
-* `503 RATE_LIMIT_UNAVAILABLE` when Redis is unreachable in production (the limiter fails closed).
-* Clients are identified by `X-Forwarded-For` as interpreted through `TRUSTED_PROXY_COUNT`; IPv6 clients share a `/64` bucket.
+- `429 RATE_LIMITED` with `Retry-After` (seconds). Legacy responses also include `X-RateLimit-Limit` and `X-RateLimit-Remaining`.
+- `503 SERVER_BUSY` with `Retry-After: 2` when `API_MAX_CONCURRENCY` is reached.
+- `503 RATE_LIMIT_UNAVAILABLE` when Redis is unreachable in production (the limiter fails closed).
+- Clients are identified by `X-Forwarded-For` as interpreted through `TRUSTED_PROXY_COUNT`; IPv6 clients share a `/64` bucket.
 
 Back off exponentially on 429/503 and respect `Retry-After`.

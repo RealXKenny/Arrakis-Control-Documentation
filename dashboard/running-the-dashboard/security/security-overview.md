@@ -12,14 +12,20 @@
 
 ## Controls in place (verified by tests)
 
-* **Sessions:** opaque ID in an httpOnly cookie, record in Redis under a hashed key, 30-day cap, conditional writes (no resurrection), per-member revocation marker, Discord re-verification with a 6-hour outage grace.
-* **Authorization:** exact-ID administrator check on every request; step-up re-authentication with an explicit high-risk classification that is strict by default; same-origin checks on every mutation; confirmation phrases for catalog writes. when Redis is down.
-* **Inputs:** bounded bodies and uploads, strict zod schemas, prototype-key rejection, picture content-sniffing, allowlisted asset paths, URL-encoded IDs, unsafe-size numbers kept as strings.
-* **Output:** per-request nonce CSP (violations reported to `/api/v2/security/csp-report` and listed on `/admin/health`, #213), HSTS, `nosniff`, `X-Frame-Options: DENY`, `no-store` API responses, recursive secret redaction in logs, safe error bodies with request IDs.
-* **Marketplace:** HMAC owner keys, atomic quotas (25 listings / 24 MiB per member, 500 / 256 MiB total), duplicate-publish refusal.
-* **Audit:** redacted, bounded, ordered events to stdout and Redis ([audit logs](../../staff-tools/audit-logs.md)).
-* **Supply chain:** workflow actions pinned to commit SHAs, read-only workflow tokens (write only in the release job), Dependabot for npm and GitHub Actions, `npm audit` clean at the last check.
-* **Pterodactyl:** credential variables hidden from owner/subusers, telemetry off, installer inspects archives before extraction.
+- **Sessions:** opaque ID in an httpOnly cookie, record in Redis under a hashed key, 30-day cap, conditional writes (no
+  resurrection), per-member revocation marker, Discord re-verification with a 6-hour outage grace.
+- **Authorization:** exact-ID administrator check on every request; step-up re-authentication with an explicit high-risk
+  classification that is strict by default; same-origin checks on every mutation; confirmation phrases for catalog writes.
+  when Redis is down.
+- **Inputs:** bounded bodies and uploads, strict zod schemas, prototype-key rejection, picture content-sniffing, allowlisted
+  asset paths, URL-encoded IDs, unsafe-size numbers kept as strings.
+- **Output:** per-request nonce CSP (violations reported to `/api/v2/security/csp-report` and listed on `/admin/health`, #213), HSTS, `nosniff`, `X-Frame-Options: DENY`, `no-store` API responses, recursive secret
+  redaction in logs, safe error bodies with request IDs.
+- **Marketplace:** HMAC owner keys, atomic quotas (25 listings / 24 MiB per member, 500 / 256 MiB total), duplicate-publish refusal.
+- **Audit:** redacted, bounded, ordered events to stdout and Redis ([audit logs](../../staff-tools/audit-logs.md)).
+- **Supply chain:** workflow actions pinned to commit SHAs, read-only workflow tokens (write only in the release job), Dependabot for npm and
+  GitHub Actions, `npm audit` clean at the last check.
+- **Pterodactyl:** credential variables hidden from owner/subusers, telemetry off, installer inspects archives before extraction.
 
 ## Known limitations and accepted risks
 
@@ -36,9 +42,14 @@ These were open at the end of the security pass. They are **operational facts**,
 
 ## What was verified, and what was not
 
-Verified locally in isolated environments: unit and API tests, browser tests, a production build and smoke test, the Redis scripts against Redis 7.4 (standalone and a 3-master/3-replica Cluster including a live failover), the marketplace migration and rollback, the sandboxed installer, and the installed build's start, stop, restart and fail-closed behaviour.
+Verified locally in isolated environments: unit and API tests, browser tests, a production build and smoke test, the Redis scripts
+against Redis 7.4 (standalone and a 3-master/3-replica Cluster including a live failover), the marketplace migration and rollback,
+the sandboxed installer, and the installed build's start, stop, restart and fail-closed behaviour.
 
-**Not verified:** GitHub Actions runs on GitHub (including the Redis and Cluster jobs and the release job end to end), a real Pterodactyl panel with Wings (Node 22, file ownership, signal-driven shutdown), the real Discord OAuth2 round trip, Redis TLS and password authentication, crash failover and resharding under load, load/soak behaviour, and dynamic scanning (XSS, SSRF). The checks you must do before launch are in [staging](../deployment/staging.md).
+**Not verified:** GitHub Actions runs on GitHub (including the Redis and Cluster jobs and the release job end to end), a real Pterodactyl
+panel with Wings (Node 22, file ownership, signal-driven shutdown), the real Discord OAuth2 round trip, Redis TLS and password
+authentication, crash failover and resharding under load, load/soak behaviour, and dynamic scanning (XSS, SSRF). The checks you must
+do before launch are in [staging](../deployment/staging.md).
 
 ## Related
 

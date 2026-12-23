@@ -12,11 +12,11 @@ Overlaps, reserved numbers or slugs, or invalid generated content stop the seque
 
 Seasons require **new** in-game progress. The first successful observation of a member in an active season records a per-season, per-account baseline (canonical pawn/controller IDs, cumulative game XP, a high-water XP mark and every journey node that is not yet complete). Since 2.0.45 nodes that are already complete when first seen are not stored: they can never count, and storing thousands of them pushed veteran characters past the 512 KiB record limit. Earned nodes are always kept; incomplete ones are kept up to 5,000 nodes and 448 KiB. That first observation grants zero Season XP, even for a level-100 character with a long history; the level-1 cosmetic may still be claimed. Afterwards:
 
-* Game XP gained since the original baseline counts toward objectives. Each path has 20 milestones, each requiring 1,000–20,000 new game XP **or** 1–20 new journey completions, and the five paths keep equal 50,000 Season XP and the 100-level curve.
-* Only journey nodes observed changing from incomplete to complete count. Nodes that first appear already complete are treated as historical, and a node that is reset and completed again cannot pay twice once it was earned. A journey group the Console omits is treated as empty, a node with an unreadable ID or state is skipped, and an ID reported twice with different states never counts. Unusable game data answers 422 and a failed game read 424, never 502/504, because Cloudflare replaces those bodies with its own page.
-* A decreasing XP counter fails closed until it recovers past its previous high-water mark; the baseline is never rebased automatically and rewards are never replayed.
-* Switching the linked character cannot reset tracking; the original character must be restored. Season 2 starts a fully independent baseline, while Season 1 progress and cosmetics remain permanent.
-* Manual and link-only verification are not accepted as evidence of new gameplay, and a template containing a link-only objective cannot be published.
+- Game XP gained since the original baseline counts toward objectives. Each path has 20 milestones, each requiring 1,000–20,000 new game XP **or** 1–20 new journey completions, and the five paths keep equal 50,000 Season XP and the 100-level curve.
+- Only journey nodes observed changing from incomplete to complete count. Nodes that first appear already complete are treated as historical, and a node that is reset and completed again cannot pay twice once it was earned. A journey group the Console omits is treated as empty, a node with an unreadable ID or state is skipped, and an ID reported twice with different states never counts. Unusable game data answers 422 and a failed game read 424, never 502/504, because Cloudflare replaces those bodies with its own page.
+- A decreasing XP counter fails closed until it recovers past its previous high-water mark; the baseline is never rebased automatically and rewards are never replayed.
+- Switching the linked character cannot reset tracking; the original character must be restored. Season 2 starts a fully independent baseline, while Season 1 progress and cosmetics remain permanent.
+- Manual and link-only verification are not accepted as evidence of new gameplay, and a template containing a link-only objective cannot be published.
 
 Whether the game's total XP keeps increasing at the level cap is not verified; new journey completions are the alternative signal. A player whose supported counters never change cannot be promised automatic completion, and tracking starts at the first observation rather than at a fictional season-start scan. Live provider staging has not been verified. Published level-only seasons from algorithm v1 stay frozen; a paused v1 policy is preserved until resumed, at which point only future generated seasons use the new template, with an audit event.
 
@@ -52,9 +52,17 @@ Not implemented because no verified evidence exists: gathering, crafting, supply
 
 ### Faction reputation objectives
 
-With `SEASON_REPUTATION_OBJECTIVES=true`, plans can also include **Earn N new faction reputation** (filed under Faction, roadmap #31). Each verification then reads `GET /api/players/<pawn>/factions` as well. The reading only counts when the Console's answer names the linked character (`player.actorId` and `player.controllerId`) and reports `capabilities.factions: true`, the same identity proof progression and journey already give. Without that proof, or if the read fails, reputation is treated as unavailable: the objective is never offered and nothing else is affected.
+With `SEASON_REPUTATION_OBJECTIVES=true`, plans can also include **Earn N new faction reputation** (filed under Faction,
+roadmap #31). Each verification then reads `GET /api/players/<pawn>/factions` as well. The reading only counts when
+the Console's answer names the linked character (`player.actorId` and `player.controllerId`) and reports
+`capabilities.factions: true`, the same identity proof progression and journey already give. Without that proof, or if
+the read fails, reputation is treated as unavailable: the objective is never offered and nothing else is affected.
 
-Tracking starts at the first confirmed reading and is stored with the season baseline. Progress is the reputation gained since then, summed over the factions present at that reading, and a faction that loses reputation adds nothing. Targets are about 100 reputation per difficulty step, scaled by tier and late enrollment (at least 50). The Console does not report reputation caps, so the objective has a lower selection weight than XP and journey objectives, and a member already at the top of every faction may not be able to finish it.
+Tracking starts at the first confirmed reading and is stored with the season baseline. Progress is the reputation
+gained since then, summed over the factions present at that reading, and a faction that loses reputation adds nothing.
+Targets are about 100 reputation per difficulty step, scaled by tier and late enrollment (at least 50). The Console does
+not report reputation caps, so the objective has a lower selection weight than XP and journey objectives, and a member
+already at the top of every faction may not be able to finish it.
 
 ### Rewards and manual claiming
 

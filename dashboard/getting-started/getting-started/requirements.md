@@ -9,7 +9,8 @@
 | Redis       | Required in production. Redis 7.x is what the integration tests were verified against; standalone or Cluster. See [Redis](../configuration/redis.md). |
 | Git         | Only to clone the repository for local development.                                                                                                   |
 
-Production installs through the Pterodactyl egg additionally need a Pterodactyl panel with Wings, outbound HTTPS to `api.github.com` and the release download host, and enough CPU, memory and time to run a Next.js production build.
+Production installs through the Pterodactyl egg additionally need a Pterodactyl panel with Wings, outbound HTTPS to
+`api.github.com` and the release download host, and enough CPU, memory and time to run a Next.js production build.
 
 ## Accounts and external services
 
@@ -23,14 +24,18 @@ Production installs through the Pterodactyl egg additionally need a Pterodactyl 
 
 ## Network
 
-* The dashboard server must reach the Console URL, Discord, and Redis.
-* Browsers must reach the dashboard (and only the dashboard). The Console's own web UI and API port (default `8088` in RedBlink Dune Docker) should not be exposed to untrusted users.
-* Redis must never be exposed to the internet. See [Redis security](../../running-the-dashboard/security/redis-security.md).
+- The dashboard server must reach the Console URL, Discord, and Redis.
+- Browsers must reach the dashboard (and only the dashboard). The Console's own web UI and API port (default `8088`
+  in RedBlink Dune Docker) should not be exposed to untrusted users.
+- Redis must never be exposed to the internet. See [Redis security](../../running-the-dashboard/security/redis-security.md).
 
 ## Supported platforms
 
-See [supported platforms](../../reference/reference/supported-platforms.md). In short: Linux and Windows for development and direct Node.js hosting; Pterodactyl (Node.js 22 image) for managed hosting. Browser tests use Chromium.
+See [supported platforms](../../reference/reference/supported-platforms.md). In short: Linux and Windows for development and
+direct Node.js hosting; Pterodactyl (Node.js 22 image) for managed hosting. Browser tests use Chromium.
 
 ## Sizing
 
-The repository sets no hard sizing rules. Concurrency is bounded by `API_MAX_CONCURRENCY` (default 100) and read limits by `API_GLOBAL_READ_LIMIT` (default 2400 per minute); the README notes that one Pterodactyl container cannot be assumed to serve a very large community. Load-test before a large launch.
+The repository sets no hard sizing rules. Concurrency is bounded by `API_MAX_CONCURRENCY` (default 100) and read limits by
+`API_GLOBAL_READ_LIMIT` (default 2400 per minute); the README notes that one Pterodactyl container cannot be assumed to
+serve a very large community. Load-test before a large launch.

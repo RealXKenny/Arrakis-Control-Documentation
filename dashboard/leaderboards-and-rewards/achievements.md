@@ -2,6 +2,10 @@
 
 The **Achievements** page (`/achievements`, Personal → Profile) lists two kinds of milestones. Each one pays a one-time Solaris reward into the member's [player bank](../bank-trading-and-solaris/bank.md), never to the game, so it can be collected while the character is online.
 
+## Suggested goals
+
+The page shows the next PvP and playtime milestone you are closest to, when a character is linked.
+
 ## Game milestones
 
 | Id               | Name                      | Earned at       | Tier |
@@ -25,16 +29,12 @@ The bot's existing leveling achievements (King of Spam, Voice of the Sietch, Pat
 
 `ACHIEVEMENT_TIER_REWARDS` (Pterodactyl: **Achievement Rewards**) holds the Solaris for tiers 1 to 4, default `10000,50000,250000,1000000`. `0` turns one tier off; empty turns every reward off while achievements still unlock. Collecting needs `BANK_ENABLED=true`.
 
-* One claim marker per reward (`arrakis:achievements:claim:game:<id>:<character id>` or `…:discord:<id>:<user id>`, `SET NX`, never expires) binds it to the first account that collects it and locks the amount at that moment, so later changes to the setting never change a reward already started.
-* The credit is the idempotent bank step `achievement:<scope>`: collecting again after an interruption never pays twice.
-* A bank that would go over its Solaris limit refuses the credit and the reward stays collectable.
-* Discord unlocks are kept in `arrakis:achievements:discord:<user id>`.
-* Audit events: `bank.achievement_reward_paid`, `bank.achievement_reward_refused`, `bank.discord_achievements`.
+- One claim marker per reward (`arrakis:achievements:claim:game:<id>:<character id>` or `…:discord:<id>:<user id>`, `SET NX`, never expires) binds it to the first account that collects it and locks the amount at that moment, so later changes to the setting never change a reward already started.
+- The credit is the idempotent bank step `achievement:<scope>`: collecting again after an interruption never pays twice.
+- A bank that would go over its Solaris limit refuses the credit and the reward stays collectable.
+- Discord unlocks are kept in `arrakis:achievements:discord:<user id>`.
+- Audit events: `bank.achievement_reward_paid`, `bank.achievement_reward_refused`, `bank.discord_achievements`.
 
 ## API
 
 `GET /api/v2/achievements` (members, 20 per account per minute) and `POST /api/v2/achievements` with `{ "action": "claim", "id": "pvp-kills-1" }` (same origin, 10 per account per minute). The bot route answers `{ ok, apiVersion: "1", rewards: [{ id, state: "paid" | "waiting" | "none", amount }], url }`; see `tests/fixtures/bot-api/achievements.json`.
-
-## Suggested goals
-
-The page shows the next PvP and playtime milestone you are closest to, when a character is linked.

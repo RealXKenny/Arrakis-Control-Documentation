@@ -6,11 +6,11 @@ The PvP and Playtime leaderboards each have a **This week** tab next to **All ti
 
 The Console only reports running totals: all-time PvP kills (`GET /api/players/combat?leaderboardLimit=all`, per controller id) and total seconds played (`total_playtime_seconds` on `GET /api/players?status=all`, per actor id). The `weekly-races` background worker reads both every five minutes and records them into the running week:
 
-* A character's score is how much its total grew since the week began. The week begins from each character's last total of the previous week, so nothing from before the week counts.
-* A character seen for the first time starts from its first total. The very first reading after the update only sets these starting points.
-* If the Console's total goes down (its combat history was reset), the week keeps what the character had already earned.
-* Playtime in the Console usually updates when a character logs out, so playtime scores move at logout. A week is capped at 604,800 seconds.
-* Most kills (or most time) wins; equal scores go to whoever got there first.
+- A character's score is how much its total grew since the week began. The week begins from each character's last total of the previous week, so nothing from before the week counts.
+- A character seen for the first time starts from its first total. The very first reading after the update only sets these starting points.
+- If the Console's total goes down (its combat history was reset), the week keeps what the character had already earned.
+- Playtime in the Console usually updates when a character logs out, so playtime scores move at logout. A week is capped at 604,800 seconds.
+- Most kills (or most time) wins; equal scores go to whoever got there first.
 
 A week closes 15 minutes after it ends and its winners are fixed with the prizes set at that moment. Week records are kept for eight weeks. Character ids never leave the server; pages and the bot feed show names only.
 
@@ -20,11 +20,11 @@ Set `PVP_WEEKLY_PRIZES` and `PLAYTIME_WEEKLY_PRIZES` (Pterodactyl: **Weekly PvP 
 
 Unlike the Solaris and dungeon prizes, these prizes are never sent to the game. The winner presses **Collect prize** on the tab and the Solaris are credited to their [player bank](../bank-trading-and-solaris/bank.md), so it works while they are in the game. They withdraw it to their character from the Bank page like any other bank Solaris.
 
-* Collecting needs the bank open (`BANK_ENABLED=true`); while it is closed, prizes wait and the tab says so.
-* The winner is the character recorded when the week closed. The member's freshly checked linked character (pawn or controller id) must match it; nothing about the recipient comes from the request.
-* The first account that collects a prize keeps it (`SET NX` marker per board, week and place). The bank credit is an idempotent bank step keyed by board, week and place, so collecting again after an interruption never pays twice.
-* A bank that would go over its Solaris limit refuses the credit and the prize stays collectable.
-* Prizes can be collected for eight weeks. Audit events: `bank.race_prize_paid`, `bank.race_prize_refused`.
+- Collecting needs the bank open (`BANK_ENABLED=true`); while it is closed, prizes wait and the tab says so.
+- The winner is the character recorded when the week closed. The member's freshly checked linked character (pawn or controller id) must match it; nothing about the recipient comes from the request.
+- The first account that collects a prize keeps it (`SET NX` marker per board, week and place). The bank credit is an idempotent bank step keyed by board, week and place, so collecting again after an interruption never pays twice.
+- A bank that would go over its Solaris limit refuses the credit and the prize stays collectable.
+- Prizes can be collected for eight weeks. Audit events: `bank.race_prize_paid`, `bank.race_prize_refused`.
 
 ## Past weeks (#117)
 
@@ -32,9 +32,9 @@ Below last week's winners, each weekly race tab (Solaris, dungeon runs, PvP and 
 
 Week records are only kept for eight weeks, so the race workers (`solaris-weekly`, `dungeon-weekly`, `weekly-races`) archive the final results. After each tick, at most once every two minutes per race, `syncRaceHistory` in `src/features/race-history/server/history.ts`:
 
-* reads every closed week still on record (the last eight) and builds a compact record: top ten (names and scores only, never player ids), entrants, and the prize-winning places with their current payment status;
-* stores them in one JSON document per race, `arrakis:race-history:v1:<board>` (`solaris`, `dungeons`, `pvp`, `playtime`), keeping the newest 26 weeks, with a 30-week expiry refreshed on every write;
-* writes only when something changed (a new week, or a prize that was paid since), keeps a week's archived copy when its record cannot be read, and never fails the worker's tick.
+- reads every closed week still on record (the last eight) and builds a compact record: top ten (names and scores only, never player ids), entrants, and the prize-winning places with their current payment status;
+- stores them in one JSON document per race, `arrakis:race-history:v1:<board>` (`solaris`, `dungeons`, `pvp`, `playtime`), keeping the newest 26 weeks, with a 30-week expiry refreshed on every write;
+- writes only when something changed (a new week, or a prize that was paid since), keeps a week's archived copy when its record cannot be read, and never fails the worker's tick.
 
 A week's standings are fixed when it closes, so the archive only changes when weeks close or prizes are paid. Because it re-reads the records, it also backfilled the weeks already closed when it shipped. A prize still unpaid when its week is more than eight weeks old is shown as expired; the stored status is not rewritten.
 

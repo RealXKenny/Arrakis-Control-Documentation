@@ -14,16 +14,18 @@ Show a member their own character and assets. (Operating on _other_ players — 
 
 ## Requirements
 
-Your Discord account must be linked to a character in the Console adapter. Without a link the pages explain that and show nothing character-specific. The Console must grant `DUNE_API_KEY` Read on players and bases.
+Your Discord account must be linked to a character in the Console adapter. Without a link the pages explain that and show nothing
+character-specific. The Console must grant `DUNE_API_KEY` Read on players and bases.
 
 ## Permissions
 
-Everything is derived from the server-verified session and the linked character; query parameters cannot select someone else. Base lists use the Console's player→bases relationship, so you only see bases you own or have been granted.
+Everything is derived from the server-verified session and the linked character; query parameters cannot select someone else.
+Base lists use the Console's player→bases relationship, so you only see bases you own or have been granted.
 
 ## Behaviour notes
 
-* Large unsafe numbers (IDs, currency) stay decimal strings until display.
-* Owned-base export (`GET /api/bases/{baseId}/export`) is rate limited as sensitive (30/min) and available to the base owner.
+- Large unsafe numbers (IDs, currency) stay decimal strings until display.
+- Owned-base export (`GET /api/bases/{baseId}/export`) is rate limited as sensitive (30/min) and available to the base owner.
 
 ## Universal item finder (N001)
 
@@ -37,7 +39,8 @@ Searches allow six attempts per member per minute plus the shared read budget. T
 
 ## Troubleshooting
 
-"No linked character": complete the link flow ([RedBlink integration](../getting-started/integrations/redblink-dune-docker.md)). Stale data: the Console may report slowly; see [Console connection](../running-the-dashboard/troubleshooting/console-connection.md).
+"No linked character": complete the link flow ([RedBlink integration](../getting-started/integrations/redblink-dune-docker.md)). Stale data: the Console
+may report slowly; see [Console connection](../running-the-dashboard/troubleshooting/console-connection.md).
 
 ## Related
 
@@ -57,13 +60,13 @@ Counter refreshes share N001's six-searches-per-member-per-minute budget and 25-
 
 **Storage → Equipment planner** groups eight solo tools. Plans are private to the verified dashboard account and the current linked pawn/controller pair, stored in one bounded Redis record (96 KiB) with UUID compare-and-set and 90-day inactivity expiry. Stale tabs must refresh; uncertain saves are never retried automatically. Nothing is equipped, moved, repaired, reserved or bought in game.
 
-* **Saved loadouts (N003).** Up to eight named loadouts for harvesting, combat, building or exploration, each with notes and up to 20 unique item templates. Each item has a whole-number quantity and optional minimum grade and minimum durability percentage. Items can be typed in or added from gear results.
-* **Readiness comparison (N004).** **Check equipment** runs one fresh scan through the N001 permission pipeline. Each loadout item is **Ready**, **Missing**, **Unsuitable** (observed stacks fall below the grade or durability minimum) or **Unconfirmed**. Unconfirmed covers partial source coverage, unknown quantities and missing grade or durability readings; a gap is never reported as missing unless coverage was complete. A lower bound that already covers the requirement is ready.
-* **Gear comparison (N005).** Select up to four gear results to compare grade, durability, maximum durability, augments and location side by side. Only reported values are highlighted as highest; unknown values are never ranked, and augments are listed but not scored because their effects are not reported.
-* **Wear watchlist (N006).** Up to 24 watched templates with a member-chosen 1–100% threshold. Each check lists up to 20 stacks per template as below threshold, OK or **Unknown durability**.
-* **Resupply checklist (N007).** Generated from a checked loadout: exact shortfalls for missing items, repair/replace lines for unsuitable gear and "up to" lines when readings are uncertain. Ticks stay on the page; **Copy checklist** produces Markdown checkboxes.
-* **Observed change history (N008).** **Record snapshot** stores per-template totals only (no locations or stack rows), at most 150 templates per snapshot and the newest six snapshots in a separate 256 KiB record. Consecutive snapshots show increases and decreases; changes are marked uncertain when either snapshot had partial coverage, an unknown quantity or truncated templates. History starts when the member records it and never identifies who moved items. **Clear history** keeps a revision fence.
-* **Reusable filters (N009).** Up to 12 saved filters by name/template text, grade range, category (equipped gear slots, gear reporting durability or supplies without durability), augments and container location (character, base, vehicle plus location text). Filters run server-side against the scan; unknown grades never satisfy a grade bound. Without a saved filter, the default view lists gear that reports durability. Results are capped at 200 stacks.
-* **Storage suggestions (N010).** Up to 24 rules map text in your own in-game container names to item text. Backpack stacks matching a rule are suggested only for label-matched containers whose inventories all reported an exact slot count with free slots; volume or weight figures are not slot counts. Matching containers without a reported capacity are listed as unverified and never recommended. Free slots are observations and may change.
+- **Saved loadouts (N003).** Up to eight named loadouts for harvesting, combat, building or exploration, each with notes and up to 20 unique item templates. Each item has a whole-number quantity and optional minimum grade and minimum durability percentage. Items can be typed in or added from gear results.
+- **Readiness comparison (N004).** **Check equipment** runs one fresh scan through the N001 permission pipeline. Each loadout item is **Ready**, **Missing**, **Unsuitable** (observed stacks fall below the grade or durability minimum) or **Unconfirmed**. Unconfirmed covers partial source coverage, unknown quantities and missing grade or durability readings; a gap is never reported as missing unless coverage was complete. A lower bound that already covers the requirement is ready.
+- **Gear comparison (N005).** Select up to four gear results to compare grade, durability, maximum durability, augments and location side by side. Only reported values are highlighted as highest; unknown values are never ranked, and augments are listed but not scored because their effects are not reported.
+- **Wear watchlist (N006).** Up to 24 watched templates with a member-chosen 1–100% threshold. Each check lists up to 20 stacks per template as below threshold, OK or **Unknown durability**.
+- **Resupply checklist (N007).** Generated from a checked loadout: exact shortfalls for missing items, repair/replace lines for unsuitable gear and "up to" lines when readings are uncertain. Ticks stay on the page; **Copy checklist** produces Markdown checkboxes.
+- **Observed change history (N008).** **Record snapshot** stores per-template totals only (no locations or stack rows), at most 150 templates per snapshot and the newest six snapshots in a separate 256 KiB record. Consecutive snapshots show increases and decreases; changes are marked uncertain when either snapshot had partial coverage, an unknown quantity or truncated templates. History starts when the member records it and never identifies who moved items. **Clear history** keeps a revision fence.
+- **Reusable filters (N009).** Up to 12 saved filters by name/template text, grade range, category (equipped gear slots, gear reporting durability or supplies without durability), augments and container location (character, base, vehicle plus location text). Filters run server-side against the scan; unknown grades never satisfy a grade bound. Without a saved filter, the default view lists gear that reports durability. Results are capped at 200 stacks.
+- **Storage suggestions (N010).** Up to 24 rules map text in your own in-game container names to item text. Backpack stacks matching a rule are suggested only for label-matched containers whose inventories all reported an exact slot count with free slots; volume or weight figures are not slot counts. Matching containers without a reported capacity are listed as unverified and never recommended. Free slots are observations and may change.
 
 Checks and snapshots share N001's six-scans-per-member-per-minute budget and its 25-second, three-worker, 20 base/20 vehicle/80 container/5,000 stack bounds. Only derived readiness, wear, suggestion, filtered gear and coverage views reach the browser. Plan requests allow 30 per member per minute.

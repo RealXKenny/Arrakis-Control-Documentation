@@ -36,14 +36,14 @@ Redis remains persistent history. The temporary queue disappears when its connec
 
 Outgoing messages preserve the bot contract:
 
-* Exchange `chat.map`; routing key is the selected server's exact `map` value.
-* AMQP `contentType=Content`, `type=text_chat`, `appId=fls_backend`, `userId` equal to the persona's hexadecimal account ID, and `headers.redirect_exchange=chat.map`.
-* Mandatory publishes with a 60-second broker expiration and publisher confirms. No `persistent`/delivery-mode property is set, matching the reference bot; queue durability does not make these messages persistent.
-* Outer `Type=TextChat` and lowercase `content`, containing a JSON string with `m_ChannelType=Map`, an empty recipient, stable `m_Id`, decimal-valued origin coordinates, and the configured Funcom persona.
+- Exchange `chat.map`; routing key is the selected server's exact `map` value.
+- AMQP `contentType=Content`, `type=text_chat`, `appId=fls_backend`, `userId` equal to the persona's hexadecimal account ID, and `headers.redirect_exchange=chat.map`.
+- Mandatory publishes with a 60-second broker expiration and publisher confirms. No `persistent`/delivery-mode property is set, matching the reference bot; queue durability does not make these messages persistent.
+- Outer `Type=TextChat` and lowercase `content`, containing a JSON string with `m_ChannelType=Map`, an empty recipient, stable `m_Id`, decimal-valued origin coordinates, and the configured Funcom persona.
 
-The dashboard adds `[Dashboard] Display Name:` to game-bound text. It uses the linked character name for dashboard attribution when available, but never changes the synthetic sender persona or impersonates that player. Messages from the configured dashboard persona are discarded on consume unless they match an explicitly configured Discord relay. Incoming player names are resolved through bounded Console player-directory reads with a 60-second cache; a missing or ambiguous name falls back to the integration-provided display name or Funcom ID.
+The dashboard adds `[Dashboard] Display Name: ` to game-bound text. It uses the linked character name for dashboard attribution when available, but never changes the synthetic sender persona or impersonates that player. Messages from the configured dashboard persona are discarded on consume unless they match an explicitly configured Discord relay. Incoming player names are resolved through bounded Console player-directory reads with a 60-second cache; a missing or ambiguous name falls back to the integration-provided display name or Funcom ID.
 
-Set `CHAT_DISCORD_BOT_FUNCOM_ID` to the Discord bot's exact Funcom ID (quote it when it contains `#`). An incoming message is a Discord relay only when both that sender ID and the case-sensitive `[Discord]` prefix match the bot's `Name: message` or `[Owner] Name: message` format. Verified relays show a Discord badge, the relayed sender's display name, and the message body. Player-written prefix imitations remain Game. `[Owner]` is presentation text, never dashboard authorization; the protocol does not carry a verified Discord user ID. The first `:` ends the parsed name. Since bot 2.0.28 the bot writes a colon in a Discord name without the space after it (`Shai: Hulud` arrives as `[Discord] Shai:Hulud: message`), so names with a colon show whole; lines from older bots still split at the first `:` . The line format is pinned by the shared examples in `tests/fixtures/chat-map/`.
+Set `CHAT_DISCORD_BOT_FUNCOM_ID` to the Discord bot's exact Funcom ID (quote it when it contains `#`). An incoming message is a Discord relay only when both that sender ID and the case-sensitive `[Discord] ` prefix match the bot's `Name: message` or `[Owner] Name: message` format. Verified relays show a Discord badge, the relayed sender's display name, and the message body. Player-written prefix imitations remain Game. `[Owner]` is presentation text, never dashboard authorization; the protocol does not carry a verified Discord user ID. The first `: ` ends the parsed name. Since bot 2.0.28 the bot writes a colon in a Discord name without the space after it (`Shai: Hulud` arrives as `[Discord] Shai:Hulud: message`), so names with a colon show whole; lines from older bots still split at the first `: `. The line format is pinned by the shared examples in `tests/fixtures/chat-map/`.
 
 Redis keeps the original text in `content`, records source `discord`, and stores the extracted body in optional `relayContent`. Existing retained `game` records are classified on read using the same exact identity/prefix checks, without rewriting history. Game messages remain Game, and dashboard messages retain their authenticated attribution and publication state.
 
@@ -74,30 +74,52 @@ This replaces the user's permissions. The bot's chat bridge uses the same filter
 
 ## Guild chat
 
-In Dune: Awakening guild and party chat are the same channel. With `CHAT_GUILD_ENABLED=true`, every member whose linked character is in a game guild gets that guild's chat in the Live Chat picker, as **Guild chat ·** (destination ID `guild-<game guild ID>`). It works like map chat: history, live updates, search, mute and sending. A message sent from the dashboard reaches every guild member in game as `[Dashboard] <name>: <text>`.
+In Dune: Awakening guild and party chat are the same channel. With `CHAT_GUILD_ENABLED=true`, every member whose linked
+character is in a game guild gets that guild's chat in the Live Chat picker, as **Guild chat · <guild name>** (destination
+ID `guild-<game guild ID>`). It works like map chat: history, live updates, search, mute and sending. A message sent from
+the dashboard reaches every guild member in game as `[Dashboard] <name>: <text>`.
 
 How it works, from the chat survey of a live server:
 
-* The game sends guild chat to one exchange per guild, `chat.guild.<game guild ID>` (for example `chat.guild.16`), with an empty routing key and `m_ChannelType: "Guild"`. Guild payloads have no `m_SubChannelId`.
-* The broker copies it to `chat.intercept` with that exchange name in `redirect_exchange`. The worker reads the Console guild list (`GET /api/guilds`) at startup and every 10 minutes, and binds its private filter exchange with one exact `redirect_exchange: chat.guild.<id>` binding per guild, so whispers and other chat never reach its queue. A changed guild list restarts that listener; a Console outage keeps the guilds it already has.
-* Each message is stored under its guild's destination with channel `guild`. The guild comes from the broker's header, never from the payload, and the sender is the broker-authenticated AMQP user.
-* Sends are published to `chat.guild.<id>` on a separate connection from map chat, so a refused guild publish never interrupts map chat.
+- The game sends guild chat to one exchange per guild, `chat.guild.<game guild ID>` (for example `chat.guild.16`), with
+  an empty routing key and `m_ChannelType: "Guild"`. Guild payloads have no `m_SubChannelId`.
+- The broker copies it to `chat.intercept` with that exchange name in `redirect_exchange`. The worker reads the
+  Console guild list (`GET /api/guilds`) at startup and every 10 minutes, and binds its private filter exchange with one
+  exact `redirect_exchange: chat.guild.<id>` binding per guild, so whispers and other chat never reach its queue. A
+  changed guild list restarts that listener; a Console outage keeps the guilds it already has.
+- Each message is stored under its guild's destination with channel `guild`. The guild comes from the broker's header,
+  never from the payload, and the sender is the broker-authenticated AMQP user.
+- Sends are published to `chat.guild.<id>` on a separate connection from map chat, so a refused guild publish never
+  interrupts map chat.
 
-Who sees what: the dashboard looks up the member's linked character (`pawnId`/`controllerId`) on each guild's Console roster and gives them that one guild's chat. Rosters are matched by player ID only, never by name. History, search, the live stream and sending all check it; the answer is cached for a minute, an open stream re-checks every minute and ends when the member has left the guild, and a Console outage shows no guild chat rather than guessing. Staff get no special access to other guilds' chat.
+Who sees what: the dashboard looks up the member's linked character (`pawnId`/`controllerId`) on each guild's Console
+roster and gives them that one guild's chat. Rosters are matched by player ID only, never by name. History, search, the
+live stream and sending all check it; the answer is cached for a minute, an open stream re-checks every minute and ends
+when the member has left the guild, and a Console outage shows no guild chat rather than guessing. Staff get no special
+access to other guilds' chat.
 
-The broker user needs, on top of map chat: configure on the filter exchange, read on `chat.intercept`, and write on `chat.guild.*`:
+The broker user needs, on top of map chat: configure on the filter exchange, read on `chat.intercept`, and write on
+`chat.guild.*`:
 
 ```bash
 rabbitmqctl set_permissions -p / '<persona hex ID>' '^(amq\.gen-.*|arrakis-chat-filter-.*)$' '^(chat\.map|chat\.guild\..*|amq\.gen-.*|arrakis-chat-filter-.*)$' '^(chat\.map|chat\.intercept|amq\.gen-.*|arrakis-chat-filter-.*)$'
 ```
 
-This replaces the user's permissions and also covers proximity chat. Sending into guild chat is not live-tested yet: if guild messages show on the dashboard but dashboard sends don't appear in game, the game may not accept messages published straight to a guild exchange; the send then reports its delivery as failed or unknown.
+This replaces the user's permissions and also covers proximity chat. Sending into guild chat is not live-tested yet: if
+guild messages show on the dashboard but dashboard sends don't appear in game, the game may not accept messages published
+straight to a guild exchange; the send then reports its delivery as failed or unknown.
 
 ## Guild and party chat survey
 
-The game copies guild chat to `chat.intercept` too; `npm run chat:survey` is how the guild exchange naming above was found, and it stays useful to check another server or a game update.
+The game copies guild chat to `chat.intercept` too; `npm run chat:survey` is how the guild exchange naming above was
+found, and it stays useful to check another server or a game update.
 
-It listens to `chat.intercept` for 10 minutes (`--minutes=1` to `60`) with the Live Chat settings from `.env`, and prints, per kind of copy: the `redirect_exchange` header, the message type, `m_ChannelType`, whether a sub-channel ID is set, the header names and the payload's field names with their types. It never records message text, names, Funcom IDs, sub-channel IDs or any other value; labels that look like IDs are masked, and private copies (whispers) are only counted. `--out=survey.json` also writes the report as JSON. Ask a few players to write in guild chat while it runs, then share the report. It needs the same broker permissions as proximity chat above.
+It listens to `chat.intercept` for 10 minutes (`--minutes=1` to `60`)
+with the Live Chat settings from `.env`, and prints, per kind of copy: the `redirect_exchange` header, the message type,
+`m_ChannelType`, whether a sub-channel ID is set, the header names and the payload's field names with their types. It
+never records message text, names, Funcom IDs, sub-channel IDs or any other value; labels that look like IDs are masked,
+and private copies (whispers) are only counted. `--out=survey.json` also writes the report as JSON. Ask a few players to
+write in guild chat while it runs, then share the report. It needs the same broker permissions as proximity chat above.
 
 ## Worker lifecycle, health, and scaling
 
@@ -148,11 +170,11 @@ Redis Streams are recent history, not a permanent archive. Use Redis AOF (normal
 
 The gateway emits:
 
-* `history`: initial chronological messages and the older-page cursor.
-* `message`: a newly persisted message or changed outgoing delivery state; live hints do not advance the resume cursor.
-* `resync-complete`: completion of a durable cursor read, carrying its Stream cursor as the SSE ID.
-* `gateway-degraded` / `gateway-error`: safe operational failures without credentials or private content.
-* `session-ended`: session revalidation failed and the client must sign in again.
+- `history`: initial chronological messages and the older-page cursor.
+- `message`: a newly persisted message or changed outgoing delivery state; live hints do not advance the resume cursor.
+- `resync-complete`: completion of a durable cursor read, carrying its Stream cursor as the SSE ID.
+- `gateway-degraded` / `gateway-error`: safe operational failures without credentials or private content.
+- `session-ended`: session revalidation failed and the client must sign in again.
 
 Native `EventSource` reconnection sends `Last-Event-ID`. The gateway reads the Stream after that cursor, filters stable-ID duplicates, and permits changed delivery states for an existing outgoing message. Only durable reads advance the resume cursor, so a newer Pub/Sub hint cannot skip an older missed record. Reconnect also refreshes dashboard messages among the latest 200 retained entries, including delivery updates older than the cursor. Every 15 seconds it reconciles the Stream and refreshes up to 100 tracked pending/unknown sends, covering missed Pub/Sub notifications, and sends a heartbeat. Authoritative publication or failure can resolve unknown state; stale pending/unknown events cannot replace confirmed publication. Slow readers exceeding the bounded output buffer are disconnected for native reconnection. Cancellation removes the subscription, timer, and abort listener. Sessions are freshly read and reverified through the existing orchestration every 60 seconds.
 
@@ -306,12 +328,12 @@ The search box filters the loaded messages by sender name or text as you type. *
 
 ## Known limitations and future extensions
 
-* Map chat is supported, plus listen-only proximity chat (from `chat.intercept`, filtered to `chat.proximity`) when `CHAT_PROXIMITY_ENABLED=true`. Search and muting are covered above, and [guild chat](live-chat.md#guild-chat) (which is also party chat) when `CHAT_GUILD_ENABLED=true`. Whisper, moderation and custom channels are not implemented.
-* `accepted` and `delivered` require a future game/integration acknowledgment contract; none exists in the inspected bot protocol.
-* Online player count and game-server health are not inferred from chat connectivity.
-* All verified dashboard members can use all configured destinations; finer per-member destination roles would require a new authorization policy.
-* No custom dead-letter resources are required. Invalid or repeatedly failing events are discarded; there is no automatic replay.
-* Reconnection refreshes only the latest 200 entries and live reconciliation tracks at most 100 unresolved sends. Older unresolved records require a fresh history read; a process crash can leave their outcome permanently unknown.
-* Each browser timeline retains at most 10,000 messages, dropping its oldest visible records as newer ones arrive. Server retention can be configured separately; older pagination cannot expand the browser beyond this bound.
-* Disposable Redis standalone/Cluster, real RabbitMQ permissions/TLS, and both directions of game chat require infrastructure verification in the deployment environment. Loopback TLS handshakes, mock transport and browser fixtures do not establish live game integration.
-* Future moderation, search, notifications, and Discord synchronization should consume the normalized persisted contract without changing the bot-compatible transport.
+- Map chat is supported, plus listen-only proximity chat (from `chat.intercept`, filtered to `chat.proximity`) when `CHAT_PROXIMITY_ENABLED=true`. Search and muting are covered above, and [guild chat](#guild-chat) (which is also party chat) when `CHAT_GUILD_ENABLED=true`. Whisper, moderation and custom channels are not implemented.
+- `accepted` and `delivered` require a future game/integration acknowledgment contract; none exists in the inspected bot protocol.
+- Online player count and game-server health are not inferred from chat connectivity.
+- All verified dashboard members can use all configured destinations; finer per-member destination roles would require a new authorization policy.
+- No custom dead-letter resources are required. Invalid or repeatedly failing events are discarded; there is no automatic replay.
+- Reconnection refreshes only the latest 200 entries and live reconciliation tracks at most 100 unresolved sends. Older unresolved records require a fresh history read; a process crash can leave their outcome permanently unknown.
+- Each browser timeline retains at most 10,000 messages, dropping its oldest visible records as newer ones arrive. Server retention can be configured separately; older pagination cannot expand the browser beyond this bound.
+- Disposable Redis standalone/Cluster, real RabbitMQ permissions/TLS, and both directions of game chat require infrastructure verification in the deployment environment. Loopback TLS handshakes, mock transport and browser fixtures do not establish live game integration.
+- Future moderation, search, notifications, and Discord synchronization should consume the normalized persisted contract without changing the bot-compatible transport.

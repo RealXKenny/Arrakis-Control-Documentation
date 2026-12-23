@@ -4,10 +4,10 @@ The **Solaris Dealer v1** recordings are synthetic narration generated locally f
 
 ## Sources and license
 
-* Original model: [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache License 2.0.
-* ONNX conversion: [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), Apache License 2.0, pinned revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`.
-* Offline generation library: [Kokoro.js](https://github.com/hexgrad/kokoro/tree/main/kokoro.js), version 1.2.1, Apache License 2.0.
-* Generated recordings: Apache License 2.0, with original scripts by Arrakis Control Dashboard contributors.
+- Original model: [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), Apache License 2.0.
+- ONNX conversion: [onnx-community/Kokoro-82M-v1.0-ONNX](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), Apache License 2.0, pinned revision `1939ad2a8e416c0acfeecc08a694d14ef25f2231`.
+- Offline generation library: [Kokoro.js](https://github.com/hexgrad/kokoro/tree/main/kokoro.js), version 1.2.1, Apache License 2.0.
+- Generated recordings: Apache License 2.0, with original scripts by Arrakis Control Dashboard contributors.
 
 The full license and attribution notice accompany the audio in `src/assets/audio/casino/solaris-v1/LICENSE.txt` and `NOTICE.txt`. Those source files are not exposed by the public audio route. The manifest records the model revision, voice, speed, sample rate, encoding, spoken script, sizes and SHA-256 checksums. Recordings were trimmed, loudness-normalized and compressed to mono 24 kHz / 48 kbit/s MP3. Only these audio assets ship; the model, inference libraries and generation executables are not application dependencies.
 

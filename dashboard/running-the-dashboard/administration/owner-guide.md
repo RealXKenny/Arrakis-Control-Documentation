@@ -18,7 +18,7 @@ Running a community day to day. It says what to look at and how often, and links
 
 - Rotate secrets that several people have seen ([maintenance](maintenance.md#rotating-secrets)).
 - Practise a restore ([disaster recovery](disaster-recovery.md)).
-- Remove staff roles people no longer need ([staff roles](../../administration/staff-roles.md)).
+- Remove staff roles people no longer need ([staff roles](../../staff-tools/staff-roles.md)).
 
 ## Updating
 

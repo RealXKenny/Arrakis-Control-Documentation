@@ -21,8 +21,6 @@ or Player Report.
    finds earlier tickets like the one you are in.
 3. Close the ticket when it is solved. The member gets the transcript by DM with a button to rate the support.
 
-You can also work tickets from the dashboard under **Moderation → Tickets**: see "Tickets on the dashboard" in the dashboard documentation. Closed tickets can be reopened there.
-
 If the AI ticket helper is on, it answers first and hands over to staff when it is unsure or the member asks for a
 person.
 
@@ -55,12 +53,6 @@ chatbot an answer instead, use `/chat teach`.
 Warning points expire (30 days by default) and can time a member out automatically when they reach a step. Bans made
 with `/moderation ban` can be appealed when the appeal channel is set up; decide appeals from the card in that channel.
 
-**Two-staff bans.** If your server has `BAN_SECOND_APPROVAL=true`, `/moderation ban` waits: a second staff member who could
-ban that member presses **Approve ban** within 24 hours. Waiting requests are forgotten if the bot restarts.
-
-**Link reminder.** With `LINK_REMINDER=true`, members who joined 3 to 14 days ago and have not linked a character get one direct
-message, at most 20 a day and never twice.
-
 ## Other staff tools
 
 - `/temprole give` gives a role that removes itself later.
@@ -69,7 +61,7 @@ message, at most 20 a day and never twice.
 
 ## More detail
 
-- [Tickets, reports and moderation](features/features/support-and-moderation.md)
-- [Staff roles](staff-roles.md)
-- [Honeypot](honeypot.md)
-- [Staff applications](staff-applications.md)
+- [Tickets, reports and moderation](features/features/README.md)
+- [Staff roles](features/staff-roles.md)
+- [Honeypot](features/honeypot.md)
+- [Staff applications](features/staff-applications.md)

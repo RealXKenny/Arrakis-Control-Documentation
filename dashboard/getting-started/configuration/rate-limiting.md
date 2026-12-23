@@ -2,7 +2,10 @@
 
 ## Overview
 
-Limits are fixed-window counters in Redis (`arrakis:rate:<sha256(key:window)>`, atomic `INCR` with `PEXPIRE`, so a lost expiry is repaired). Client addresses come from `X-Forwarded-For` according to `TRUSTED_PROXY_COUNT` ([reverse proxy](../installation/reverse-proxy.md#trusted_proxy_count)); IPv6 clients are keyed by `/64`. Raw keys are never stored. In production, if Redis is unavailable the limiter **fails closed** (`RATE_LIMIT_UNAVAILABLE`, 503) and emits `security.control_failure` (at most once a minute). In development it falls back to memory.
+Limits are fixed-window counters in Redis (`arrakis:rate:<sha256(key:window)>`, atomic `INCR` with `PEXPIRE`, so a lost expiry is
+repaired). Client addresses come from `X-Forwarded-For` according to `TRUSTED_PROXY_COUNT` ([reverse proxy](../installation/reverse-proxy.md#trusted_proxy_count));
+IPv6 clients are keyed by `/64`. Raw keys are never stored. In production, if Redis is unavailable the limiter **fails closed**
+(`RATE_LIMIT_UNAVAILABLE`, 503) and emits `security.control_failure` (at most once a minute). In development it falls back to memory.
 
 ## Limits that exist in the code
 
@@ -20,11 +23,14 @@ Limits are fixed-window counters in Redis (`arrakis:rate:<sha256(key:window)>`, 
 | Bot API `GET /api/v1/bot/world`           | 60 / min (shared)                                                            | no                               | 429 `RATE_LIMITED`, `Retry-After`   |
 | Bot API `GET /api/v1/bot/reminders`       | 30 / min (shared)                                                            | no                               | 429 `RATE_LIMITED`, `Retry-After`   |
 
-Legacy responses carry `X-RateLimit-Limit` (30 or 120), `X-RateLimit-Remaining` and, when limited, `Retry-After`. Additional product limits (not request limits): marketplace 25 listings and 24 MiB per member, 500 listings and 256 MiB total; guild applications 200 per guild; chats 100 messages of 1000 characters.
+Legacy responses carry `X-RateLimit-Limit` (30 or 120), `X-RateLimit-Remaining` and, when limited, `Retry-After`.
+Additional product limits (not request limits): marketplace 25 listings and 24 MiB per member, 500 listings and 256 MiB total;
+guild applications 200 per guild; chats 100 messages of 1000 characters.
 
 ## Tuning
 
-Only `API_GLOBAL_READ_LIMIT` and `API_MAX_CONCURRENCY` are variables. Other numbers are constants in the code; changing them is a code change that needs review and tests. Raise limits only after load testing ([troubleshooting performance](../../running-the-dashboard/troubleshooting/common-issues.md#performance)).
+Only `API_GLOBAL_READ_LIMIT` and `API_MAX_CONCURRENCY` are variables. Other numbers are constants in the code; changing them is
+a code change that needs review and tests. Raise limits only after load testing ([troubleshooting performance](../../running-the-dashboard/troubleshooting/common-issues.md#performance)).
 
 ## Troubleshooting
 

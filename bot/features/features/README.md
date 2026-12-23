@@ -33,3 +33,7 @@ Community FAQ panel, Community rules post, Server settings panel, Donation panel
 ## [Owner and staff controls](owner-controls.md)
 
 Module switches from the dashboard, Bot metrics for monitoring, Owner server controls, Owner update controls, Backup controls, Owner player administration.
+
+## [More features](../more.md)
+
+Dashboard links in chatbot answers, PvP kill feed, Patch notes in the chatbot, Server queue, New Year countdown, Sound presets, Weekly AutoMod summary, Moderation report, Twitch announcements.

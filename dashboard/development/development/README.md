@@ -6,6 +6,8 @@
 | [Project structure](project-structure.md)           | Where code lives and the import rules                                    |
 | [Development workflow](development-workflow.md)     | Setup, daily commands, conventions, releases, pull requests              |
 | [Testing](testing.md)                               | Vitest, Playwright, production smoke, Redis integration, installer tests |
+| [Accessibility report](../accessibility-report.md)     | What is checked, known findings and what is left                         |
+| [Demo Mode](demo-mode.md)                           | Preview the dashboard with sample data and no real services              |
 | [Visual checks](visual-checks.md)                   | Screenshot comparison of the main pages and how to accept a change       |
 | [Shared UI helpers](shared-ui.md)                   | Buttons, menus, cards, focus, scroll locks and downloads                 |
 | [Arrakis design system](design-system.md)           | Palette, semantic `--ui-*` roles, shapes, type and motion for every page |
@@ -13,7 +15,9 @@
 | [GitHub branch rulesets](github-branch-rulesets.md) | Protected branches, exact required checks, and merge-queue setup         |
 | [Debugging](debugging.md)                           | Logging, request IDs, reproducing issues                                 |
 
-Also: [CONTRIBUTING.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/CONTRIBUTING.md) and [CODE\_OF\_CONDUCT.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/CODE_OF_CONDUCT.md) at the repository root, [file organization](../architecture/file-organization.md), the [repository inventory](../architecture/repository-inventory.md), and the [AI agent guide](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/AGENTS.md#ai-agent-guide) used by coding assistants.
+Also: [CONTRIBUTING.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/CODE_OF_CONDUCT.md) at the repository root,
+[file organization](../architecture/file-organization.md), the [repository inventory](../architecture/repository-inventory.md),
+and the [AI agent guide](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/AGENTS.md#ai-agent-guide) used by coding assistants.
 
 [Expansion backlog checkpoint](../project-history/expansion-backlog.md) records the sequential N001–N100 work and precise resume action.
 

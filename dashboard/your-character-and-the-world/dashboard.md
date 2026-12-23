@@ -1,4 +1,4 @@
-# Portal, status and market
+# Dashboard: portal, status and market
 
 ## Purpose
 
@@ -8,7 +8,7 @@ The signed-in landing area and the community-wide views of the world.
 
 | Page      | Route        | Shows                                                                                                                 |
 | --------- | ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| Landing   | `/`          | Public product introduction, feature overview and the way in ([below](dashboard.md#landing-page))                     |
+| Landing   | `/`          | Public product introduction, feature overview and the way in ([below](#landing-page))                                 |
 | Portal    | `/`          | World briefing (map markers, exchange stats, Landsraad), population and population history chart, your guild          |
 | Market    | `/market`    | CHOAM exchange items, aggregated by item, with prices (full precision), listings and "my listings" for your character |
 | Changelog | `/changelog` | Public release notes parsed from `CHANGELOG.md`                                                                       |
@@ -19,11 +19,15 @@ The portal supports [customizable widgets](portal-widgets.md): private order/vis
 
 Public pages keep the topbar minimal when signed out: branding and Sign in, including mobile. Signed-in visitors retain the workspace navigation, which now starts with Home, and see Open dashboard actions on the landing page instead of Discord sign-in prompts. The login page redirects an existing valid session to the dashboard.
 
-Sign-in plus the member role. Data comes from the Console with `DUNE_API_KEY` (Read on players, exchange, maps, landsraad; see [Dune Console](../getting-started/configuration/dune-console.md#suggested-key-scopes)). **My listings only ever shows orders that belong to the linked character**, and seller player IDs from the Console never reach the browser.
+Sign-in plus the member role. Data comes from the Console with `DUNE_API_KEY` (Read on players, exchange, maps, landsraad;
+see [Dune Console](../getting-started/configuration/dune-console.md#suggested-key-scopes)). **My listings only ever shows orders that belong to
+the linked character**, and seller player IDs from the Console never reach the browser.
 
 ## How it works
 
-The portal reads through a snapshot/data provider that caches Console responses in Redis (`arrakis:dashboard:snapshot`, `arrakis:read:v1:*`) so many members do not multiply Console load. Population is sampled in the background and stored for the history chart. Reads are budgeted (120/min per client, `API_GLOBAL_READ_LIMIT` globally; [rate limiting](../getting-started/configuration/rate-limiting.md)).
+The portal reads through a snapshot/data provider that caches Console responses in Redis (`arrakis:dashboard:snapshot`,
+`arrakis:read:v1:*`) so many members do not multiply Console load. Population is sampled in the background and stored for the
+history chart. Reads are budgeted (120/min per client, `API_GLOBAL_READ_LIMIT` globally; [rate limiting](../getting-started/configuration/rate-limiting.md)).
 
 ## Landing page
 
@@ -54,19 +58,19 @@ The portal reads through a snapshot/data provider that caches Console responses 
 
 Home is the first entry of the shared navigation inventory (`src/components/navigation/nav-config.ts`, `href: '/'`, `exact: true`), so the desktop bar, the active-state logic and the tests all use one source. It is shown to signed-in members only: the signed-out topbar stays branding plus Sign in, as before.
 
-* **Desktop (from 1280px):** an icon and "Home" first in the primary navigation. It is the current page (`aria-current="page"`) only on `/`, never on dashboard routes.
-* **Below 1280px:** the primary navigation is hidden, so a compact Home control sits beside notifications and the menu: icon only on phones, icon and label from 768px, always a 44px touch target with a visible focus ring. The mobile menu does not repeat it.
-* **Under 360px** the header shows only the logo mark so the three controls keep full-size targets; the link still has the accessible name "Arrakis Control home". Between 360px and 400px the wordmark is tighter.
-* Navigation uses the normal client-side link (a full document load only where a route has its own document policy, today `/status`). It works identically from every dashboard section; `tests/browser/landing.spec.ts` clicks it from the portal, character, holdings, vehicles, market, guilds, map, Live Chat, the casino and the base pages.
+- **Desktop (from 1280px):** an icon and "Home" first in the primary navigation. It is the current page (`aria-current="page"`) only on `/`, never on dashboard routes.
+- **Below 1280px:** the primary navigation is hidden, so a compact Home control sits beside notifications and the menu: icon only on phones, icon and label from 768px, always a 44px touch target with a visible focus ring. The mobile menu does not repeat it.
+- **Under 360px** the header shows only the logo mark so the three controls keep full-size targets; the link still has the accessible name "Arrakis Control home". Between 360px and 400px the wordmark is tighter.
+- Navigation uses the normal client-side link (a full document load only where a route has its own document policy, today `/status`). It works identically from every dashboard section; `tests/browser/landing.spec.ts` clicks it from the portal, character, holdings, vehicles, market, guilds, map, Live Chat, the casino and the base pages.
 
 ### Phone tab bar (#132)
 
 Below 768px signed-in members get a tab bar fixed to the bottom of the screen (`src/components/navigation/phone-tab-bar.tsx`, a navigation landmark named "Most used pages") with one tap to the **Portal**, the **Map** (the live map), the **Bank**, the **Inbox** and **Menu**, which opens the same navigation drawer as the header's menu button and returns focus to the tab when it closes.
 
-* The tabs come from the same navigation inventory as the header and sidebar (no second route list), so a destination that the inventory hides behind a feature flag is left out of the bar too. The bank tab is always there, like the bank's menu entry; while `BANK_ENABLED` is off the Bank page itself says so. The current page's tab is marked `aria-current="page"`.
-* From 768px the bar is hidden (`display: none`) and the header navigation takes over. Signed-out visitors never get it.
-* **Safe areas.** The bar pads its bottom by `env(safe-area-inset-bottom)` (and its sides by the left and right insets), so on phones with a gesture bar or home indicator the tabs sit above it. Where the browser reports no inset the padding is zero. The page reserves the same height (`--phone-tab-bar-space` on `body`), so the bar never covers the end of a page or the footer, and the sound notice in the bottom corner is lifted above it.
-* `tests/browser/phone-tab-bar.spec.ts` checks the tabs, the current-page marking, that the footer ends above the bar, the Menu tab and focus return, axe (WCAG 2 A and AA) at 375px and that the bar is hidden at 1024px and for signed-out visitors.
+- The tabs come from the same navigation inventory as the header and sidebar (no second route list), so a destination that the inventory hides behind a feature flag is left out of the bar too. The bank tab is always there, like the bank's menu entry; while `BANK_ENABLED` is off the Bank page itself says so. The current page's tab is marked `aria-current="page"`.
+- From 768px the bar is hidden (`display: none`) and the header navigation takes over. Signed-out visitors never get it.
+- **Safe areas.** The bar pads its bottom by `env(safe-area-inset-bottom)` (and its sides by the left and right insets), so on phones with a gesture bar or home indicator the tabs sit above it. Where the browser reports no inset the padding is zero. The page reserves the same height (`--phone-tab-bar-space` on `body`), so the bar never covers the end of a page or the footer, and the sound notice in the bottom corner is lifted above it.
+- `tests/browser/phone-tab-bar.spec.ts` checks the tabs, the current-page marking, that the footer ends above the bar, the Menu tab and focus return, axe (WCAG 2 A and AA) at 375px and that the bar is hidden at 1024px and for signed-out visitors.
 
 ### Dropdown menus
 
@@ -82,7 +86,8 @@ Plain CSS (`globals.css`, the map and casino stylesheets) reads the palette as `
 
 ## Limitations
 
-Values are only as fresh as the Console reports and the cache allows. Features the Console does not support (an unreachable exchange, no realtime agent) are reported as unavailable instead of failing the page.
+Values are only as fresh as the Console reports and the cache allows. Features the Console does not support (an unreachable
+exchange, no realtime agent) are reported as unavailable instead of failing the page.
 
 ## Troubleshooting
 
@@ -116,9 +121,9 @@ The same worker also records the health observation for the health and restart t
 
 `HOLIDAY_THEME` controls the seasonal looks (`auto` by default). With the Christmas look on:
 
-* A banner counts down from December 1 to 12:00 AM Eastern Time on December 25. On December 25 it offers a gift to unwrap: a thank-you message and a keepsake card, with no in-game reward. It is gone from December 26 and returns the next December. The dates are in `src/features/holiday/event.ts`.
-* Santa's sleigh flies across now and then. It never blocks clicks, and it stays away when motion is reduced.
-* The corner pines (wider screens only) flicker light by light.
+- A banner counts down from December 1 to 12:00 AM Eastern Time on December 25. On December 25 it offers a gift to unwrap: a thank-you message and a keepsake card, with no in-game reward. It is gone from December 26 and returns the next December. The dates are in `src/features/holiday/event.ts`.
+- Santa's sleigh flies across now and then. It never blocks clicks, and it stays away when motion is reduced.
+- The corner pines (wider screens only) flicker light by light.
 
 To preview another moment while developing, set `HOLIDAY_CLOCK`, for example `2026-12-25T12:00:00-05:00`. It is ignored in production.
 

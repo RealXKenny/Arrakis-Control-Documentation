@@ -6,8 +6,8 @@ The **Guilds** page (`/guilds`) has two tabs: **Recruiting** (the recruitment di
 
 Each guild adds up four amounts over its members. They come from the records the player boards already keep, so a guild's totals always match its members' rows on those boards:
 
-| Category     | This week (since Monday 12:00 AM New York time)                                                                                                 | All time                                                                   |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Category     | This week (since Monday 12:00 AM New York time)                                                                     | All time                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Solaris      | Weekly Solaris gain from the [Solaris weekly board](../leaderboards-and-rewards/solaris-leaderboard.md) (weekly prizes paid out are not a gain) | Solaris the members hold now: banked, carried and stored at owned bases    |
 | Playtime     | Time played this week, from the [playtime race](../leaderboards-and-rewards/weekly-races.md)                                                    | The Console's total playtime, from the same record                         |
 | PvP kills    | Kills this week, from the [PvP race](../leaderboards-and-rewards/weekly-races.md)                                                               | The Console's total PvP kills, from the same record                        |
@@ -35,5 +35,5 @@ Character ids stay on the server: the stored view holds only guild ids, guild na
 
 ## Limits
 
-* Amounts follow the player boards' own rules and timing: Solaris every 30 seconds to 10 minutes, races every five minutes, dungeon runs every minute, rosters every 15 minutes, and the board itself every ten minutes.
-* Removing the tally key resets the all-time dungeon column to the weeks still kept.
+- Amounts follow the player boards' own rules and timing: Solaris every 30 seconds to 10 minutes, races every five minutes, dungeon runs every minute, rosters every 15 minutes, and the board itself every ten minutes.
+- Removing the tally key resets the all-time dungeon column to the weeks still kept.

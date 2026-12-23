@@ -6,7 +6,7 @@ Every slash command the bot registers, generated from the bot's own command defi
 Most member commands answer privately. Commands that read the dashboard (`/bank`, `/bounty`, `/market-history`, `/leaderboard`, `/roadmap`, `/changelog`) need `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`. Owner commands only run for members with the `OWNER_ROLE_ID` role, whatever Discord shows.
 {% endhint %}
 
-How each feature behind these commands works is in the [feature reference](features/features/); a member cheat sheet is in the game guides under **Every member command**.
+How each feature behind these commands works is in the [feature reference](features/features); a member cheat sheet is in the game guides under **Every member command**.
 
 ## Community
 
