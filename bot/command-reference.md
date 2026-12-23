@@ -227,6 +227,18 @@ Follow friends and get a DM when they log into the game.
 | `/friends hide`   | –        | Stop others from following your linked character.             |
 | `/friends show`   | –        | Let others follow your linked character again.                |
 
+### /gifts
+
+A secret holiday gift exchange. The bot only matches members; what they give each other is up to them.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/gifts join` | `wishlist` (optional) | Join, or change your wishlist. |
+| `/gifts leave` | | Leave before the draw. |
+| `/gifts status` | | Whether you joined, and who you are giving to. |
+| `/gifts draw` | | Manage Server: match everyone and DM each member their person. Needs at least 3. |
+| `/gifts reset` | | Manage Server: clear the exchange. |
+
 ### /crowd-alerts
 
 Get a DM when the game server becomes quiet enough to join, or busy.
