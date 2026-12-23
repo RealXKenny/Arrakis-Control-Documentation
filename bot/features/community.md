@@ -128,3 +128,7 @@ With `GAME_NEWS_CHANNEL_ID` set, the bot checks the official Dune: Awakening ann
 ## Anniversaries
 
 With `ANNIVERSARY_DATE` and the hall of fame channel set, the bot posts a yearly celebration.
+
+## Builds, loans, tournaments and clips
+
+`/build list` and `/build show` read shared builds. `/loan` records Solari lent between members (nothing is moved). `/tournament` handles signups and brackets, with staff actions for configured staff roles. `/clip` shares video links and votes. All four need the dashboard connection.

@@ -307,6 +307,51 @@ Ask an experienced player for help in a thread.
 | --- | --- | --- |
 | `/mentor` | `question` | Ask an experienced player for help in a thread. |
 
+### /build
+
+See shared gear, skill and vehicle builds.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/build list` | – | See the shared builds. |
+| `/build show` | `id` | Show one build. |
+
+### /loan
+
+Record a Solari loan between members.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/loan list` | – | See your loans. |
+| `/loan offer` | `member` `amount` `[due]` | Offer a loan to a member. |
+| `/loan accept` | `id` | Accept a loan offered to you. |
+| `/loan decline` | `id` | Decline a loan offered to you. |
+| `/loan repaid` | `id` `amount` | Record a repayment you received. |
+
+### /tournament
+
+Join tournaments and see the brackets.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/tournament list` | – | See the tournaments. |
+| `/tournament join` | `id` | Sign up. |
+| `/tournament leave` | `id` | Withdraw before it starts. |
+| `/tournament bracket` | `id` | See entrants or the bracket. |
+| `/tournament create` | `name` | Staff: open signups for a tournament. |
+| `/tournament start` | `id` | Staff: close signups and draw the bracket. |
+| `/tournament winner` | `id` `name` | Staff: record who won a match. |
+
+### /clip
+
+Share gameplay clips and vote for them.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/clip top` | – | See the top clips. |
+| `/clip submit` | `title` `url` | Share a clip. |
+| `/clip vote` | `id` | Vote for a clip, or take your vote back. |
+
 ## Economy and trading
 
 ### /bank

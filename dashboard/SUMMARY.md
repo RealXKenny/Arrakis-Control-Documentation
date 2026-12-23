@@ -100,6 +100,7 @@
 * [Event submissions and judging](community/event-submissions.md)
 * [Community calendar](community/community-calendar.md)
 * [Jobs board](community/jobs-board.md)
+* [Builds, loans, tournaments and clips](community/builds-loans-tournaments-clips.md)
 * [Announcements and awards](community/announcements-and-awards.md)
 * [Community seasons and the season pass](community/community-seasons.md)
 * [Automatic seasons](community/automatic-seasons.md)
