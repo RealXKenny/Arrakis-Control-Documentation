@@ -84,7 +84,7 @@ The chatbot can run a real AI model inside the bot, so it can hold a conversatio
 | `CHATBOT_AI_MODEL` | Model                           | Download     | Memory for the server | Reply time on 16 CPU threads |
 | ------------------ | ------------------------------- | ------------ | --------------------- | ---------------------------- |
 | `small` (default)  | Llama 3.2 3B Instruct, Q4\_K\_M | about 2 GB   | 8 GB                  | roughly 4 to 10 seconds      |
-| `large`            | Qwen 2.5 7B Instruct, Q4\_K\_M  | about 4.7 GB | 12 GB                 | roughly 12 to 30 seconds     |
+| `large`            | Qwen 3.5 9B, Q4\_K\_M           | about 5.7 GB | 12 GB                 | roughly 15 to 40 seconds     |
 
 If an AI setting is wrong, only the AI model stays off: the console shows a warning naming the setting, and the bot and the rest of the chatbot run normally.
 
@@ -98,6 +98,13 @@ How it answers with the model:
 * Answers to questions nobody asked the bot (automatic answers) never use the model.
 * The model stays fully in memory while the bot runs, so it is never slow to wake up. A message that arrives while it is still loading waits up to 45 seconds for it.
 * Before loading, the bot checks how much of the server's memory is still free and refuses to load a model that wouldn't fit, so it can't crash the bot by running out of memory.
+
+On a **new** Pterodactyl server with `CHATBOT_AI=true` already set in the egg variables, the installer downloads the model
+during install, so the first start doesn't have to. It needs the disk space up front. An existing server downloads it at
+the next start, as before.
+
+The model does not rely on its own memory for game questions: the bot hands it matching articles from a bundled copy of
+the Dune: Awakening wiki (about 1,900 pages), along with what it finds online.
 
 Shard 0 downloads and loads the model at startup. Any other shard that serves your server loads its own copy on its first message.
 
@@ -140,6 +147,14 @@ The chatbot has a mood for the server and a rapport with each member:
 
 Its mood and rapport are saved in PostgreSQL, so they survive restarts.
 
+## Answer feedback
+
+Set `CHATBOT_FEEDBACK=true` (and a database) to put 👍 and 👎 under answers. Only the member who asked can press them.
+Nothing is saved until they do; then the question, the answer and the verdict are kept, and the member is told staff can
+see them. Staff use `/chat feedback` for the last 30 days: how many answers were rated each way and the newest ones
+rated 👎. Deleting an answer deletes its rating, and `/chat optout` deletes a member's ratings. Private `/chat ask`
+answers have no buttons.
+
 ## Teaching it
 
 Staff (the server owner, anyone with Manage Server, or a configured staff role) can teach it answers.
@@ -180,6 +195,7 @@ Players can ask it from inside the game too: a map chat message that starts with
 | `CHATBOT_GAME_WIKI_URL`         | `https://awakening.wiki`  | Dune: Awakening game wiki, searched first (https), or `none`.                                                                                                                                                                                                                     |
 | `CHATBOT_WEB_WIKI_URL`          | `https://dune.fandom.com` | Dune lore wiki searched after the game wiki (https), or `none`.                                                                                                                                                                                                                   |
 | `CHATBOT_WEB_PER_MINUTE`        | `20`                      | Most web lookups a minute for the whole bot.                                                                                                                                                                                                                                      |
+| `CHATBOT_FEEDBACK` | `false` | 👍 and 👎 under answers, shown to staff by `/chat feedback`. |
 | `CHATBOT_WEB_AUTO`              | `false`                   | Also use the internet for unasked answers.                                                                                                                                                                                                                                        |
 | `CHATBOT_AI`                    | `false`                   | Run the chatbot's own AI model inside the bot.                                                                                                                                                                                                                                    |
 | `CHATBOT_AI_MODEL`              | `small`                   | `small`, `large`, `hf:owner/repo/file.gguf` or `hf:owner/repo:quant`.                                                                                                                                                                                                             |
@@ -208,3 +224,11 @@ For 10 minutes after each answer, the bot keeps your last few messages in mind, 
 The second question is answered as "how cold does the Polar Sink get at night?". Short follow-ups such as "and what about X?", "how about X?" and "and X?" swap X into your previous question; it works for game questions, lookups such as weather ("weather in London", then "what about Paris?") and dictionary or Steam questions. Small talk in between ("thanks!") doesn't lose your question. With its own AI model on, the model also sees the last four exchanges.
 
 Answers that used earlier messages have a **Start fresh** button. Only the member the answer was for can press it; it makes the bot forget that conversation, so the next question starts on its own. Saying "start over", "reset" or "new topic" does the same, also in game chat. After 10 minutes without a question the conversation is forgotten anyway. Conversations are kept in memory only, never saved, and are forgotten on a restart.
+
+## Dashboard links in chatbot answers
+
+With `DASHBOARD_URL` set, a chatbot answer about the market, bank, casino, achievements, map, guilds, events, vehicles or bases ends with a link to that dashboard page. Answers in game chat have no link.
+
+## Patch notes in the chatbot
+
+The chatbot reads the three newest patch notes from Funcom's site, at most every six hours, and answers questions about them with a short extract and the article's link.

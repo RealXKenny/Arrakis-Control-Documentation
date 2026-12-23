@@ -8,6 +8,7 @@ The dashboard's HTTP APIs exist to serve its own web UI, and are documented so o
 
 | Page                                | Endpoints                                                     |
 | ----------------------------------- | ------------------------------------------------------------- |
+| [All routes](routes.md)             | Every route and its methods, generated from the source        |
 | [Authentication](authentication.md) | Sign-in routes, session check, set password                   |
 | [Players](players.md)               | `/api/player`, portal world, bases export/import/preview      |
 | [Guilds](guilds.md)                 | Directory, requirements, applications, chat, members, support |

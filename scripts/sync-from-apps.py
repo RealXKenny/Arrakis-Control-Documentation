@@ -19,7 +19,7 @@ What it does, for each space (dashboard <- dashboard docs/, bot <- bot guides/, 
 Run `python .github/scripts/check-front-matter.py bot dashboard game-guides` and
 `python .github/scripts/check-links.py home bot dashboard game-guides` afterwards.
 """
-import argparse, importlib.util, json, os, pathlib, re, shutil, sys, urllib.parse
+import argparse, importlib.util, json, os, pathlib, posixpath, re, shutil, sys, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GITHUB = {"bot": "RealXKenny/Arrakis-Control-Bot", "dashboard": "RealXKenny/Arrakis-Control-Dashboard"}
@@ -45,16 +45,71 @@ def keep(space, rel):
 
 def copy_space(space, source):
     target = ROOT / space
-    saved = {}
+    saved, previous = {}, {}
+    menu_pages = set(load_layout(space).values())
     for path in target.rglob("*"):
         rel = path.relative_to(target)
-        if path.is_file() and keep(space, rel):
+        if path.is_file() and rel.as_posix() in menu_pages:
+            previous[rel.as_posix()] = path.read_bytes()
+        if path.is_file() and (keep(space, rel) or rel.parts[0] == ".gitbook"):
             saved[rel] = path.read_bytes()
     shutil.rmtree(target, ignore_errors=True)
     shutil.copytree(source, target)
     for rel, data in saved.items():
         (target / rel).parent.mkdir(parents=True, exist_ok=True)
         (target / rel).write_bytes(data)
+    return previous
+
+
+def load_layout(space):
+    """Where the site menu keeps each synced page: {path in the app: path on the site}. GitBook moved the dashboard
+    pages into menu folders, so the sync writes each page where SUMMARY.md links to it."""
+    path = ROOT / ".github" / "gitbook-layout.json"
+    return json.loads(path.read_text("utf-8")).get(space, {}) if path.exists() else {}
+
+
+def apply_layout(space, space_dir, layout, previous):
+    """Move synced pages to their menu folders and re-point relative links. `previous` holds the site pages' bytes."""
+    if not layout:
+        return
+    moved = {}
+    for source, target in layout.items():
+        old, new = space_dir / source, space_dir / target
+        if keep(space, pathlib.Path(source)) and target in previous:
+            # A page written for this site: the copy in the menu folder is the current one.
+            new.parent.mkdir(parents=True, exist_ok=True)
+            new.write_bytes(previous[target])
+            old.unlink(missing_ok=True)
+        elif old.is_file():
+            new.parent.mkdir(parents=True, exist_ok=True)
+            old.replace(new)
+            moved[target] = source
+    for page in space_dir.rglob("*.md"):
+        rel = page.relative_to(space_dir).as_posix()
+        # Pages kept from the site already link within the menu folders; SUMMARY.md is edited by hand.
+        if rel == "SUMMARY.md" or (rel in previous and rel not in moved):
+            continue
+        origin = posixpath.dirname(moved.get(rel, rel))
+
+        def relink(m):
+            url = m.group(2)
+            if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:|^#|^/", url):
+                return m.group(0)
+            path, mark, anchor = url.partition("#")
+            if not path:
+                return m.group(0)
+            resolved = posixpath.normpath(posixpath.join(origin, path))
+            if resolved.startswith(".."):
+                return m.group(0)
+            target = layout.get(resolved, resolved)
+            if not (space_dir / target).exists():
+                return m.group(0)
+            return m.group(1) + posixpath.relpath(target, posixpath.dirname(rel) or ".") + mark + anchor + m.group(3)
+
+        old = page.read_text("utf-8")
+        new = outside_code(old, lambda c: re.sub(r"(\]\()([^)\s]+)((?:\s+\"[^\"]*\")?\))", relink, c))
+        if new != old:
+            page.write_text(new, "utf-8")
 
 
 def yaml_value(value):
@@ -297,7 +352,7 @@ def main():
         source = repos[app] / folder
         if not source.is_dir():
             sys.exit(f"{source} not found")
-        copy_space(space, source)
+        previous = copy_space(space, source)
         space_dir = ROOT / space
         for page in space_dir.rglob("*.md"):
             if keep(space, page.relative_to(space_dir)):
@@ -311,6 +366,7 @@ def main():
         if space == "bot":
             for heading in split_bot_features(space_dir):
                 print(f"New bot feature section, add it to BOT_FEATURE_PAGES: {heading}")
+        apply_layout(space, space_dir, load_layout(space), previous)
         listed = summary_paths(space_dir)
         if listed is not None:
             for page in sorted(space_dir.rglob("*.md")):

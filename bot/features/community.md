@@ -97,3 +97,46 @@ Staff (the configured staff roles) manage a server's templates with `/server lfg
 
 Names are matched without regard to case or extra spaces. A server offers at most 25 templates, the ready-made ones it still shows included, because Discord lists at most 25 choices. Templates are kept in PostgreSQL (`bot_lfg_templates`, created by the bot; dropping the table brings back the ready-made templates and removes the server's own). Changes show in `/lfg` at once on the shard that made them, and within a minute elsewhere. Needs `DATABASE_URL`.
 
+## New Year countdown
+
+With `NEW_YEAR_CHANNEL_ID` set, the bot posts the days left to the New Year once a day from December 26, at or after noon Eastern, and a greeting just after midnight New York time on January 1. It needs `DATABASE_URL`.
+
+## Twitch announcements
+
+The bot posts in one channel when a listed Twitch channel goes live: the streamer, the game, the title and the link. It checks every three minutes, posts each stream once and mentions nobody. Set `TWITCH_ANNOUNCE_CHANNEL_ID`, `TWITCH_CHANNELS`, `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`; with no channel set it stays off.
+
+## Game news
+
+With `GAME_NEWS_CHANNEL_ID` set, the bot checks the official Dune: Awakening announcements on Steam every 30 minutes and posts each new one once. Announcements older than three days are never posted. It needs `DATABASE_URL`.
+
+## Holiday giveaway series
+
+`/giveaway series prizes:… starts:…` schedules one day-long giveaway per prize, a day apart. Separate 2 to 12 prizes with semicolons. Each has one winner and no entry rules. Staff can end or cancel any of them with `/giveaway end`.
+
+## Community awards
+
+`/award list` shows the awards, your vote and, once voting has closed, the winners. `/award vote` casts or changes your vote. The awards are the same ones as on the dashboard, where administrators open and close them. It needs the dashboard connection.
+
+## Mentor threads
+
+`/mentor question:…` opens a thread in the current text channel for the question. Set `MENTOR_ROLE_ID` to ping your experienced players.
+
+## Jobs board
+
+`/job list|post|take|done|release|cancel` uses the same board as the dashboard's Jobs page.
+
+## Anniversaries
+
+With `ANNIVERSARY_DATE` and the hall of fame channel set, the bot posts a yearly celebration.
+
+## Builds, loans, tournaments and clips
+
+`/build list` and `/build show` read shared builds. `/loan` records Solari lent between members (nothing is moved). `/tournament` handles signups and brackets, with staff actions for configured staff roles. `/clip` shares video links and votes. All four need the dashboard connection.
+
+`/achievements` also lists your dungeon runs and specialization levels from the game when the dashboard has the game database connected and your character is linked. Only you see your in-game figures.
+
+`/unwrapped` shows your own year privately: dungeon records, Solari rank and level change from the dashboard. It needs a linked character.
+
+## Guild roster posts
+
+Set `GUILD_ROSTER_CHANNEL_ID` and the bot keeps one message per in-game guild in that channel, listing character names with officers (⭐) first. It checks every 30 minutes and edits only its own roster messages. Use a channel only the bot posts in, because it looks for its messages among the last 100.

@@ -58,6 +58,7 @@ Discord account is [linked to a character](#linking-your-character); staff pages
 | Feature | Where | What it does |
 | --- | --- | --- |
 | [Guilds](guilds.md) | `/guilds`, `/guild` | The guild directory and your guild's home page. |
+| [Jobs board](../community/jobs-board.md) | `/jobs`, `/job` in Discord | Contracts and crafting orders members post and take on. |
 | [Recruitment and applications](guild-recruitment.md) | `/guilds`, `/guild` | Post openings and review applicants. |
 | [Projects, crafting and shared supplies](guild-projects.md) | `/guild` → **Projects** | Plan builds, stockpiles and crafting orders together. |
 | [Operations and logistics](guild-logistics.md) | `/guild` → **Logistics** | Briefings, waypoints, convoys and after-action reports. |
@@ -92,6 +93,7 @@ Discord account is [linked to a character](#linking-your-character); staff pages
 | [Discord bot page](bot-control.md) | Administrators | Pause bot modules, refresh panels, post announcements and change the bot's settings. |
 | [Owner database viewer](../administration/database-viewer.md) | Owners | Browse Redis and the bot's PostgreSQL read-only. |
 | [Moderator case workspace](moderator-cases.md) | Moderators | Cases, notes and evidence for member reports. |
+| [Tickets on the dashboard](support-tickets.md) | Staff | Read, answer, claim, close and reopen support tickets. |
 | [Player assistance](player-assistance.md) | Staff | Help a player with a stuck transfer or a lost item. |
 | [Audit logs](audit-logs.md) | Administrators | Who did what, and when. |
 | [Service status board](service-monitoring.md) | Everyone, staff detail | Uptime of the game server, the Console and the bot. |

@@ -11,6 +11,7 @@
   * [Quick start](getting-started/getting-started/quick-start.md)
   * [First run](getting-started/getting-started/first-run.md)
   * [End-to-end setup with RedBlink](getting-started/getting-started/end-to-end-redblink-setup.md)
+  * [Setting up a new community](getting-started/getting-started/new-community.md)
 * [Installation](getting-started/installation/README.md)
   * [Pterodactyl](getting-started/installation/pterodactyl.md)
   * [Production on Linux or Windows](getting-started/installation/production.md)
@@ -46,6 +47,7 @@
 * [Vehicles](your-character-and-the-world/vehicles.md)
 * [Fleet tools and expeditions](your-character-and-the-world/vehicle-expeditions.md)
 * [Live map](your-character-and-the-world/maps.md)
+* [PvP hot spots and explorers](your-character-and-the-world/game-records.md)
 * [Live map stream](your-character-and-the-world/live-map-stream.md)
 * [Live game chat](your-character-and-the-world/live-chat.md)
 * [Notifications](your-character-and-the-world/notifications.md)
@@ -85,6 +87,7 @@
 ## Guilds
 
 * [Guilds](guilds/guilds.md)
+* [Guild dues and activity](guilds/guild-dues.md)
 * [Recruitment and applications](guilds/guild-recruitment.md)
 * [Guild leaderboards](guilds/guild-leaderboards.md)
 * [Projects, crafting and shared supplies](guilds/guild-projects.md)
@@ -96,6 +99,9 @@
 * [Event registration and waiting lists](community/event-registration.md)
 * [Event submissions and judging](community/event-submissions.md)
 * [Community calendar](community/community-calendar.md)
+* [Jobs board](community/jobs-board.md)
+* [Builds, loans, tournaments and clips](community/builds-loans-tournaments-clips.md)
+* [Announcements and awards](community/announcements-and-awards.md)
 * [Community seasons and the season pass](community/community-seasons.md)
 * [Automatic seasons](community/automatic-seasons.md)
 * [Advent calendar](community/advent-calendar.md)
@@ -123,6 +129,7 @@
 * [Ticket transcripts](staff-tools/ticket-transcripts.md)
 * [Owner database viewer](staff-tools/database-viewer.md)
 * [Moderator case workspace](staff-tools/moderator-cases.md)
+* [Tickets on the dashboard](features/support-tickets.md)
 * [Player assistance](staff-tools/player-assistance.md)
 * [Audit logs](staff-tools/audit-logs.md)
 * [Session management](staff-tools/session-management.md)
@@ -132,6 +139,7 @@
 * [Administration](running-the-dashboard/administration/README.md)
   * [Backups and restore](running-the-dashboard/administration/backups.md)
   * [Maintenance](running-the-dashboard/administration/maintenance.md)
+  * [Owner guide](running-the-dashboard/administration/owner-guide.md)
   * [Monitoring](running-the-dashboard/administration/monitoring.md)
   * [Service status board](running-the-dashboard/administration/service-monitoring.md)
   * [Disaster recovery](running-the-dashboard/administration/disaster-recovery.md)
@@ -173,6 +181,7 @@
   * [Server, maps, market and bot](api/api/server.md)
   * [Errors](api/api/errors.md)
   * [Rate limits](api/api/rate-limits.md)
+  * [All routes](api/api/routes.md)
 
 ## Development
 
@@ -183,6 +192,7 @@
   * [Design system](development/development/design-system.md)
   * [Shared UI helpers](development/development/shared-ui.md)
   * [Testing](development/development/testing.md)
+  * [Demo Mode](development/development/demo-mode.md)
   * [Visual checks](development/development/visual-checks.md)
   * [Debugging](development/development/debugging.md)
   * [GitHub Actions](development/development/github-actions.md)
