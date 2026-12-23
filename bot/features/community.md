@@ -104,3 +104,27 @@ With `NEW_YEAR_CHANNEL_ID` set, the bot posts the days left to the New Year once
 ## Twitch announcements
 
 The bot posts in one channel when a listed Twitch channel goes live: the streamer, the game, the title and the link. It checks every three minutes, posts each stream once and mentions nobody. Set `TWITCH_ANNOUNCE_CHANNEL_ID`, `TWITCH_CHANNELS`, `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`; with no channel set it stays off.
+
+## Game news
+
+With `GAME_NEWS_CHANNEL_ID` set, the bot checks the official Dune: Awakening announcements on Steam every 30 minutes and posts each new one once. Announcements older than three days are never posted. It needs `DATABASE_URL`.
+
+## Holiday giveaway series
+
+`/giveaway series prizes:… starts:…` schedules one day-long giveaway per prize, a day apart. Separate 2 to 12 prizes with semicolons. Each has one winner and no entry rules. Staff can end or cancel any of them with `/giveaway end`.
+
+## Community awards
+
+`/award list` shows the awards, your vote and, once voting has closed, the winners. `/award vote` casts or changes your vote. The awards are the same ones as on the dashboard, where administrators open and close them. It needs the dashboard connection.
+
+## Mentor threads
+
+`/mentor question:…` opens a thread in the current text channel for the question. Set `MENTOR_ROLE_ID` to ping your experienced players.
+
+## Jobs board
+
+`/job list|post|take|done|release|cancel` uses the same board as the dashboard's Jobs page.
+
+## Anniversaries
+
+With `ANNIVERSARY_DATE` and the hall of fame channel set, the bot posts a yearly celebration.

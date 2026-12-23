@@ -87,6 +87,7 @@
 ## Guilds
 
 * [Guilds](guilds/guilds.md)
+* [Guild dues and activity](guilds/guild-dues.md)
 * [Recruitment and applications](guilds/guild-recruitment.md)
 * [Guild leaderboards](guilds/guild-leaderboards.md)
 * [Projects, crafting and shared supplies](guilds/guild-projects.md)
@@ -99,6 +100,7 @@
 * [Event submissions and judging](community/event-submissions.md)
 * [Community calendar](community/community-calendar.md)
 * [Jobs board](community/jobs-board.md)
+* [Announcements and awards](community/announcements-and-awards.md)
 * [Community seasons and the season pass](community/community-seasons.md)
 * [Automatic seasons](community/automatic-seasons.md)
 * [Advent calendar](community/advent-calendar.md)
