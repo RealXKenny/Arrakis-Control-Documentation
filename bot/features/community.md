@@ -132,3 +132,5 @@ With `ANNIVERSARY_DATE` and the hall of fame channel set, the bot posts a yearly
 ## Builds, loans, tournaments and clips
 
 `/build list` and `/build show` read shared builds. `/loan` records Solari lent between members (nothing is moved). `/tournament` handles signups and brackets, with staff actions for configured staff roles. `/clip` shares video links and votes. All four need the dashboard connection.
+
+`/achievements` also lists your dungeon runs and specialization levels from the game when the dashboard has the game database connected and your character is linked. Only you see your in-game figures.
