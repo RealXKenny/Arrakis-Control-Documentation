@@ -46,7 +46,7 @@ Console.
 
 ## Get help
 
-* Join the community on [Discord](https://discord.gg/UaFvK5ebGU) and open a ticket.
+* Join the community on [Discord](https://discord.gg/crimsonskies) and open a ticket.
 * Report a bug or ask for a feature on GitHub:
   [bot](https://github.com/RealXKenny/Arrakis-Control-Bot/issues) ·
   [dashboard](https://github.com/RealXKenny/Arrakis-Control-Dashboard/issues).

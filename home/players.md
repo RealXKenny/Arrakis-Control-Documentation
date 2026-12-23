@@ -9,7 +9,7 @@ every day.
 {% step %}
 ### Join the Discord
 
-Join the community on [Discord](https://discord.gg/UaFvK5ebGU). You get the member role as soon as you accept the
+Join the community on [Discord](https://discord.gg/crimsonskies). You get the member role as soon as you accept the
 server's rules.
 {% endstep %}
 
