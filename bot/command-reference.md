@@ -186,6 +186,8 @@ Choose which DMs the bot sends you: upkeep, market, reminders, events and more.
 | --------- | ------- | ------------------------------------------------------------------------------- |
 | `/notify` | –       | Choose which DMs the bot sends you: upkeep, market, reminders, events and more. |
 
+The panel also has a menu that snoozes one kind for a week. The same menu wakes it early.
+
 ### /language
 
 Choose the language Arrakis Control answers you in, here and on the dashboard.
