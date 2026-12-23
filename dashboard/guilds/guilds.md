@@ -155,3 +155,7 @@ Guild data lives in Redis under one hash tag (`{guilds}`); in Cluster mode it si
 ## Related
 
 [Recruitment](guild-recruitment.md) · [API: guilds](../api/api/guilds.md) · [Notifications](../your-character-and-the-world/notifications.md)
+
+## Export guild data
+
+Under **My Guild**, **Download as JSON** saves the roster, noticeboard, checklists, projects, resource requests, operations and polls that you can already see. A section that cannot be read is named in the file. The guild bank has its own CSV download.

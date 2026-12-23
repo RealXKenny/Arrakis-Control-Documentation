@@ -98,6 +98,7 @@
 * [Event registration and waiting lists](community/event-registration.md)
 * [Event submissions and judging](community/event-submissions.md)
 * [Community calendar](community/community-calendar.md)
+* [Jobs board](community/jobs-board.md)
 * [Community seasons and the season pass](community/community-seasons.md)
 * [Automatic seasons](community/automatic-seasons.md)
 * [Advent calendar](community/advent-calendar.md)
