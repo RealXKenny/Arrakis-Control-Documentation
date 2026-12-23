@@ -58,7 +58,7 @@ Discord account is [linked to a character](#linking-your-character); staff pages
 | Feature | Where | What it does |
 | --- | --- | --- |
 | [Guilds](guilds.md) | `/guilds`, `/guild` | The guild directory and your guild's home page. |
-| [Jobs board](jobs-board.md) | `/jobs`, `/job` in Discord | Contracts and crafting orders members post and take on. |
+| [Jobs board](../community/jobs-board.md) | `/jobs`, `/job` in Discord | Contracts and crafting orders members post and take on. |
 | [Recruitment and applications](guild-recruitment.md) | `/guilds`, `/guild` | Post openings and review applicants. |
 | [Projects, crafting and shared supplies](guild-projects.md) | `/guild` → **Projects** | Plan builds, stockpiles and crafting orders together. |
 | [Operations and logistics](guild-logistics.md) | `/guild` → **Logistics** | Briefings, waypoints, convoys and after-action reports. |
