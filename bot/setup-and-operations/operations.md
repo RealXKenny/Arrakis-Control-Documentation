@@ -30,6 +30,8 @@ ready=yes | ping=48ms | loop p99=12ms max=40ms | heap=180MB rss=310MB | db=up (i
 
 Set `HEALTH_FILE` (for example `/home/container/health.json`) to have the bot rewrite the same data as JSON each interval. A container health check can read `ready` from it and treat a file older than three intervals as unhealthy. The bot opens no network port.
 
+Set `RESOURCE_REPORT_FILE` (for example `/home/container/resource-report.md`) for a report of memory, processor and disk use: the average and peak of one reading an hour, per day, for the last 30 days. Use it to size hosting.
+
 ## Crash reports for staff
 
 Set `CRASH_REPORT_CHANNEL_ID` (also on the dashboard's **Discord bot** page, under Staff and moderation) to a private staff channel and the bot posts a short **Bot error report** there whenever a command, autocomplete, context menu, button, menu, form or event listener fails with an unexpected error. Each report says:
