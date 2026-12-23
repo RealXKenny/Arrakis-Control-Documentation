@@ -43,4 +43,4 @@ Every change is in the [release notes](https://docs.crimson-skies.org/dashboard/
 
 ## Source and support
 
-The bot is open source at [RealXKenny/Arrakis-Control-Bot](https://github.com/RealXKenny/Arrakis-Control-Bot). Ask for help on [Discord](https://discord.gg/UaFvK5ebGU) or open an [issue](https://github.com/RealXKenny/Arrakis-Control-Bot/issues).
+The bot is open source at [RealXKenny/Arrakis-Control-Bot](https://github.com/RealXKenny/Arrakis-Control-Bot). Ask for help on [Discord](https://discord.gg/crimsonskies) or open an [issue](https://github.com/RealXKenny/Arrakis-Control-Bot/issues).

@@ -186,6 +186,7 @@
 ## Development
 
 * [Development](development/development/README.md)
+* [Accessibility report](development/accessibility-report.md)
   * [Development workflow](development/development/development-workflow.md)
   * [Architecture](development/development/architecture.md)
   * [Project structure](development/development/project-structure.md)

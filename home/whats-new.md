@@ -3,6 +3,31 @@
 Highlights of the latest releases. Every change is in the full release notes:
 [dashboard](https://docs.crimson-skies.org/dashboard/changelog/dashboard) · [bot](https://docs.crimson-skies.org/dashboard/changelog/bot).
 
+## Bot and dashboard 3.0.2
+
+### For players
+
+* **Jobs board.** Post contracts and crafting orders, or take one on, on the dashboard's Jobs page or with `/job`.
+* **Builds, loans, tournaments and clips**, shared between the dashboard and Discord.
+* **Christmas on the dashboard.** A countdown from December 1 and a gift to unwrap on December 25.
+* **Your year and your week.** `/unwrapped` shows your year in review, and Your week lists what is coming up.
+
+### For staff
+
+* **Tickets on the dashboard.** Read, answer, claim and close support tickets under Moderation.
+* **Guild tools.** Checklists, dues and activity, roster posts and a JSON export of your guild's records.
+
+## Bot and dashboard 3.0.1
+
+* A public **roadmap** and a **game database**.
+* **Ticket tools** for staff, cross-channel spam protection, `/trivia`, `/lyrics` and a weekly hall of fame.
+* Bank history, bounty lists and a daily market report.
+
+## Bot and dashboard 3.0.0
+
+* **A new look** for the dashboard, with a public front page you can reorder.
+* `/temprole`, `/report-scam`, `/friends online`, `/duty` and saved staff answers.
+
 ## Bot and dashboard 2.1.1
 
 ### For players

@@ -183,7 +183,11 @@
     "troubleshooting/discord-login.md": "running-the-dashboard/troubleshooting/discord-login.md",
     "troubleshooting/pterodactyl-errors.md": "running-the-dashboard/troubleshooting/pterodactyl-errors.md",
     "troubleshooting/redis-errors.md": "running-the-dashboard/troubleshooting/redis-errors.md",
-    "troubleshooting/startup-errors.md": "running-the-dashboard/troubleshooting/startup-errors.md"
+    "troubleshooting/startup-errors.md": "running-the-dashboard/troubleshooting/startup-errors.md",
+    "features/guild-dues.md": "guilds/guild-dues.md",
+    "features/jobs-board.md": "community/jobs-board.md",
+    "features/builds-loans-tournaments-clips.md": "community/builds-loans-tournaments-clips.md",
+    "features/announcements-and-awards.md": "community/announcements-and-awards.md"
   },
   "bot": {
     "automatic-updates.md": "setup-and-operations/automatic-updates.md",
