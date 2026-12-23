@@ -21,6 +21,8 @@ or Player Report.
    finds earlier tickets like the one you are in.
 3. Close the ticket when it is solved. The member gets the transcript by DM with a button to rate the support.
 
+You can also work tickets from the dashboard under **Moderation → Tickets**: see "Tickets on the dashboard" in the dashboard documentation. Closed tickets can be reopened there.
+
 If the AI ticket helper is on, it answers first and hands over to staff when it is unsure or the member asks for a
 person.
 

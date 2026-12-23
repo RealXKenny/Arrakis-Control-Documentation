@@ -125,6 +125,7 @@
 * [Ticket transcripts](staff-tools/ticket-transcripts.md)
 * [Owner database viewer](staff-tools/database-viewer.md)
 * [Moderator case workspace](staff-tools/moderator-cases.md)
+* [Tickets on the dashboard](features/support-tickets.md)
 * [Player assistance](staff-tools/player-assistance.md)
 * [Audit logs](staff-tools/audit-logs.md)
 * [Session management](staff-tools/session-management.md)

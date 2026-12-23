@@ -92,6 +92,7 @@ Discord account is [linked to a character](#linking-your-character); staff pages
 | [Discord bot page](bot-control.md) | Administrators | Pause bot modules, refresh panels, post announcements and change the bot's settings. |
 | [Owner database viewer](../administration/database-viewer.md) | Owners | Browse Redis and the bot's PostgreSQL read-only. |
 | [Moderator case workspace](moderator-cases.md) | Moderators | Cases, notes and evidence for member reports. |
+| [Tickets on the dashboard](support-tickets.md) | Staff | Read, answer, claim, close and reopen support tickets. |
 | [Player assistance](player-assistance.md) | Staff | Help a player with a stuck transfer or a lost item. |
 | [Audit logs](audit-logs.md) | Administrators | Who did what, and when. |
 | [Service status board](service-monitoring.md) | Everyone, staff detail | Uptime of the game server, the Console and the bot. |
