@@ -226,7 +226,7 @@ BOT_FEATURE_PAGES = [
         "Discord ↔ game chat over RabbitMQ", "Weekly Coriolis storm panel", "Live player list", "Friend online alerts (/friends)", "Server busy and quiet alerts (/crowd-alerts)", "Server status player chart", "Stat counter channels",
         "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts", "PvP kill feed", "Server queue"]),
     ("economy", "Leaderboards, bank and market", [
-        "Leaderboard command", "Player bank", "Player trades (/trade)", "Your guild (/guild)", "Where am I (/whereami)", "Daily streak (/daily)", "Season pass (/season)", "Bounty board", "CHOAM market command", "Market price alerts (/market-watch)", "Trade rates panel",
+        "Leaderboard command", "Player bank", "Player trades (/trade)", "Your guild (/guild)", "Where am I (/whereami)", "Daily streak (/daily)", "Season pass (/season)", "Bounty board", "Live bounty board", "CHOAM market command", "Market price alerts (/market-watch)", "Trade rates panel",
         "Import Base panel"]),
     ("community", "Voice, music, events and fun", [
         "Join-to-create voice rooms", "Lavalink music lounge", "Poker Activity", "Giveaways", "Community polls", "Find a group (/lfg)",
@@ -235,7 +235,7 @@ BOT_FEATURE_PAGES = [
         "Game guide forums", "Suggestion forum assistant", "Chatbot", "Dashboard links in chatbot answers", "Patch notes in the chatbot"]),
     ("panels", "Panels, announcements and donations", [
         "Persistent panels", "Panel artwork", "Image descriptions", "Community FAQ panel", "Server settings panel", "Donation panel",
-        "Ko-fi thank-you posts", "Ko-fi supporter role", "Community rules post", "Release announcements"]),
+        "Ko-fi thank-you posts", "Ko-fi supporter role", "Community rules post", "Release announcements", "Welcome panel", "Announcements from the dashboard", "Panels after a restart"]),
     ("owner-controls", "Owner and staff controls", [
         "Module switches from the dashboard", "Owner server controls", "Owner update controls", "Backup controls",
         "Owner player administration", "Bot metrics for monitoring"]),
