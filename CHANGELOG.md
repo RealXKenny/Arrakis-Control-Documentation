@@ -10,6 +10,7 @@ section below with the same number.
 - Carried the 3.0.2 changes into the pages the site menu links to.
 - Fixed the release sync, which would have deleted the pages GitBook moved into menu folders: `.github/gitbook-layout.json` now says where each page belongs.
 - Dashboard pages: the roadmap guide now covers the new layout, item details and stable item IDs, and the dashboard guide covers the Christmas countdown, the Christmas Day surprise and `HOLIDAY_THEME`.
+- Documented the new 3.0.2 community pages and commands, the ticket desk and transcripts, Demo Mode, the read-only game database and the new optional settings.
 - Synced the bot and dashboard changelogs for 3.0.2.
 
 ## [3.0.1]
