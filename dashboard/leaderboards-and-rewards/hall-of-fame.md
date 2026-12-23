@@ -8,3 +8,4 @@
 Only character names are shown, never player ids. Everything is read from the week records the two leaderboards already store (`src/features/hall-of-fame/server/hall-of-fame.ts`), so the page never reaches the Console; when Redis can't be read it shows its unavailable state.
 
 The bot's `/leaderboard halloffame` reads the same data through `GET /api/v1/bot/hall-of-fame` (see [Server API](../api/api/server.md)), and public [player cards](../account-and-privacy/player-cards.md) can show a character's wins.
+The page also shows the records among those weeks: the biggest Solaris gain and the most dungeon runs in a single week. With `ANNIVERSARY_DATE` set, the portal marks each anniversary for two weeks.
