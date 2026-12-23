@@ -136,3 +136,7 @@ With `ANNIVERSARY_DATE` and the hall of fame channel set, the bot posts a yearly
 `/achievements` also lists your dungeon runs and specialization levels from the game when the dashboard has the game database connected and your character is linked. Only you see your in-game figures.
 
 `/unwrapped` shows your own year privately: dungeon records, Solari rank and level change from the dashboard. It needs a linked character.
+
+## Guild roster posts
+
+Set `GUILD_ROSTER_CHANNEL_ID` and the bot keeps one message per in-game guild in that channel, listing character names with officers (⭐) first. It checks every 30 minutes and edits only its own roster messages. Use a channel only the bot posts in, because it looks for its messages among the last 100.
