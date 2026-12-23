@@ -307,6 +307,14 @@ Ask an experienced player for help in a thread.
 | --- | --- | --- |
 | `/mentor` | `question` | Ask an experienced player for help in a thread. |
 
+### /unwrapped
+
+See your own year in review.
+
+| Command | Options | What it does |
+| --- | --- | --- |
+| `/unwrapped` | – | See your own year in review. |
+
 ### /build
 
 See shared gear, skill and vehicle builds.
