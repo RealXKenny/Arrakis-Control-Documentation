@@ -3,6 +3,13 @@
 Each version published here becomes a GitHub release when it reaches `main`. To release, raise `VERSION` and add a
 section below with the same number.
 
+## [3.0.3]
+
+- Replaced the expired Discord invite with discord.gg/crimsonskies.
+- Showed the current bot and dashboard releases, and fixed the release sync so it passes again.
+- Added the accessibility report page.
+- Placed the new bot 3.0.3 guide sections (welcome panel, announcements from the dashboard, panels after a restart and the live bounty board) on their pages. Their text arrives with the 3.0.3 release sync.
+
 ## [3.0.2]
 
 - Added a staff handbook page for the bot (#97).
