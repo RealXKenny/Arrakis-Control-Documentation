@@ -33,3 +33,7 @@ Community FAQ panel, Community rules post, Server settings panel, Donation panel
 ## [Owner and staff controls](owner-controls.md)
 
 Module switches from the dashboard, Bot metrics for monitoring, Owner server controls, Owner update controls, Backup controls, Owner player administration.
+
+## [More features](../more.md)
+
+Processed Ice buyback.
