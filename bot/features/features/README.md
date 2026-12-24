@@ -16,7 +16,7 @@ PvP kill feed, Server queue, Discord ↔ game chat over RabbitMQ, Weekly Corioli
 
 ## [Leaderboards, bank and market](economy.md)
 
-Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel, Player bank, Player trades (/trade), Your guild (/guild), Where am I (/whereami), Market price alerts (/market-watch), Daily streak (/daily), Season pass (/season), Bounty board, Live bounty board.
+Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel, Player bank, Player trades (/trade), Your guild (/guild), Where am I (/whereami), Market price alerts (/market-watch), Daily streak (/daily), Season pass (/season), Processed Ice buyback, Bounty board, Live bounty board.
 
 ## [Voice, music, events and fun](community.md)
 

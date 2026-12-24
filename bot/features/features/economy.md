@@ -132,30 +132,6 @@ The reply shows the current and best streak, whether today already counts (and w
 
 The dashboard owns the season, the points and every claim (`POST /api/v1/bot/season`); `/season` only reads them and never claims anything, and the dashboard's Portal shows the same summary in its **Season pass** card. Points are what the member's last visit to the season pass stored: the pass checks the newest progress when it is opened, so a member who has not opened it for a while can see fewer points in Discord, and the reply says so. Up to the 15 newest unlocked rewards are listed, with a count of the earlier ones. Before a season starts the reply shows when it begins; with no season at all it says so.
 
-## Bounty board
-
-`/bounty` gives members the dashboard's bounty board in Discord (dashboard 2.0.36 or later). It needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`), and posting or collecting needs the dashboard's player bank switched on (`BANK_ENABLED=true`). Every answer is private.
-
-- `/bounty board` shows the open bounties (highest first, up to 10), which ones have a recorded kill and who made it, and the member's own bounties.
-- `/bounty post target amount` puts Solaris from the member's player bank on a player's character (at least 1,000). The target option suggests characters with recorded PvP history as the member types. The Solaris stay reserved in the poster's bank until the target is killed in PvP or the bounty runs out after 7 days and comes back.
-- `/bounty cancel bounty` takes down one of the member's own open bounties and returns the Solaris. Once a kill is recorded only dashboard administrators can remove it.
-- `/bounty collect` collects every bounty the member's linked character earned with a recorded PvP kill into their player bank, and says why any was refused.
-- `/bounty mine` lists the member's own bounties: the running ones, then how the finished ones ended (collected, ran out, taken down by them or by staff), up to 15. Needs dashboard 3.0.1.
-
-The dashboard does all the work (`POST /api/v1/bot/bounties`): it reads kills from the game's recorded PvP history every minute and applies Kenny's strict rules: nobody collects their own bounty, nobody in the target's guild collects one on them, and each hunter collects one kill of the same player per day. A refused claim puts the bounty back on the board. A recorded kill that is not collected within 24 hours goes back on the board too. Each `/bounty post` is keyed by its Discord interaction, so one command never posts two bounties. The poster gets a DM, in their language, when their bounty is collected, runs out or is taken down (`bounty` items in the reminders feed).
-
-### Bounty claimed posts
-
-With `MARKET_REPORT_CHANNEL_ID` set (dashboard 3.0.1), the bot posts a daily market report in that channel from 8:00 AM New York time (#124): up to five items whose lowest asking price rose the most and five that fell the most over the last 24 hours, among the most listed items. A day with nothing to report has no post.
-
-With `GUILD_WARS_REPORT_CHANNEL_ID` set (dashboard 3.0.2), the bot posts last week's guild war result in that channel on Monday from 9:00 AM New York time (#119): the top three guilds with their kills and deaths, and up to three rivalries. A week without a winner has no post.
-
-With `BOUNTY_CLAIMS_CHANNEL_ID` set, the bot posts every collected bounty in that channel (#73): who collected it, on whom and the reward, such as "**Paul** collected the **25,000 Solaris** bounty on **Feyd**.", with a link to the dashboard's bounty board. It uses character names only, as the public board does, and never names the poster or pings anyone. Empty or `off` turns the posts off; the channel can also be set on the dashboard's Discord bot page. The bot reads `GET /api/v1/bot/bounty-claims` (dashboard 2.1.1) once a minute on shard 0 and posts each bounty once, recorded in `bot_dashboard_notices` (so it needs `DATABASE_URL`). When the posts are first turned on, bounties collected in the previous 24 hours are posted too.
-
-## Live bounty board
-
-Set `BOUNTY_BOARD_CHANNEL_ID` and the bot keeps one message in that channel listing every active bounty: who to kill, the reward, who posted it and when it ends, with a button to the website. It checks every two minutes and edits the message only when something changed. Posters are named on this board, unlike the website and the "bounty claimed" posts. It needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` and dashboard 3.0.3 or later.
-
 ## Processed Ice buyback
 
 With `ICE_BUYBACK_PRICE` and `GAME_DATABASE_URL` set, players sell Processed Ice on the in-game CHOAM exchange and the bot buys it. Once a minute, on shard 0, it buys every player listing that asks the price or less per unit, cheapest first (100 listings a sweep), and pays the asking price. The seller collects the Solari at the exchange ("Take Solari"), as with the RedBlink Console's market bot. Listings above the price stay up.
@@ -180,3 +156,28 @@ To use the dashboard's `arrakis_readonly` login, give the same grants to it inst
 To test without changing anything, set the two settings in `.env`, then run `npm run build` and `npm run ice:dry-run`. It does every step and rolls it back. List a small stack first, or the write rights are not exercised.
 
 Before choosing a price, check what Glacial Ice costs from vendors: it refines 1:1 into Processed Ice, so a price above that cost is free money. Purchases are written to the bot's log.
+
+## Bounty board
+
+`/bounty` gives members the dashboard's bounty board in Discord (dashboard 2.0.36 or later). It needs `DASHBOARD_URL` and `DASHBOARD_API_TOKEN` (the dashboard's `BOT_API_TOKEN`), and posting or collecting needs the dashboard's player bank switched on (`BANK_ENABLED=true`). Every answer is private.
+
+- `/bounty board` shows the open bounties (highest first, up to 10), which ones have a recorded kill and who made it, and the member's own bounties.
+- `/bounty post target amount` puts Solaris from the member's player bank on a player's character (at least 1,000). The target option suggests characters with recorded PvP history as the member types. The Solaris stay reserved in the poster's bank until the target is killed in PvP or the bounty runs out after 7 days and comes back.
+- `/bounty cancel bounty` takes down one of the member's own open bounties and returns the Solaris. Once a kill is recorded only dashboard administrators can remove it.
+- `/bounty collect` collects every bounty the member's linked character earned with a recorded PvP kill into their player bank, and says why any was refused.
+- `/bounty mine` lists the member's own bounties: the running ones, then how the finished ones ended (collected, ran out, taken down by them or by staff), up to 15. Needs dashboard 3.0.1.
+
+The dashboard does all the work (`POST /api/v1/bot/bounties`): it reads kills from the game's recorded PvP history every minute and applies Kenny's strict rules: nobody collects their own bounty, nobody in the target's guild collects one on them, and each hunter collects one kill of the same player per day. A refused claim puts the bounty back on the board. A recorded kill that is not collected within 24 hours goes back on the board too. Each `/bounty post` is keyed by its Discord interaction, so one command never posts two bounties. The poster gets a DM, in their language, when their bounty is collected, runs out or is taken down (`bounty` items in the reminders feed).
+
+### Bounty claimed posts
+
+With `MARKET_REPORT_CHANNEL_ID` set (dashboard 3.0.1), the bot posts a daily market report in that channel from 8:00 AM New York time (#124): up to five items whose lowest asking price rose the most and five that fell the most over the last 24 hours, among the most listed items. A day with nothing to report has no post.
+
+With `GUILD_WARS_REPORT_CHANNEL_ID` set (dashboard 3.0.2), the bot posts last week's guild war result in that channel on Monday from 9:00 AM New York time (#119): the top three guilds with their kills and deaths, and up to three rivalries. A week without a winner has no post.
+
+With `BOUNTY_CLAIMS_CHANNEL_ID` set, the bot posts every collected bounty in that channel (#73): who collected it, on whom and the reward, such as "**Paul** collected the **25,000 Solaris** bounty on **Feyd**.", with a link to the dashboard's bounty board. It uses character names only, as the public board does, and never names the poster or pings anyone. Empty or `off` turns the posts off; the channel can also be set on the dashboard's Discord bot page. The bot reads `GET /api/v1/bot/bounty-claims` (dashboard 2.1.1) once a minute on shard 0 and posts each bounty once, recorded in `bot_dashboard_notices` (so it needs `DATABASE_URL`). When the posts are first turned on, bounties collected in the previous 24 hours are posted too.
+
+## Live bounty board
+
+Set `BOUNTY_BOARD_CHANNEL_ID` and the bot keeps one message in that channel listing every active bounty: who to kill, the reward, who posted it and when it ends, with a button to the website. It checks every two minutes and edits the message only when something changed. Posters are named on this board, unlike the website and the "bounty claimed" posts. It needs `DASHBOARD_URL`, `DASHBOARD_API_TOKEN` and dashboard 3.0.3 or later.
+
