@@ -1,6 +1,6 @@
 # Command reference
 
-Every slash command the bot registers, generated from the bot's own command definitions (bot 3.0.4). Options in `[brackets]` are optional. Commands marked with a permission are hidden from members without it unless the server changes that in **Server Settings → Integrations**; the bot checks access again when a command runs.
+Every slash command the bot registers, generated from the bot's own command definitions (bot 3.0.5). Options in `[brackets]` are optional. Commands marked with a permission are hidden from members without it unless the server changes that in **Server Settings → Integrations**; the bot checks access again when a command runs.
 
 {% hint style="info" %}
 Most member commands answer privately. Commands that read the dashboard (`/bank`, `/bounty`, `/market-history`, `/leaderboard`, `/roadmap`, `/changelog`) need `DASHBOARD_URL` and `DASHBOARD_API_TOKEN`. Owner commands only run for members with the `OWNER_ROLE_ID` role, whatever Discord shows.
