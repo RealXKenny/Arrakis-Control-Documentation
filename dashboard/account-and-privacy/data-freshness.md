@@ -1,5 +1,4 @@
-# Data freshness and outages
-
+# Data freshness and outage indicators
 The actionable inbox, pinned item counters, universal item finder and command-palette asset lookup show explicit successful-read and attempted-read timestamps. These are dashboard read observations, not a guarantee that every game field was sampled simultaneously or that upstream providers have no internal cache.
 
 ## Reading the indicators
@@ -26,8 +25,8 @@ History is **in memory for the current view and context only**. Reloading, leavi
 
 Each source additionally contains:
 
-* `readAt`: nullable UTC timestamp of the successful dashboard source read. Assets use the original profile cache entry's `capturedAt`; serving that 15-second cache again does not move the source time forward. Guild supply and operation reads record their own completion times, independently of each other.
-* `context`: nullable SHA-256 context marker derived on the server from the session account and observed character, plus verified guild/member IDs for private guild sources. It is an opaque comparison hint, not an authorization token. Raw context IDs are never returned by these fields.
+- `readAt`: nullable UTC timestamp of the successful dashboard source read. Assets use the original profile cache entry's `capturedAt`; serving that 15-second cache again does not move the source time forward. Guild supply and operation reads record their own completion times, independently of each other.
+- `context`: nullable SHA-256 context marker derived on the server from the session account and observed character, plus verified guild/member IDs for private guild sources. It is an opaque comparison hint, not an authorization token. Raw context IDs are never returned by these fields.
 
 The browser retains only a source's timestamp/coverage metadata across failed reads with the same context. A new/null context, unlinked character, unsupported source or absent membership verification clears previous source success history. A storage failure after successful current-membership verification can retain the previous time for that same scope while showing outage. A failed whole response clears every private card and retains only safe view-local timestamp metadata; definitive session/access/link conflicts clear that history too.
 

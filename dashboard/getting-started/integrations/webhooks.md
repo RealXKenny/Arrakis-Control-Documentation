@@ -25,10 +25,10 @@ The admin editor reports whether Discord confirmed the post, is unconfigured, ha
 
 Every published event with a start time also appears in the server's **Events** tab as a Discord Scheduled Event (an external event whose location is the event's dashboard link, or `Dune: Awakening` without a public HTTPS `APP_URL`). It needs only `DISCORD_BOT_TOKEN` and `DISCORD_GUILD_ID`, not the announcement channel. Give the bot the server permission **Create Events** (or **Manage Events**); without it Discord refuses and the dashboard retries every five minutes and logs a warning.
 
-* **Create:** saving or publishing an event that has a start time at least a minute away, status Coming soon, Open for entries or Judging. An event that already started is not added late.
-* **Update:** later edits change the same Discord event (name, description, times, location). A running event keeps its start time.
-* **Remove:** unpublishing, cancelling, completing or deleting the event deletes the Discord event before it starts, or ends it early once it is running. Discord starts and ends the event at its scheduled times by itself.
-* An event removed by hand in Discord is added again while it is still published and upcoming; change it on the dashboard instead.
+- **Create:** saving or publishing an event that has a start time at least a minute away, status Coming soon, Open for entries or Judging. An event that already started is not added late.
+- **Update:** later edits change the same Discord event (name, description, times, location). A running event keeps its start time.
+- **Remove:** unpublishing, cancelling, completing or deleting the event deletes the Discord event before it starts, or ends it early once it is running. Discord starts and ends the event at its scheduled times by itself.
+- An event removed by hand in Discord is added again while it is still published and upcoming; change it on the dashboard instead.
 
 The same one-minute scan retries failed syncs and also covers deleted events. State lives in the Redis hash `arrakis:{community-events}:discord-schedule` (one field per event: Discord event ID, payload fingerprint, times, retry time), with a 60-second lock per event. Before creating, the dashboard lists the server's events and adopts one with the same name, start and location, so a create whose answer was lost is never made twice. Rate limits share the announcements' pause. Descriptions carry only what the public post shows (summary, prizes, attendance reward, dashboard link), never drafts, sign-ups or names.
 

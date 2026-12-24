@@ -1,131 +1,135 @@
 # Screenshots
 
-Every main dashboard page as of 2.0.44, captured from the production build at 1920 × 1080 (phones at 390 × 844) against the sanitized browser-test fixtures. All characters, guilds and numbers are fictional. Desktop pictures show the first screen of each page. To recapture them for a new release, run `npm run build` and then `npm run docs:screenshots` (`scripts/docs/screenshots.spec.ts`); the pictures land in `docs/assets/screenshots/<version>/`.
+Every main dashboard page as of 2.0.44, captured from the production build at 1920 × 1080 (phones at 390 × 844)
+against the sanitized browser-test fixtures. All characters, guilds and numbers are fictional. Desktop pictures show
+the first screen of each page. To recapture them for a new release, run `npm run build` and then
+`npm run docs:screenshots` (`scripts/docs/screenshots.spec.ts`); the pictures land in
+`docs/assets/screenshots/<version>/`.
 
 ## Sign-in
 
-![Sign-in page](.gitbook/assets/sign-in.webp)
+<img src="assets/screenshots/2.0.44/sign-in.webp" alt="Sign-in page" />
 
 ## Portal
 
-![Portal page](.gitbook/assets/portal.webp)
+<img src="assets/screenshots/2.0.44/portal.webp" alt="Portal page" />
 
 ## Live map: Hagga Basin
 
-![Live map: Hagga Basin page](.gitbook/assets/live-map-hagga-basin.webp)
+<img src="assets/screenshots/2.0.44/live-map-hagga-basin.webp" alt="Live map: Hagga Basin page" />
 
 ## Live map: Deep Desert
 
-![Live map: Deep Desert page](.gitbook/assets/live-map-deep-desert.webp)
+<img src="assets/screenshots/2.0.44/live-map-deep-desert.webp" alt="Live map: Deep Desert page" />
 
 ## Live map: Arrakeen Social Hub
 
-![Live map: Arrakeen Social Hub page](.gitbook/assets/live-map-arrakeen.webp)
+<img src="assets/screenshots/2.0.44/live-map-arrakeen.webp" alt="Live map: Arrakeen Social Hub page" />
 
 ## Character
 
-![Character page](.gitbook/assets/character.webp)
+<img src="assets/screenshots/2.0.44/character.webp" alt="Character page" />
 
 ## Base info
 
-![Base info page](.gitbook/assets/base-info.webp)
+<img src="assets/screenshots/2.0.44/base-info.webp" alt="Base info page" />
 
 ## Expeditions
 
-![Expeditions page](.gitbook/assets/expeditions.webp)
+<img src="assets/screenshots/2.0.44/expeditions.webp" alt="Expeditions page" />
 
 ## Market
 
-![Market page](.gitbook/assets/market.webp)
+<img src="assets/screenshots/2.0.44/market.webp" alt="Market page" />
 
 ## Bank
 
-![Bank page](.gitbook/assets/bank.webp)
+<img src="assets/screenshots/2.0.44/bank.webp" alt="Bank page" />
 
 ## My guild
 
-![My guild page](.gitbook/assets/guild.webp)
+<img src="assets/screenshots/2.0.44/guild.webp" alt="My guild page" />
 
 ## Guild directory
 
-![Guild directory page](.gitbook/assets/guild-directory.webp)
+<img src="assets/screenshots/2.0.44/guild-directory.webp" alt="Guild directory page" />
 
 ## Chat and help
 
-![Chat and help page](.gitbook/assets/chat.webp)
+<img src="assets/screenshots/2.0.44/chat.webp" alt="Chat and help page" />
 
 ## Community season
 
-![Community season page](.gitbook/assets/seasons.webp)
+<img src="assets/screenshots/2.0.44/seasons.webp" alt="Community season page" />
 
 ## Advent calendar
 
-![Advent calendar page](.gitbook/assets/advent.webp)
+<img src="assets/screenshots/2.0.44/advent.webp" alt="Advent calendar page" />
 
 ## Achievements
 
-![Achievements page](.gitbook/assets/achievements.webp)
+<img src="assets/screenshots/2.0.44/achievements.webp" alt="Achievements page" />
 
 ## Solaris leaderboard
 
-![Solaris leaderboard page](.gitbook/assets/solaris-leaderboard.webp)
+<img src="assets/screenshots/2.0.44/solaris-leaderboard.webp" alt="Solaris leaderboard page" />
 
 ## Dungeon leaderboard
 
-![Dungeon leaderboard page](.gitbook/assets/dungeon-leaderboard.webp)
+<img src="assets/screenshots/2.0.44/dungeon-leaderboard.webp" alt="Dungeon leaderboard page" />
 
 ## PvP leaderboard
 
-![PvP leaderboard page](.gitbook/assets/pvp-leaderboard.webp)
+<img src="assets/screenshots/2.0.44/pvp-leaderboard.webp" alt="PvP leaderboard page" />
 
 ## Playtime leaderboard
 
-![Playtime leaderboard page](.gitbook/assets/playtime-leaderboard.webp)
+<img src="assets/screenshots/2.0.44/playtime-leaderboard.webp" alt="Playtime leaderboard page" />
 
 ## Casino
 
-![Casino page](.gitbook/assets/casino.webp)
+<img src="assets/screenshots/2.0.44/casino.webp" alt="Casino page" />
 
 ## Server config
 
-![Server config page](.gitbook/assets/server-config.webp)
+<img src="assets/screenshots/2.0.44/server-config.webp" alt="Server config page" />
 
 ## Service status
 
-![Service status page](.gitbook/assets/status.webp)
+<img src="assets/screenshots/2.0.44/status.webp" alt="Service status page" />
 
 ## Changelog
 
-![Changelog page](.gitbook/assets/changelog.webp)
+<img src="assets/screenshots/2.0.44/changelog.webp" alt="Changelog page" />
 
 ## Roadmap
 
-![Roadmap page](.gitbook/assets/roadmap.webp)
+<img src="assets/screenshots/2.0.44/roadmap.webp" alt="Roadmap page" />
 
 ## Moderator backend
 
-![Moderator backend page](.gitbook/assets/staff-moderator.webp)
+<img src="assets/screenshots/2.0.44/staff-moderator.webp" alt="Moderator backend page" />
 
 ## Administrator backend
 
-![Administrator backend page](.gitbook/assets/staff-admin.webp)
+<img src="assets/screenshots/2.0.44/staff-admin.webp" alt="Administrator backend page" />
 
 ## Owner backend
 
-![Owner backend page](.gitbook/assets/staff-owner.webp)
+<img src="assets/screenshots/2.0.44/staff-owner.webp" alt="Owner backend page" />
 
 ## Owner security
 
-![Owner security page](.gitbook/assets/staff-owner-security.webp)
+<img src="assets/screenshots/2.0.44/staff-owner-security.webp" alt="Owner security page" />
 
 ## Phone: portal
 
-<img src=".gitbook/assets/phone-portal.webp" alt="Phone: portal page" width="300">
+<img src="assets/screenshots/2.0.44/phone-portal.webp" alt="Phone: portal page" width="300" />
 
 ## Phone: live map
 
-<img src=".gitbook/assets/phone-live-map.webp" alt="Phone: live map page" width="300">
+<img src="assets/screenshots/2.0.44/phone-live-map.webp" alt="Phone: live map page" width="300" />
 
 ## Phone: menu
 
-<img src=".gitbook/assets/phone-menu.webp" alt="Phone: menu page" width="300">
+<img src="assets/screenshots/2.0.44/phone-menu.webp" alt="Phone: menu page" width="300" />

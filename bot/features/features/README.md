@@ -8,27 +8,27 @@ Languages, Community leveling, Self-assignable roles, Guild roles, Faction roles
 
 ## [Tickets, reports and moderation](support-and-moderation.md)
 
-Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Warning points, Raid mode, New account review, Ban appeals, Link status for staff (/userinfo), Allowed links per channel, Deleted and edited message log, Scheduled slow mode, Honeypot moderation.
+Weekly AutoMod summary, Support tickets, Message archive and edit/delete logs, Staff applications, Discord AutoMod rules, Warning points, Raid mode, New account review, Ban appeals, Link status for staff (/userinfo), Allowed links per channel, Deleted and edited message log, Scheduled slow mode, Honeypot moderation, Moderation report.
 
 ## [Game chat, storms and alerts](game-world.md)
 
-Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels, Offline alerts, Server status player chart, Friend online alerts (/friends), Server busy and quiet alerts (/crowd-alerts).
+PvP kill feed, Server queue, Discord ↔ game chat over RabbitMQ, Weekly Coriolis storm panel, Dune patch notes, Dune: Awakening quick reference, Live player list, Stat counter channels, Offline alerts, Server status player chart, Friend online alerts (/friends), Server busy and quiet alerts (/crowd-alerts).
 
 ## [Leaderboards, bank and market](economy.md)
 
-Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel, Player bank, Player trades (/trade), Your guild (/guild), Where am I (/whereami), Market price alerts (/market-watch), Daily streak (/daily), Season pass (/season), Bounty board.
+Leaderboard command, CHOAM market command, Trade rates panel, Import Base panel, Player bank, Player trades (/trade), Your guild (/guild), Where am I (/whereami), Market price alerts (/market-watch), Daily streak (/daily), Season pass (/season), Bounty board, Live bounty board.
 
 ## [Voice, music, events and fun](community.md)
 
-Join-to-create voice rooms, Lavalink music lounge, Poker Activity, Giveaways, Community polls, Community event attendance, Find a group (/lfg).
+New Year countdown, Sound presets, Join-to-create voice rooms, Lavalink music lounge, Poker Activity, Giveaways, Community polls, Community event attendance, Find a group (/lfg), Twitch announcements.
 
 ## [Guides, suggestions and the chatbot](guides-and-ai.md)
 
-Game guide forums, Suggestion forum assistant, Chatbot.
+Dashboard links in chatbot answers, Patch notes in the chatbot, Game guide forums, Suggestion forum assistant, Chatbot.
 
 ## [Panels, announcements and donations](panels.md)
 
-Community FAQ panel, Community rules post, Server settings panel, Donation panel, Ko-fi thank-you posts, Ko-fi supporter role, Release announcements, Persistent panels, Panel artwork, Image descriptions.
+Community FAQ panel, Community rules post, Server settings panel, Donation panel, Ko-fi thank-you posts, Ko-fi supporter role, Release announcements, Persistent panels, Panel artwork, Image descriptions, Welcome panel, Announcements from the dashboard, Panels after a restart.
 
 ## [Owner and staff controls](owner-controls.md)
 

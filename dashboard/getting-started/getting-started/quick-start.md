@@ -1,10 +1,13 @@
-# Quick start
+# Quick start (local development)
 
-Run the dashboard on your own machine to explore it. This is **not** a production setup; for that use [End-to-end setup](end-to-end-redblink-setup.md) or [Production](../installation/production.md).
+Run the dashboard on your own machine to explore it. This is **not** a production setup; for that use
+[End-to-end setup](end-to-end-redblink-setup.md) or [Production](../installation/production.md).
 
 ## Prerequisites
 
-[Node.js 22+](https://nodejs.org/), Git, a Discord application ([guide](../configuration/discord-oauth.md)) and, for live data, a reachable Dune Console with an API key. Redis is optional in development: without `REDIS_URL` the app keeps sessions and rate limits in memory, which are lost on restart and are never used in production.
+[Node.js 22+](https://nodejs.org/), Git, a Discord application ([guide](../configuration/discord-oauth.md)) and, for live
+data, a reachable Dune Console with an API key. Redis is optional in development: without `REDIS_URL` the app keeps
+sessions and rate limits in memory, which are lost on restart and are never used in production.
 
 ## 1. Get the code and dependencies
 
@@ -30,13 +33,13 @@ Copy-Item .env.example .env
 
 Minimum for signing in locally (use your own values; keep `.env` out of Git):
 
-| Variable                                      | Local value                                                                                              |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                                     | `http://127.0.0.1:2008`                                                                                  |
+| Variable                                      | Local value                                                                     |
+| --------------------------------------------- | ------------------------------------------------------------------------------- |
+| `APP_URL`                                     | `http://127.0.0.1:2008`                                                         |
 | `AUTH_SECRET`                                 | 32 or more random characters (see [secrets](../../running-the-dashboard/security/secrets-management.md)) |
-| `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`  | From the Discord developer portal                                                                        |
-| `DISCORD_GUILD_ID`, `VERIFIED_MEMBER_ROLE_ID` | Your Discord server and the role that grants access                                                      |
-| `DUNE_API_URL`, `DUNE_API_KEY`                | Your Console; needed for live data                                                                       |
+| `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`  | From the Discord developer portal                                               |
+| `DISCORD_GUILD_ID`, `VERIFIED_MEMBER_ROLE_ID` | Your Discord server and the role that grants access                             |
+| `DUNE_API_URL`, `DUNE_API_KEY`                | Your Console; needed for live data                                              |
 
 Add `http://127.0.0.1:2008/api/auth/callback/discord` as a redirect URL in the Discord application. In development
 
@@ -46,12 +49,13 @@ Add `http://127.0.0.1:2008/api/auth/callback/discord` as a redirect URL in the D
 npm run dev
 ```
 
-The server binds `SERVER_HOSTNAME:SERVER_PORT` (default `127.0.0.1:2008`) and prints `Arrakis Control Dashboard is listening` once an HTTP check passes. Open [http://127.0.0.1:2008](http://127.0.0.1:2008).
+The server binds `SERVER_HOSTNAME:SERVER_PORT` (default `127.0.0.1:2008`) and prints
+`Arrakis Control Dashboard is listening` once an HTTP check passes. Open <http://127.0.0.1:2008>.
 
 ## Verify
 
-* The landing page loads without signing in.
-* **Sign in** sends you to Discord and back to `/post-login`, then the portal.
-* The startup log shows `Starting dashboard`, and warns if the Console is unreachable (the site still starts).
+- The landing page loads without signing in.
+- **Sign in** sends you to Discord and back to `/post-login`, then the portal.
+- The startup log shows `Starting dashboard`, and warns if the Console is unreachable (the site still starts).
 
 Next: [first run](first-run.md) · first administrator login · [development workflow](../../development/development/development-workflow.md).

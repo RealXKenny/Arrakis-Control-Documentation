@@ -4,7 +4,7 @@
 
 Cause: the production configuration check failed. The server **deliberately does not serve** (fail closed). The log contains, without any secret value:
 
-```
+```text
 Production configuration is invalid; refusing to start · {"reason":"Missing server environment configuration: AUTH_SECRET"}
 ```
 
@@ -19,7 +19,8 @@ Fix the variable and **restart**; the check runs once at startup.
 
 ## `Dashboard startup failed` (but the site works)
 
-The Console warm-up or another optional step failed. The site still serves; sign-in and Redis features work. Check [Console connection](console-connection.md). The log line shows only a generic message by design.
+The Console warm-up or another optional step failed. The site still serves; sign-in and Redis features work. Check
+[Console connection](console-connection.md). The log line shows only a generic message by design.
 
 ## `EADDRINUSE`
 
@@ -27,7 +28,8 @@ Another process holds `SERVER_PORT`. Find it (`ss -ltnp | grep 2008` on Linux, `
 
 ## Never reaches "listening"
 
-The launcher probes the local page for up to 60 seconds. Look for build problems (`.next` missing: run `npm run build`), a wrong `SERVER_HOSTNAME`, or the invalid-configuration state above (the probe never succeeds while every page is 500).
+The launcher probes the local page for up to 60 seconds. Look for build problems (`.next` missing: run `npm run build`), a wrong `SERVER_HOSTNAME`, or the invalid-configuration
+state above (the probe never succeeds while every page is 500).
 
 ## "Invalid server environment configuration" at build time
 

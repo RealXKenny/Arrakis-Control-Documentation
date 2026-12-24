@@ -12,7 +12,7 @@ How to run, watch, back up and roll back the bot in production. It assumes the P
 
 ## Health signals
 
-The bot samples its health every `RUNTIME_METRICS_INTERVAL_SECONDS` (default 60). The console shows one `METRICS` line every 30 minutes, and at once whenever a sample has a warning (gateway down, PostgreSQL not answering, queries waiting, high event-loop delay, Discord rate limits or open circuits) or a change in gateway, database or circuit health. With `LOG_LEVEL=DEBUG` every sample is printed. For example:
+The bot samples its health every `RUNTIME_METRICS_INTERVAL_SECONDS` (default 60). The console shows one `METRICS` line every 6 hours, and at once whenever a sample has a warning (gateway down, PostgreSQL not answering, queries waiting, high event-loop delay, five or more Discord rate limits, or open circuits) or a change in gateway, database or circuit health. With `LOG_LEVEL=DEBUG` every sample is printed. For example:
 
 ```
 ready=yes | ping=48ms | loop p99=12ms max=40ms | heap=180MB rss=310MB | db=up (interactive 2/10 busy, 0 waiting; background 1/5 busy, 0 waiting) | archive buffer=35 | cached messages=4100 | 429s=0
@@ -29,8 +29,6 @@ ready=yes | ping=48ms | loop p99=12ms max=40ms | heap=180MB rss=310MB | db=up (i
 | `open circuits` | Absent | The Dune Console or hosting panel failed 5 times in a row; calls to that area fail fast for 30 seconds, then one trial call is allowed. |
 
 Set `HEALTH_FILE` (for example `/home/container/health.json`) to have the bot rewrite the same data as JSON each interval. A container health check can read `ready` from it and treat a file older than three intervals as unhealthy. The bot opens no network port.
-
-Set `RESOURCE_REPORT_FILE` (for example `/home/container/resource-report.md`) for a report of memory, processor and disk use: the average and peak of one reading an hour, per day, for the last 30 days. Use it to size hosting.
 
 ## Crash reports for staff
 

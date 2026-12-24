@@ -1,10 +1,6 @@
----
-description: Saved builds, member loans, tournaments and gameplay clips
----
-
 # Builds, loans, tournaments and clips
 
-Four shared lists in the dashboard, each also reachable from Discord.
+Four shared lists under **Community**, each also reachable from Discord.
 
 ## Builds
 
@@ -36,7 +32,7 @@ A shared base's page shows its average rating. Any member who can open the listi
 
 ## Streaming now
 
-`/streaming` lists the community's Twitch channels that are live, refreshed at most once a minute. The owner sets `TWITCH_CHANNELS`, `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`; without them the page says it is not set up.
+`/streaming` shows the community's Twitch channels that are live with Dune: Awakening and everyone else streaming Dune: Awakening (12 to a page), each with a preview picture, title, channel description, viewer count, time live and tags. It is refreshed at most once a minute. The owner sets `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET` (without them the page says it is not set up) and lists the community's channels in `TWITCH_CHANNELS`. Pictures are fetched by the dashboard, so opening the page does not connect a member's browser to Twitch.
 
 ## Season recap
 

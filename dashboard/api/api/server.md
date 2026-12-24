@@ -1,10 +1,12 @@
-# Server, maps, market and bot
+# API: server status, maps, market and bot
 
 ## Server status
 
-`GET /api/server/status` — public (no session). Returns real counts and nothing else sensitive. Legacy-family rate limits apply (120/min per client). Source: `src/features/server-status/server/status.ts`.
+`GET /api/server/status` — public (no session). Returns real counts and nothing else sensitive. Legacy-family rate limits apply (120/min per client).
+Source: `src/features/server-status/server/status.ts`.
 
-`GET /api/v2/status/outage` — public (no session), shared V2 read budget, `no-store`. Feeds the site-wide outage banner ([Service monitoring](../../running-the-dashboard/administration/service-monitoring.md#outage-banner-177)). Answers `{ ok: true, kind, since, lastGoodAt, checkedAt }`: `kind` is `"console"` (the Console cannot be reached), `"game"` (the Console answers but reports the game server down) or `null`; times are epoch milliseconds or `null`. No component names, errors or other details. Ten-second in-process cache. Source: `src/features/server-status/server/outage-http.ts`.
+`GET /api/v2/status/outage` — public (no session), shared V2 read budget, `no-store`. Feeds the site-wide outage banner ([Service monitoring](../../running-the-dashboard/administration/service-monitoring.md#outage-banner-177)). Answers `{ ok: true, kind, since, lastGoodAt, checkedAt }`: `kind` is `"console"` (the Console cannot be reached), `"game"` (the Console answers but reports the game server down) or `null`; times are epoch milliseconds or `null`. No component names, errors or other details. Ten-second in-process cache.
+Source: `src/features/server-status/server/outage-http.ts`.
 
 ## Maps
 
@@ -29,7 +31,8 @@
 
 ## Market
 
-`GET /api/market` (items), `/api/market/listings`, `/api/market/config` — session required; the Console exchange routes are called with the member key. Prices keep full precision; seller IDs never reach the browser.
+`GET /api/market` (items), `/api/market/listings`, `/api/market/config` — session required; the Console exchange routes are called with the
+member key. Prices keep full precision; seller IDs never reach the browser.
 
 ## Changelog
 
@@ -37,19 +40,40 @@
 
 ## Release updates
 
-All three webhooks below (#119): 20 (GitHub, Ko-fi) or 10 (Dune Docker) requests per address per minute; five refused requests from one address within ten minutes block it on that webhook for 15 minutes (`429` with `Retry-After`, checked before the body is read), and staff get one alert per incident. See [incoming webhook limits](../../running-the-dashboard/security/webhook-limits.md).
+All three webhooks below (#119): 20 (GitHub, Ko-fi) or 10 (Dune Docker) requests per address per minute; five refused
+requests from one address within ten minutes block it on that webhook for 15 minutes (`429` with `Retry-After`, checked
+before the body is read), and staff get one alert per incident. See
+[incoming webhook limits](../../running-the-dashboard/security/webhook-limits.md).
 
-`POST /api/v2/updates/github` — the GitHub **Releases** webhook. Off (404) until `UPDATE_WEBHOOK_SECRET` is set; a delivery without a valid `X-Hub-Signature-256` gets 401, a body over 2 MB gets 413. Only published, non-draft releases of the bot and dashboard repositories with a `vX.Y.Z` tag are recorded; anything else answers 202 and is ignored.
+`POST /api/v2/updates/github` — the GitHub **Releases** webhook. Off (404) until `UPDATE_WEBHOOK_SECRET` is set; a
+delivery without a valid `X-Hub-Signature-256` gets 401, a body over 2 MB gets 413. Only published, non-draft releases
+of the bot and dashboard repositories with a `vX.Y.Z` tag are recorded; anything else answers 202 and is ignored.
 
-`POST /api/v2/updates/dune-docker` — the RedBlink Console (Dune Docker) **Generic JSON** webhook. Off (404) until `DUNE_WEBHOOK_SECRET` is set; a delivery without a valid `X-DuneDocker-Signature` (`sha256=` HMAC of the raw body) or with a `sentAt` more than 10 minutes off gets 401. `test` answers 200; `gameUpdate` and `consoleUpdate` sign in to the Console with `DUNE_ADMIN_PASSWORD` and start `POST /api/updates/apply-game` or `/api/updates/apply-stack` once per delivery `id` (200 with `taskId`; 502 when the Console refused, so its retry can try again). `DUNE_AUTO_UPDATE` chooses which kinds install; every other event answers 202 and is ignored.
+`POST /api/v2/updates/dune-docker` — the RedBlink Console (Dune Docker) **Generic JSON** webhook. Off (404) until
+`DUNE_WEBHOOK_SECRET` is set; a delivery without a valid `X-DuneDocker-Signature` (`sha256=` HMAC of the raw body) or with
+a `sentAt` more than 10 minutes off gets 401. `test` answers 200; `gameUpdate` and `consoleUpdate` sign in to the Console
+with `DUNE_ADMIN_PASSWORD` and start `POST /api/updates/apply-game` or `/api/updates/apply-stack` once per delivery
+`id` (200 with `taskId`; 502 when the Console refused, so its retry can try again). `DUNE_AUTO_UPDATE` chooses which
+kinds install; every other event answers 202 and is ignored.
 
-`POST /api/v2/support/kofi` — the Ko-fi payment webhook (Ko-fi: More > API > Webhooks). Off (404) until `KOFI_VERIFICATION_TOKEN` is set. Ko-fi posts `application/x-www-form-urlencoded` with a `data` field holding the payment as JSON; anything else gets 415, a body over 64 KB gets 413, and a missing or wrong `verification_token` (compared in constant time) gets 401. `Donation`/`Tip`, `Subscription`, `Commission` and `Shop Order` payments are kept once per `message_id` (`{ ok: true, duplicate }`, 200 also for a retry); other types answer `{ ok: true, ignored: true }` so Ko-fi stops retrying. Only the amount, currency, type, membership tier and, for public payments, the supporter's name, message and Discord id are kept (400 days); never the email, shipping address or Ko-fi transaction id. Ko-fi's "Send a test" payments are kept marked `test`. 60 deliveries per address per minute.
+`POST /api/v2/support/kofi` — the Ko-fi payment webhook (Ko-fi: More > API > Webhooks). Off (404) until
+`KOFI_VERIFICATION_TOKEN` is set. Ko-fi posts `application/x-www-form-urlencoded` with a `data` field holding the payment
+as JSON; anything else gets 415, a body over 64 KB gets 413, and a missing or wrong `verification_token` (compared in
+constant time) gets 401. `Donation`/`Tip`, `Subscription`, `Commission` and `Shop Order` payments are kept once per
+`message_id` (`{ ok: true, duplicate }`, 200 also for a retry); other types answer `{ ok: true, ignored: true }` so Ko-fi
+stops retrying. Only the amount, currency, type, membership tier and, for public payments, the supporter's name, message
+and Discord id are kept (400 days); never the email, shipping address or Ko-fi transaction id. Ko-fi's "Send a test"
+payments are kept marked `test`. 60 deliveries per address per minute.
 
-`GET /api/v2/updates/signal` — public and read-only: `{ "schemaVersion": 1, "releases": { "RealXKenny/Arrakis-Control-Bot": { "version", "prerelease", "publishedAt" } } }`. The update supervisors read it as a hint to check GitHub right away; see [instant updates](../../running-the-dashboard/deployment/automatic-updates.md#instant-updates).
+`GET /api/v2/updates/signal` — public and read-only:
+`{ "schemaVersion": 1, "releases": { "RealXKenny/Arrakis-Control-Bot": { "version", "prerelease", "publishedAt" } } }`.
+The update supervisors read it as a hint to check GitHub right away; see
+[instant updates](../../running-the-dashboard/deployment/automatic-updates.md#instant-updates).
 
 ## Assets
 
-`GET`/`HEAD /api/assets/[...path]` — read-only, allowlisted paths under `src/assets` (terrain bundles at `/api/assets/terrain/*`); `/items/*`, `/maps/*` and `/favicon.ico` rewrite to it.
+`GET`/`HEAD /api/assets/[...path]` — read-only, allowlisted paths under `src/assets` (terrain bundles at `/api/assets/terrain/*`); `/items/*`,
+`/maps/*` and `/favicon.ico` rewrite to it.
 
 ## Bot world summary
 
@@ -111,7 +135,8 @@ curl -sS -H "Authorization: Bearer $BOT_API_TOKEN" "https://dashboard.example.co
 
 `GET /changelog/feed.xml` (public, cached ten minutes) is an RSS 2.0 feed of the 20 newest dashboard releases; `?project=bot` gives the bot's. `GET /api/v2/casino/transfers/readiness` (signed in, 20 per minute) tells the wallet's transfer form whether the member's character is linked and logged out and how much Solaris it carries; it never moves anything.
 
-The token is distinct from the Discord bot token, the Console credentials and the adapter token. There is no browser impersonation. Rotate by replacing it on both services and restarting the dashboard.
+The token is distinct from the Discord bot token, the Console credentials and the adapter token. There is no browser impersonation.
+Rotate by replacing it on both services and restarting the dashboard.
 
 ## Bot reminders feed
 

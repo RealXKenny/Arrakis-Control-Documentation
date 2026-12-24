@@ -1,4 +1,4 @@
-# Errors
+# API: errors
 
 ## Envelopes
 
@@ -14,7 +14,8 @@ Legacy routes add the request ID (also in the `X-Request-ID` header; quote it wh
 { "ok": false, "error": "Too many requests", "code": "RATE_LIMITED", "requestId": "0f6c…" }
 ```
 
-Anything unexpected becomes `500 INTERNAL_ERROR` with a generic message; stacks, credentials and provider bodies are logged server-side (redacted) and never returned. A few older handlers return `{ "error": "…" }` without `ok`.
+Anything unexpected becomes `500 INTERNAL_ERROR` with a generic message; stacks, credentials and provider bodies are logged server-side
+(redacted) and never returned. A few older handlers return `{ "error": "…" }` without `ok`.
 
 ## Common codes
 

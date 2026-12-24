@@ -1,5 +1,4 @@
 # Progression planner
-
 Open **Personal → Progression** (`/progression`). The planner keeps private goals, plans and notes for your dashboard account **and the exact linked character** that the Discord adapter reports. Linking a different character opens a separate, empty planner; the old one is never applied to the new character. Game readings are read-only observations from the same session-owned profile the Character page uses. Nothing in the planner moves items or currency, grants progress or performs a game action.
 
 ## Sections
@@ -25,12 +24,12 @@ Tracking is off until the member chooses **Start tracking**. While it is on, ope
 
 ## Storage and security
 
-* Redis keys `arrakis:progression-planner:v1:<SHA-256(account, character)>` (256 KiB) and `arrakis:progression-journal:v1:<…>` (192 KiB), each with a UUID revision, single-key Lua compare-and-set (standalone and Cluster) and 90-day inactivity expiry refreshed by reads.
-* Corrupt, oversized or unknown-version records fail closed instead of being reset. Concurrent edits have one winner; the loser gets a 409 and keeps the draft. Writes never retry automatically.
-* `GET /api/v2/progression` and `POST /api/v2/progression` (strict actions `save-goal`, `save-research`, `save-build`, `save-recipe`, `save-journey-pin`, `save-checklist`, `save-note`, `delete`, `set-tracking`; 16 KiB bodies) share 30 requests per account per minute. `POST /api/v2/progression/journal` (`auto`, `record`, `clear`; 1 KiB) allows 6 per minute. Limits fail closed when protection storage is unavailable.
-* The owner comes only from the session and the character from a fresh adapter link. Every mutation carries the character ID the page was rendered for; a changed link returns 409 `CHARACTER_CHANGED`. Mutations require same-origin JSON. Text renders as plain React text.
-* Portal pinned goals reuse the portal's own profile reading, so pinning adds no Console reads.
-* Personal data export and erasure ([personal data](../account-and-privacy/personal-data.md)) include the planner and journal of your currently linked character as the `planner` and `journal` scopes. Records for a previously linked character are not listed there and expire after 90 days without use.
+- Redis keys `arrakis:progression-planner:v1:<SHA-256(account, character)>` (256 KiB) and `arrakis:progression-journal:v1:<…>` (192 KiB), each with a UUID revision, single-key Lua compare-and-set (standalone and Cluster) and 90-day inactivity expiry refreshed by reads.
+- Corrupt, oversized or unknown-version records fail closed instead of being reset. Concurrent edits have one winner; the loser gets a 409 and keeps the draft. Writes never retry automatically.
+- `GET /api/v2/progression` and `POST /api/v2/progression` (strict actions `save-goal`, `save-research`, `save-build`, `save-recipe`, `save-journey-pin`, `save-checklist`, `save-note`, `delete`, `set-tracking`; 16 KiB bodies) share 30 requests per account per minute. `POST /api/v2/progression/journal` (`auto`, `record`, `clear`; 1 KiB) allows 6 per minute. Limits fail closed when protection storage is unavailable.
+- The owner comes only from the session and the character from a fresh adapter link. Every mutation carries the character ID the page was rendered for; a changed link returns 409 `CHARACTER_CHANGED`. Mutations require same-origin JSON. Text renders as plain React text.
+- Portal pinned goals reuse the portal's own profile reading, so pinning adds no Console reads.
+- Personal data export and erasure ([personal data](../account-and-privacy/personal-data.md)) include the planner and journal of your currently linked character as the `planner` and `journal` scopes. Records for a previously linked character are not listed there and expire after 90 days without use.
 
 ## Journey progress
 

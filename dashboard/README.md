@@ -32,12 +32,12 @@ The full list is in the [release notes](reference/changelog/dashboard.md).
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Understand what the dashboard needs    | [Requirements](getting-started/getting-started/requirements.md)                                                                                                                              |
 | Install it                             | [Pterodactyl](getting-started/installation/pterodactyl.md) · [Linux or Windows](getting-started/installation/production.md) · [Reverse proxy](getting-started/installation/reverse-proxy.md) |
-| Connect Discord, Redis and the Console | [Configuration](getting-started/configuration/) · [Integrations](getting-started/integrations/)                                                                                              |
+| Connect Discord, Redis and the Console | [Configuration](getting-started/configuration) · [Integrations](getting-started/integrations)                                                                                              |
 | Give staff access                      | [Staff backends](staff-tools/staff.md) · [Staff roles](staff-tools/staff-roles.md)                                                                                                           |
-| Keep it running                        | [Administration](running-the-dashboard/administration/) · [Deployment](running-the-dashboard/deployment/) · [Security](running-the-dashboard/security/)                                      |
-| Fix a problem                          | [Troubleshooting](running-the-dashboard/troubleshooting/) · [FAQ](reference/reference/faq.md)                                                                                                |
-| Call the HTTP API                      | [API reference](api/api/)                                                                                                                                                                    |
-| Work on the code                       | [Development](development/development/)                                                                                                                                                      |
+| Keep it running                        | [Administration](running-the-dashboard/administration) · [Deployment](running-the-dashboard/deployment) · [Security](running-the-dashboard/security)                                      |
+| Fix a problem                          | [Troubleshooting](running-the-dashboard/troubleshooting) · [FAQ](reference/reference/faq.md)                                                                                                |
+| Call the HTTP API                      | [API reference](api/api)                                                                                                                                                                    |
+| Work on the code                       | [Development](development/development)                                                                                                                                                      |
 
 ## Source and support
 

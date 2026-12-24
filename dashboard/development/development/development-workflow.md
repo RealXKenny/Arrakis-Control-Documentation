@@ -29,12 +29,12 @@
 
 ## Conventions
 
-* Prefer feature-module changes; keep page entry points thin; add the smallest focused regression test.
-* Normalize external payloads from `unknown`; never return raw errors, credentials or unbounded data. Keep unsafe-size numbers as strings.
-* Changing environment: update `src/config/env.ts`, `.env.example`, tests and the README together.
-* Do not add a database, `public/`, Sentry or log files. Do not edit the Next.js-managed block in `AGENTS.md`.
-* Format only files you changed (`npx prettier --write <files>`); `format:check` covers the repository.
-* Never commit `.next/`, `coverage/`, `test-results/`, `playwright-report/`, `tsconfig.tsbuildinfo` or `.env`.
+- Prefer feature-module changes; keep page entry points thin; add the smallest focused regression test.
+- Normalize external payloads from `unknown`; never return raw errors, credentials or unbounded data. Keep unsafe-size numbers as strings.
+- Changing environment: update `src/config/env.ts`, `.env.example`, tests and the README together.
+- Do not add a database, `public/`, Sentry or log files. Do not edit the Next.js-managed block in `AGENTS.md`.
+- Format only files you changed (`npx prettier --write <files>`); `format:check` covers the repository.
+- Never commit `.next/`, `coverage/`, `test-results/`, `playwright-report/`, `tsconfig.tsbuildinfo` or `.env`.
 
 ## Before a pull request
 
@@ -48,7 +48,9 @@ npm run test:integration        # for Redis scripts, session storage or migratio
 
 ## Releases
 
-Bump the stable SemVer in `package.json` and `package-lock.json`, and add `## Patch Notes vX.Y.Z` to `CHANGELOG.md` (sections: New Features, Improvements, Fixes, Security, Privacy, Removed, Upgrade Notes, Community Contributions; omit empty ones). Successful `main` CI creates the tag, the GitHub Release, the checksummed archive and the egg ([production release](../../running-the-dashboard/deployment/production-release.md)).
+Bump the stable SemVer in `package.json` and `package-lock.json`, and add `## Patch Notes vX.Y.Z` to `CHANGELOG.md` (sections: New Features,
+Improvements, Fixes, Security, Privacy, Removed, Upgrade Notes, Community Contributions; omit empty ones). Successful `main` CI creates the tag, the GitHub
+Release, the checksummed archive and the egg ([production release](../../running-the-dashboard/deployment/production-release.md)).
 
 ## Pull requests
 
