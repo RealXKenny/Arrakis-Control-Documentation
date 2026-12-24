@@ -227,7 +227,7 @@ BOT_FEATURE_PAGES = [
         "Dune patch notes", "Dune: Awakening quick reference", "Offline alerts", "PvP kill feed", "Server queue"]),
     ("economy", "Leaderboards, bank and market", [
         "Leaderboard command", "Player bank", "Player trades (/trade)", "Your guild (/guild)", "Where am I (/whereami)", "Daily streak (/daily)", "Season pass (/season)", "Bounty board", "Live bounty board", "CHOAM market command", "Market price alerts (/market-watch)", "Trade rates panel",
-        "Import Base panel"]),
+        "Import Base panel", "Processed Ice buyback"]),
     ("community", "Voice, music, events and fun", [
         "Join-to-create voice rooms", "Lavalink music lounge", "Poker Activity", "Giveaways", "Community polls", "Find a group (/lfg)",
         "Community event attendance", "New Year countdown", "Sound presets", "Twitch announcements"]),
