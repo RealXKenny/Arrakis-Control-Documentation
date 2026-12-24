@@ -34,13 +34,14 @@ Automatic season management adds pure `seasons/generation.ts`, server-owned `ser
 
 Season finishing work adds `seasons/hooks/` for visibility-aware community polling, feature-owned artwork/live-presentation operations and thin upload/image/community API routes. `tests/browser/seasons-cross-browser.spec.ts` runs Chromium/Android and WebKit/Safari/iPhone projects; `tests/helpers/browser-tls.mjs` supplies an isolated HTTPS fixture without changing application security policy. Sharp, already used by Next.js, is explicitly pinned for raster normalization.
 
-Optional season game delivery lives in `features/seasons/server/deliveries.ts` and `delivery-gateway.ts`, with feature-owned reward configuration and delivery management components. The existing admin seasons API handles request/review/execute/recovery/reconciliation. Frozen claims authorize bounded Solaris/item grants; the independent default-off environment gate and administrator Console key protect execution. Versioned launch content lives in `features/seasons/content/`; `server/import.ts` and `scripts/maintenance/import-season.ts` provide validated, target-confirmed, idempotent draft imports through the season CAS operation. No new database or worker is introduced. Delivery and content regression tests live beside the existing season unit, integration and cross-browser suites. N091 adds feature-owned portal layout contracts, a client widget editor around server-rendered panel slots, a CSS module and private single-key Redis persistence under `src/features/portal/`. The thin route is `src/app/api/v2/portal/layout/route.ts`. Focused coverage lives in portal unit/API/browser tests and `tests/integration/redis-portal-layout.test.ts`; the browser fixture model is `tests/helpers/portal-layout-redis.mjs`. The existing portal panels were extracted into `portal-panels.tsx` without moving data fetching into browser code.
+Optional season game delivery lives in `features/seasons/server/deliveries.ts` and `delivery-gateway.ts`, with feature-owned reward configuration and delivery management components. The existing admin seasons API handles request/review/execute/recovery/reconciliation. Frozen claims authorize bounded Solaris/item grants; the independent default-off environment gate and administrator Console key protect execution. Versioned launch content lives in `features/seasons/content/`; `server/import.ts` and `scripts/maintenance/import-season.ts` provide validated, target-confirmed, idempotent draft imports through the season CAS operation. No new database or worker is introduced. Delivery and content regression tests live beside the existing season unit, integration and cross-browser suites.
+N091 adds feature-owned portal layout contracts, a client widget editor around server-rendered panel slots, a CSS module and private single-key Redis persistence under `src/features/portal/`. The thin route is `src/app/api/v2/portal/layout/route.ts`. Focused coverage lives in portal unit/API/browser tests and `tests/integration/redis-portal-layout.test.ts`; the browser fixture model is `tests/helpers/portal-layout-redis.mjs`. The existing portal panels were extracted into `portal-panels.tsx` without moving data fetching into browser code.
 
 ## Clean architecture tree
 
 All tracked configuration/source directories are shown. Asset trees stop at categories; binary files and generated output are omitted.
 
-```
+```text
 ./
 .github/
   workflows/
@@ -294,7 +295,7 @@ tests/
 | .prettierrc.json     | Shared formatting rules                                   | Prettier discovers it in the working directory                            | Required by Prettier           |
 | AGENTS.md            | AI-agent architecture and engineering instructions        | Agent tools discover it from the repository root                          | Required agent entry point     |
 | CHANGELOG.md         | Release notes consumed by CI and the application          | Release workflow and documentation expect it in the root                  | Required by release tooling    |
-| CODE\_OF\_CONDUCT.md | Community behaviour policy                                | GitHub discovers community files in the root                              | GitHub community standard      |
+| CODE_OF_CONDUCT.md   | Community behaviour policy                                | GitHub discovers community files in the root                              | GitHub community standard      |
 | CONTRIBUTING.md      | Contribution guide                                        | GitHub discovers community files in the root                              | GitHub community standard      |
 | LICENSE              | Project license                                           | License and source distribution convention                                | Required project documentation |
 | NOTICE.md            | Third-party attribution and project notices               | Legal notices accompany the license in the root                           | Required project documentation |

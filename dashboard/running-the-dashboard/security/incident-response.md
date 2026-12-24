@@ -26,11 +26,12 @@ Keep this open during an incident. Report vulnerabilities in the dashboard itsel
 
 ## Suspicious traffic
 
-* Many `auth.login_failed` from one `ip`: block at the proxy/firewall; the per-email limit (10 per 15 minutes) already limits guessing.
-* Many `security.origin_rejected`: a cross-site probe; confirm `APP_URL`, no action otherwise.
-* `security.control_failure`: Redis is down; the site is failing closed. Fix Redis.
-* `webhook.abuse_incident` or `webhook.client_blocked`: repeated refused deliveries on the Ko-fi, GitHub release or Dune Docker webhook. See [incoming webhook limits](webhook-limits.md).
+- Many `auth.login_failed` from one `ip`: block at the proxy/firewall; the per-email limit (10 per 15 minutes) already limits guessing.
+- Many `security.origin_rejected`: a cross-site probe; confirm `APP_URL`, no action otherwise.
+- `security.control_failure`: Redis is down; the site is failing closed. Fix Redis.
+- `webhook.abuse_incident` or `webhook.client_blocked`: repeated refused deliveries on the Ko-fi, GitHub release or Dune Docker webhook. See [incoming webhook limits](webhook-limits.md).
 
 ## After the incident
 
-Write down timeline, cause and fixes; rotate anything that might have been exposed; add a monitor for the signal you missed ([monitoring](../administration/monitoring.md)); update this repository's documentation if a procedure was wrong.
+Write down timeline, cause and fixes; rotate anything that might have been exposed; add a monitor for the signal you missed
+([monitoring](../administration/monitoring.md)); update this repository's documentation if a procedure was wrong.

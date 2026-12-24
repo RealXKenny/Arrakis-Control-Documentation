@@ -9,4 +9,5 @@
 | [Setting up a new community](new-community.md)                        | The whole order: game server, dashboard, bot, their connection                    |
 | [End-to-end RedBlink + dashboard setup](end-to-end-redblink-setup.md) | From an empty Linux host to a dashboard talking to a RedBlink Dune Docker Console |
 
-Suggested order for a production server owner: Introduction, Requirements, End-to-end setup, then [Security](../../running-the-dashboard/security/) and the [deployment checklist](../../running-the-dashboard/deployment/deployment-checklist.md).
+Suggested order for a production server owner: Introduction, Requirements, End-to-end setup, then
+[Security](../../running-the-dashboard/security/README.md) and the [deployment checklist](../../running-the-dashboard/deployment/deployment-checklist.md).

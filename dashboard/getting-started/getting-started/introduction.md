@@ -2,7 +2,10 @@
 
 ## What it is
 
-Arrakis Control Dashboard v2 is a Next.js 16 application (React 19, TypeScript, Tailwind CSS v4) for communities that run a self-hosted Dune: Awakening server. Members sign in with Discord and see their character, holdings, vehicles, maps, the market and guilds. Authorized administrators get a scoped administration workspace over the server's Console API.
+Arrakis Control Dashboard v2 is a Next.js 16 application (React 19, TypeScript, Tailwind CSS v4) for communities that
+run a self-hosted Dune: Awakening server. Members sign in with Discord and see their character, holdings, vehicles,
+maps, the market and guilds. Authorized administrators get a scoped administration workspace over the server's
+Console API.
 
 The dashboard is **a client of your server stack, not the stack itself**:
 
@@ -24,18 +27,23 @@ flowchart LR
 
 ## What it does
 
-* Discord sign-in and email/password sign-in linked to a Discord-verified email; roles re-verified against Discord.
-* Member pages: [portal](../../your-character-and-the-world/dashboard.md), character, holdings, storage, [vehicles](../../your-character-and-the-world/vehicles.md), [market](../../your-character-and-the-world/dashboard.md), [maps](../../your-character-and-the-world/maps.md).
-* [Guilds](../../guilds/guilds.md), [recruitment and applications](../../guilds/guild-recruitment.md), private chat.
-* The [base marketplace](../../bases/marketplace.md) (share and import blueprints with preview pictures). step-up re-authentication, confirmations and an [audit trail](../../staff-tools/audit-logs.md).
-* A read-only [bot API](../../api/api/server.md#bot-world-summary) and optional [Discord bot announcements](../integrations/webhooks.md).
+- Discord sign-in and email/password sign-in linked to a Discord-verified email; roles re-verified against Discord.
+- Member pages: [portal](../../your-character-and-the-world/dashboard.md), character, holdings, storage, [vehicles](../../your-character-and-the-world/vehicles.md),
+  [market](../../your-character-and-the-world/dashboard.md), [maps](../../your-character-and-the-world/maps.md).
+- [Guilds](../../guilds/guilds.md), [recruitment and applications](../../guilds/guild-recruitment.md), private chat.
+- The [base marketplace](../../bases/marketplace.md) (share and import blueprints with preview pictures).
+  step-up re-authentication, confirmations and an [audit trail](../../staff-tools/audit-logs.md).
+- A read-only [bot API](../../api/api/server.md#bot-world-summary) and optional [Discord bot announcements](../integrations/webhooks.md).
 
 ## What it does not do
 
-* It does not install, start, update or back up the game server, Docker, or the RedBlink Console. Those belong to RedBlink Dune Docker. See [RedBlink integration](../integrations/redblink-dune-docker.md).
-* It has no PostgreSQL or other database; there is no SQL to run. See [Redis](../configuration/redis.md).
-* It has no Docker image or Compose file. Supported deployments are Node.js directly (Linux or Windows) and the [Pterodactyl egg](../installation/pterodactyl.md).
-* It does not implement multi-factor authentication or "sign out everywhere" in the UI. See [security overview](../../running-the-dashboard/security/security-overview.md#known-limitations-and-accepted-risks).
+- It does not install, start, update or back up the game server, Docker, or the RedBlink Console. Those belong to
+  RedBlink Dune Docker. See [RedBlink integration](../integrations/redblink-dune-docker.md).
+- It has no PostgreSQL or other database; there is no SQL to run. See [Redis](../configuration/redis.md).
+- It has no Docker image or Compose file. Supported deployments are Node.js directly (Linux or Windows) and the
+  [Pterodactyl egg](../installation/pterodactyl.md).
+- It does not implement multi-factor authentication or "sign out everywhere" in the UI. See
+  [security overview](../../running-the-dashboard/security/security-overview.md#known-limitations-and-accepted-risks).
 
 ## Where to go next
 

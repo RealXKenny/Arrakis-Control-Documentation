@@ -4,10 +4,10 @@ The **Economy** page (`/admin/economy`, #148) shows administrators how much Sola
 
 ## What it shows
 
-* **In circulation (in game)**: the sum of every character's balance on the [Solaris leaderboard](../leaderboards-and-rewards/solaris-leaderboard.md) (banked Solari Credit, Solaris coins carried, and coins stored at owned bases), with the number of characters counted and when the board was read. Solari in bank vaults and casino wallets is not included; it shows up as movements below.
-* **Added**, **Removed** and **Net change** over the last 30 days.
-* **Last 30 days by kind**: how many movements and how much Solari for each kind below.
-* **Daily totals (UTC)**: one row per UTC day, newest first, with the Solari added and removed, the net change and that day's latest circulation reading.
+- **In circulation (in game)**: the sum of every character's balance on the [Solaris leaderboard](../leaderboards-and-rewards/solaris-leaderboard.md) (banked Solari Credit, Solaris coins carried, and coins stored at owned bases), with the number of characters counted and when the board was read. Solari in bank vaults and casino wallets is not included; it shows up as movements below.
+- **Added**, **Removed** and **Net change** over the last 30 days.
+- **Last 30 days by kind**: how many movements and how much Solari for each kind below.
+- **Daily totals (UTC)**: one row per UTC day, newest first, with the Solari added and removed, the net change and that day's latest circulation reading.
 
 | Group    | Kind                              | Counted when                                                                                                               |
 | -------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -31,10 +31,10 @@ Ko-fi payments are real money and never give Solari, so they are not part of the
 
 Each movement is counted where the dashboard's own record says it happened for the first time, so the figures match the bank and casino records and are never counted twice:
 
-* Bank credits carry their kind (`flow`) and are counted by the vault store only when the vault step is applied now. A step that was already applied answers `SEEN` from the vault script and is not counted again.
-* Casino movements are counted from each ledger entry the wallet script writes; a replayed operation is not counted.
-* Bank transfers and bounties are counted from the same completion events as the bot's weekly recap, which are written once, after the transfer's compare-and-set to completed.
-* Weekly prizes are counted when the prize is marked claimed, which happens once per prize.
+- Bank credits carry their kind (`flow`) and are counted by the vault store only when the vault step is applied now. A step that was already applied answers `SEEN` from the vault script and is not counted again.
+- Casino movements are counted from each ledger entry the wallet script writes; a replayed operation is not counted.
+- Bank transfers and bounties are counted from the same completion events as the bot's weekly recap, which are written once, after the transfer's compare-and-set to completed.
+- Weekly prizes are counted when the prize is marked claimed, which happens once per prize.
 
 Counts live in one Redis hash per UTC day, `arrakis:economy:v1:day:<YYYY-MM-DD>` (`<kind>:n` and `<kind>:sum` fields, plus `circulation`, `circulationPlayers` and `circulationAt`), kept 40 days. Counting never throws: if Redis cannot be written, the payment still goes through and the overview reads low for that movement. A dashboard process that stops between a payment and its count also loses that one count. The overview can therefore under-count, never over-count.
 
@@ -42,6 +42,6 @@ The leased `economy-circulation` [background worker](../development/architecture
 
 ## Limits
 
-* History starts when this release is deployed; earlier days show zeros.
-* Days are UTC days.
-* The page answers "could not be read" instead of zeros when Redis is unavailable.
+- History starts when this release is deployed; earlier days show zeros.
+- Days are UTC days.
+- The page answers "could not be read" instead of zeros when Redis is unavailable.

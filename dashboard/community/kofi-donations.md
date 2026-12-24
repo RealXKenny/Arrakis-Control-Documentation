@@ -16,11 +16,11 @@ The webhook takes 20 requests per address per minute, and an address that sends 
 
 ## What happens to a payment
 
-* Ko-fi posts the payment as a form with a `data` field. The dashboard checks `verification_token` in constant time (Ko-fi does not sign its webhooks, so this token is the only proof), then keeps the payment once per `message_id`. Ko-fi retries until it gets a 200, and a retry is answered 200 without keeping it again.
-* Tips (`Donation` or `Tip`), memberships (`Subscription`), commissions and shop orders are kept. Other types are answered 200 and ignored.
-* Kept for 400 days in Redis (`arrakis:kofi:donations`, sorted by time; `arrakis:kofi:seen:<message_id>` for 30 days): type, amount, currency, membership tier and whether it is a new membership. For a **public** payment also the supporter's name, message (one line, up to 300 characters) and Discord account when they connected Discord on Ko-fi.
-* Never kept: the supporter's email, shipping address, Ko-fi transaction id, Ko-fi URL or shop item codes. For a **private** payment (`is_public` false) the name, message and Discord account are dropped too, as Ko-fi requires; the amount still counts toward the month's totals.
-* Ko-fi's **Send test** payments are kept marked `test`, announced as a test and never counted.
+- Ko-fi posts the payment as a form with a `data` field. The dashboard checks `verification_token` in constant time (Ko-fi does not sign its webhooks, so this token is the only proof), then keeps the payment once per `message_id`. Ko-fi retries until it gets a 200, and a retry is answered 200 without keeping it again.
+- Tips (`Donation` or `Tip`), memberships (`Subscription`), commissions and shop orders are kept. Other types are answered 200 and ignored.
+- Kept for 400 days in Redis (`arrakis:kofi:donations`, sorted by time; `arrakis:kofi:seen:<message_id>` for 30 days): type, amount, currency, membership tier and whether it is a new membership. For a **public** payment also the supporter's name, message (one line, up to 300 characters) and Discord account when they connected Discord on Ko-fi.
+- Never kept: the supporter's email, shipping address, Ko-fi transaction id, Ko-fi URL or shop item codes. For a **private** payment (`is_public` false) the name, message and Discord account are dropped too, as Ko-fi requires; the amount still counts toward the month's totals.
+- Ko-fi's **Send test** payments are kept marked `test`, announced as a test and never counted.
 
 ## The bot feed
 
@@ -28,5 +28,5 @@ The webhook takes 20 requests per address per minute, and an address that sends 
 
 ## Supporter badge and role
 
-* **Player card badge** (dashboard 2.0.43): a member can tick **Ko-fi supporter badge** in their player card settings on the Privacy page. Their public card then shows a **Ko-fi supporter** badge when a real public payment in the kept 400 days named their Discord account. It is off until they tick it. The card never shows an amount, a count or a date, and private or test payments never count. The list of supporters is read at most every five minutes (`kofiSupporterIds` in `src/features/support/server/kofi-donations.ts`).
-* **Discord role** (bot 2.0.32): with the bot's `KOFI_SUPPORTER_ROLE_ID` set, the bot gives that role from the same feed and DMs the member a button to take it off for good. See the bot's guide.
+- **Player card badge** (dashboard 2.0.43): a member can tick **Ko-fi supporter badge** in their player card settings on the Privacy page. Their public card then shows a **Ko-fi supporter** badge when a real public payment in the kept 400 days named their Discord account. It is off until they tick it. The card never shows an amount, a count or a date, and private or test payments never count. The list of supporters is read at most every five minutes (`kofiSupporterIds` in `src/features/support/server/kofi-donations.ts`).
+- **Discord role** (bot 2.0.32): with the bot's `KOFI_SUPPORTER_ROLE_ID` set, the bot gives that role from the same feed and DMs the member a button to take it off for good. See the bot's guide.

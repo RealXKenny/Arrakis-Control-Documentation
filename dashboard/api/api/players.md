@@ -1,4 +1,4 @@
-# Players, portal and bases
+# API: players, portal and bases
 
 All routes need a session; the subject is always the **linked character of the signed-in member**, never a request parameter.
 
@@ -14,10 +14,12 @@ All routes need a session; the subject is always the **linked character of the s
 
 ## Behaviour and errors
 
-* `GET /api/bases/{baseId}/export`: 403 `FORBIDDEN` unless the base ID is in the linked character's own bases; 403 `PLAYER_UNAVAILABLE` if the character is not linked; 400 `INVALID_BASE_ID`.
-* `POST /api/bases/import`: JSON only (415 `UNSUPPORTED_MEDIA_TYPE` otherwise); 400 `INVALID_IMPORT` (preview first), 400 `INVALID_BLUEPRINT`, 403 `PLAYER_UNAVAILABLE`, 403 `INVALID_ORIGIN`. A repeated delivery returns the existing record (`{ ok: true, record }`) instead of importing twice.
-* `POST /api/bases/{baseId}/preview`: 400 `INVALID_PREVIEW` for a wrong-sized or invalid PNG; 503 `STORAGE_UNAVAILABLE`; responds with `{ ok, view, revision }`.
-* All: 401 `UNAUTHORIZED`, 405 `METHOD_NOT_ALLOWED`, 429 `RATE_LIMITED`, 503 `SERVER_BUSY`/`RATE_LIMIT_UNAVAILABLE`.
+- `GET /api/bases/{baseId}/export`: 403 `FORBIDDEN` unless the base ID is in the linked character's own bases; 403 `PLAYER_UNAVAILABLE`
+  if the character is not linked; 400 `INVALID_BASE_ID`.
+- `POST /api/bases/import`: JSON only (415 `UNSUPPORTED_MEDIA_TYPE` otherwise); 400 `INVALID_IMPORT` (preview first), 400 `INVALID_BLUEPRINT`,
+  403 `PLAYER_UNAVAILABLE`, 403 `INVALID_ORIGIN`. A repeated delivery returns the existing record (`{ ok: true, record }`) instead of importing twice.
+- `POST /api/bases/{baseId}/preview`: 400 `INVALID_PREVIEW` for a wrong-sized or invalid PNG; 503 `STORAGE_UNAVAILABLE`; responds with `{ ok, view, revision }`.
+- All: 401 `UNAUTHORIZED`, 405 `METHOD_NOT_ALLOWED`, 429 `RATE_LIMITED`, 503 `SERVER_BUSY`/`RATE_LIMIT_UNAVAILABLE`.
 
 Unsafe-size numbers (IDs, currency) are returned as decimal strings. Seller player IDs and Console-internal fields are removed from responses.
 
@@ -29,7 +31,8 @@ Host: dashboard.example.com
 Cookie: __Host-dashboard_session=<opaque>
 ```
 
-The success body is the blueprint document produced by the Console, normalized by the dashboard; an error body is `{ "ok": false, "error": "You do not own this base", "code": "FORBIDDEN", "requestId": "…" }`.
+The success body is the blueprint document produced by the Console, normalized by the dashboard; an error body is
+`{ "ok": false, "error": "You do not own this base", "code": "FORBIDDEN", "requestId": "…" }`.
 
 ## Related
 

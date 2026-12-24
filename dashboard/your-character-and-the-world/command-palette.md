@@ -1,5 +1,4 @@
-# Command palette
-
+# Keyboard command palette
 Signed-in members can open commands with **Ctrl+K** or **Command+K** outside editors. Desktop navigation also has an **Open command palette** button; phones and tablets have **Search navigation and assets** inside the mobile menu. Anonymous visitors have neither the trigger nor the shortcut.
 
 ## Navigation and keyboard behavior

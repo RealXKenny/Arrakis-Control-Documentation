@@ -7,7 +7,7 @@ Reference: [Redis](../../getting-started/configuration/redis.md), [Redis Cluster
 | Symptom                                                                   | Cause                                                                          | Fix                                                                      |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
 | HTTP 503 `RATE_LIMIT_UNAVAILABLE`; audit `security.control_failure`       | Redis unreachable; the limiter fails closed                                    | Restore Redis; the next request after recovery works (no restart needed) |
-| `Redis is unavailable.` / `Redis connection is closed.` in feature errors | Connection down or closed; commands fail within \~1.5 s rather than hang       | Check network, password, TLS                                             |
+| `Redis is unavailable.` / `Redis connection is closed.` in feature errors | Connection down or closed; commands fail within ~1.5 s rather than hang        | Check network, password, TLS                                             |
 | Startup 500: `REDIS_URL` invalid                                          | URL has a query/hash, bad scheme, or invalid database path                     | Use `redis://[:password@]host:port/N` or `rediss://…`                    |
 | Startup 500: plain-text and unauthenticated on a public-looking host      | Production safety check                                                        | Add a password / TLS; do not set `REDIS_ALLOW_INSECURE`                  |
 | `NOAUTH Authentication required` / `WRONGPASS`                            | Missing or wrong password in `REDIS_URL`                                       | Fix credentials (percent-encode special characters)                      |
@@ -17,6 +17,8 @@ Reference: [Redis](../../getting-started/configuration/redis.md), [Redis Cluster
 | Integration tests fail on `EVAL`                                          | Redis server older than the scripts need or scripting disabled                 | Use Redis 7.x                                                            |
 
 ## Redis Cluster
+
+<a id="redis-cluster"></a>
 
 | Symptom                                                | Cause                                                                     | Fix                                                                             |
 | ------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |

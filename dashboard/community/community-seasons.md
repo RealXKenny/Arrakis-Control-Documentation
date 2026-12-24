@@ -1,4 +1,4 @@
-# Community seasons and the season pass
+# Community seasons and the free season pass
 
 Seasons are generated, published and archived automatically; see [automatic seasons](automatic-seasons.md) for the generation engine, personal plans and the reward economy. There is no administrator interface, so there is no season builder, moderation queue, artwork upload or manual delivery queue.
 

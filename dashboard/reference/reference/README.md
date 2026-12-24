@@ -8,4 +8,4 @@
 | [Glossary](glossary.md)                             | Terms used across the documentation                   |
 | [FAQ](faq.md)                                       | Short answers with links                              |
 
-Environment variables: [environment variables](../../getting-started/configuration/environment-variables.md). API: [API reference](../../api/api/).
+Environment variables: [environment variables](../../getting-started/configuration/environment-variables.md). API: [API reference](../../api/api/README.md).

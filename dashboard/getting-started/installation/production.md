@@ -1,16 +1,19 @@
-# Production on Linux or Windows
+# Production installation (Node.js on Linux or Windows)
 
 ## Overview
 
-Run the built application with `npm start` behind an HTTPS reverse proxy, with Redis and the production variables set. For the full operational checklist see [deployment checklist](../../running-the-dashboard/deployment/deployment-checklist.md).
+Run the built application with `npm start` behind an HTTPS reverse proxy, with Redis and the production variables set.
+For the full operational checklist see [deployment checklist](../../running-the-dashboard/deployment/deployment-checklist.md).
 
 ## Requirements
 
-[Requirements](../getting-started/requirements.md), a Redis you control, a public domain with TLS, and the values listed in [environment variables](../configuration/environment-variables.md#required-in-production).
+[Requirements](../getting-started/requirements.md), a Redis you control, a public domain with TLS, and the values listed in
+[environment variables](../configuration/environment-variables.md#required-in-production).
 
 ## 1. Get a verified release
 
-Each GitHub Release publishes `arrakis-control-dashboard-<version>.tar.gz` and its `.sha256` (plus the Pterodactyl egg). Linux (bash):
+Each GitHub Release publishes `arrakis-control-dashboard-<version>.tar.gz` and its `.sha256` (plus the Pterodactyl egg).
+Linux (bash):
 
 ```bash
 VERSION=2.0.0   # the release you intend to run
@@ -35,7 +38,8 @@ New-Item -ItemType Directory dashboard | Out-Null
 tar -xzf "arrakis-control-dashboard-$v.tar.gz" --strip-components=1 -C dashboard
 ```
 
-The checksum proves the archive is the one the release published, not who published it ([release verification](../../running-the-dashboard/security/release-verification.md)). Alternatively clone the repository and check out the release tag.
+The checksum proves the archive is the one the release published, not who published it ([release verification](../../running-the-dashboard/security/release-verification.md)).
+Alternatively clone the repository and check out the release tag.
 
 ## 2. Install and build
 
@@ -45,11 +49,15 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-`--ignore-scripts` mirrors the egg installer; the build needs no dependency install scripts. Builds work without deployment secrets.
+`--ignore-scripts` mirrors the egg installer; the build needs no dependency install scripts. Builds work without deployment
+secrets.
 
 ## 3. Configure
 
-Create `.env` from `.env.example` (never commit it) or provide the variables through your service manager. You do not need to set `NODE_ENV`: `npm start` runs `next start`, which runs in production mode. Use [configuration examples](../../reference/reference/configuration-examples.md) as a base and [secrets management](../../running-the-dashboard/security/secrets-management.md) for storage.
+Create `.env` from `.env.example` (never commit it) or provide the variables through your service manager. You
+do not need to set `NODE_ENV`: `npm start` runs `next start`, which runs in production mode. Use
+[configuration examples](../../reference/reference/configuration-examples.md) as a base and
+[secrets management](../../running-the-dashboard/security/secrets-management.md) for storage.
 
 ## 4. Start
 
@@ -80,7 +88,8 @@ NoNewPrivileges=true
 WantedBy=multi-user.target
 ```
 
-Put the secrets in `/etc/arrakis/dashboard.env` owned by root with mode `0640` readable by the service group. On Windows, run `npm start` from a process supervisor of your choice; the project does not ship a Windows service wrapper.
+Put the secrets in `/etc/arrakis/dashboard.env` owned by root with mode `0640` readable by the service group. On Windows, run
+`npm start` from a process supervisor of your choice; the project does not ship a Windows service wrapper.
 
 ## Verify
 

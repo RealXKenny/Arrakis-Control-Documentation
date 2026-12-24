@@ -23,7 +23,7 @@ Install and start the game server, then create the Console API key the dashboard
 [reverse proxy](../installation/reverse-proxy.md) with HTTPS.
 
 **Check:** follow [first run](first-run.md), sign in with Discord and make yourself an
-[administrator](../../administration/administrators.md).
+[administrator](../../staff-tools/administrators.md).
 
 ## 3. Bot
 

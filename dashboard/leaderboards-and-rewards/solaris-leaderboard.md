@@ -4,9 +4,9 @@
 
 ## Wealthiest tab
 
-* **Highlights**: characters ranked, the Solaris they hold together (with the share held by the top ten), the wealthiest character and the median balance. All of it is computed in the browser from the cached board.
-* **Your standing**: the rank, total, banked and carried Solaris of the member's own linked character, also highlighted in the table, plus any weekly prize waiting to be collected.
-* **Ranking**: rank, character, bank, coins, in bases, total and share of all Solaris, 25 per page, with a name search. Equal totals share a rank (1, 2, 2, 4).
+- **Highlights**: characters ranked, the Solaris they hold together (with the share held by the top ten), the wealthiest character and the median balance. All of it is computed in the browser from the cached board.
+- **Your standing**: the rank, total, banked and carried Solaris of the member's own linked character, also highlighted in the table, plus any weekly prize waiting to be collected.
+- **Ranking**: rank, character, bank, coins, in bases, total and share of all Solaris, 25 per page, with a name search. Equal totals share a rank (1, 2, 2, 4).
 
 A character's total is its **banked Solari Credit** (what the Character page shows as "Personal reserves"), plus the **Solaris coins** it carries, plus the **Solaris coins stored at the bases it owns** (owner only, so a base shared with co-owners is never counted twice). Because stored coins count, moving coins between your pockets and your base never changes your total or your weekly gain.
 
@@ -28,10 +28,10 @@ Prizes are set with `SOLARIS_WEEKLY_PRIZES`, one whole amount per place, for exa
 
 Prizes are paid automatically, and a winner can also collect one on the page with **Collect prize**; either way a prize is open for eight weeks and paid at most once. The full prize amount is paid, never the weekly gain shown next to the winner. Payment uses the same safeguards as casino transfers:
 
-* the recipient is the character that won, fixed when the week closed (for Collect prize, also the member's own linked character, checked freshly), never a value from the request;
-* the character must be **Offline**, because the Console writes the Solaris to the database and a live session could overwrite it. Automatic payment checks `GET /api/players?status=online` first; a row without a status counts as online, and nothing is paid when the list cannot be read in full;
-* the balance is read first, a durable "sending" marker is written before the Console is called, and the payment counts only when the Console's reply confirms the exact new balance;
-* a payment the Console refused can be paid again; a payment that could not be confirmed is **never resent** and is shown as waiting for an administrator (audit events `solaris.prize_paid`, `solaris.prize_rejected` and `solaris.prize_uncertain`, with `board` set to `solaris` or `dungeons`; automatic payments are recorded with the actor `system:weekly-prizes`).
+- the recipient is the character that won, fixed when the week closed (for Collect prize, also the member's own linked character, checked freshly), never a value from the request;
+- the character must be **Offline**, because the Console writes the Solaris to the database and a live session could overwrite it. Automatic payment checks `GET /api/players?status=online` first; a row without a status counts as online, and nothing is paid when the list cannot be read in full;
+- the balance is read first, a durable "sending" marker is written before the Console is called, and the payment counts only when the Console's reply confirms the exact new balance;
+- a payment the Console refused can be paid again; a payment that could not be confirmed is **never resent** and is shown as waiting for an administrator (audit events `solaris.prize_paid`, `solaris.prize_rejected` and `solaris.prize_uncertain`, with `board` set to `solaris` or `dungeons`; automatic payments are recorded with the actor `system:weekly-prizes`).
 
 Last week's winners show whether each prize is **Paid**, **Pays when offline** (not paid yet, paid the next time the winner is logged out) or **Being checked** (an administrator must confirm it). Older weeks, up to half a year back, are on the **Past weeks** card below it (see [weekly races](weekly-races.md#past-weeks-117)).
 
@@ -65,7 +65,7 @@ If the Console is unreachable, the last good reading stays on screen with a "Cac
 
 ## Limits
 
-* `GET /api/v2/solaris?view=board|weekly` is limited to 60 requests per member per minute, `view=personal` to 10, and prize collection (`POST`) to 5.
-* Balances that cannot be read are left out and counted on the page, never shown as zero. When more than a quarter fail, the refresh is rejected and the last good board stays.
-* A player directory whose rows carry no usable character id is rejected instead of being cached as an empty board.
-* Servers with more than 2,000 characters rank the first 2,000 and say so.
+- `GET /api/v2/solaris?view=board|weekly` is limited to 60 requests per member per minute, `view=personal` to 10, and prize collection (`POST`) to 5.
+- Balances that cannot be read are left out and counted on the page, never shown as zero. When more than a quarter fail, the refresh is rejected and the last good board stays.
+- A player directory whose rows carry no usable character id is rejected instead of being cached as an empty board.
+- Servers with more than 2,000 characters rank the first 2,000 and say so.

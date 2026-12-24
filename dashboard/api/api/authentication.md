@@ -1,4 +1,4 @@
-# Authentication
+# API: authentication
 
 ## Sign-in routes
 
@@ -8,10 +8,12 @@
 | `GET /api/auth/callback/discord` | Discord's redirect URI. Signs in only when `state` matches the cookie; then 303 to `/post-login?next=`, otherwise to `/login?error=<code>`        |
 | `POST /api/auth/signout`         | Same-origin only (403 otherwise); deletes this browser's session and clears the cookie. Returns `{ "ok": true }`                                  |
 
-* The Discord callback URL is `<APP_URL>/api/auth/callback/discord` ([Discord OAuth](../../getting-started/configuration/discord-oauth.md)).
-* Error codes on `/login?error=`: `expired` (state missing, mismatched or older than 10 minutes), `cancelled`, `denied`, `role`, `guild`, `unavailable`.
-* Password sign-in is a server action on `/login` (`email`, `password`; password at most 128 characters), rate limited ([rate limits](rate-limits.md)).
-* All three routes share a per-address limit of 120 requests a minute.
+- The Discord callback URL is `<APP_URL>/api/auth/callback/discord` ([Discord OAuth](../../getting-started/configuration/discord-oauth.md)).
+- Error codes on `/login?error=`: `expired` (state missing, mismatched or older than 10 minutes), `cancelled`, `denied`,
+  `role`, `guild`, `unavailable`.
+- Password sign-in is a server action on `/login` (`email`, `password`; password at most 128 characters), rate limited
+  ([rate limits](rate-limits.md)).
+- All three routes share a per-address limit of 120 requests a minute.
 
 ## `GET /api/session`
 

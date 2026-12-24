@@ -34,8 +34,9 @@ The cookie is not being stored or sent: `__Host-` cookies need HTTPS, path `/` a
 | High Console load        | Many members are cache misses; keep Redis healthy so snapshots are shared                                                    |
 | 3D map/base preview slow | Use the 2D fallback or a GPU-capable browser                                                                                 |
 
-One Pterodactyl container cannot be assumed to serve a very large community. Provision and test replicas, Redis throughput and failover, network egress and provider quotas before a big launch (k6 script: `tests/load/dashboard.k6.js`).
+One Pterodactyl container cannot be assumed to serve a very large community. Provision and test replicas, Redis throughput and failover, network egress and
+provider quotas before a big launch (k6 script: `tests/load/dashboard.k6.js`).
 
 ## Still stuck
 
-[Troubleshooting index](./#collecting-information-for-a-report) explains what to collect. Security problems: [SECURITY.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/SECURITY.md).
+[Troubleshooting index](README.md#collecting-information-for-a-report) explains what to collect. Security problems: [SECURITY.md](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/SECURITY.md).

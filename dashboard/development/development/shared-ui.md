@@ -36,9 +36,9 @@ Import `Card` from `src/components/ui/card.tsx`. Its default element is `article
 
 Every ranked table (PvP, playtime, Solaris, holdings, guild leaderboard, guild wars, weekly races, weekly dungeon runs, login streaks and past weeks) uses `src/components/ui/leaderboard-rank.tsx` (#135) so screen readers hear rank, name and score together:
 
-* The table has a visually hidden `<caption>` and a `<th scope="col">` for every column. The Rank header carries `aria-sort="ascending"`, because rows are in rank order.
-* The name is the row header (`<th scope="row">`) and wraps its content in `RankedName`, which adds a hidden "Rank N," in the reader's language. Screen readers repeat the row header when the reader moves along a row, so the Score cell is read as "Rank 1, Crimson Skies, Score, 87". Reading the whole row says the rank twice (the visible rank cell and the hidden prefix); the visible rank column is kept as an ordinary data column.
-* `LeaderboardRank` draws the visible rank: medals for the top three, labelled "Rank N" for screen readers, or plain numbers with `medals={false}` on boards that never showed medals.
+- The table has a visually hidden `<caption>` and a `<th scope="col">` for every column. The Rank header carries `aria-sort="ascending"`, because rows are in rank order.
+- The name is the row header (`<th scope="row">`) and wraps its content in `RankedName`, which adds a hidden "Rank N," in the reader's language. Screen readers repeat the row header when the reader moves along a row, so the Score cell is read as "Rank 1, Crimson Skies, Score, 87". Reading the whole row says the rank twice (the visible rank cell and the hidden prefix); the visible rank column is kept as an ordinary data column.
+- `LeaderboardRank` draws the visible rank: medals for the top three, labelled "Rank N" for screen readers, or plain numbers with `medals={false}` on boards that never showed medals.
 
 Tables whose order the reader can change name the order in the caption, put `aria-sort` on the sorted column only, and announce the new order in a `role="status"` polite region after a change (never on load). The dungeon records table is the current example (`SORT_ORDER` in `features/dungeons/components/dungeon-leaderboard.tsx`). New ranked tables should use the same parts; `tests/unit/components/leaderboard-rank.test.ts` and the PvP and dungeon browser specs cover them.
 
@@ -48,9 +48,9 @@ Tables whose order the reader can change name the order in the caption, put `ari
 
 Focused modules in `src/lib/ui/` have no import-time DOM access or server imports:
 
-* `focus.ts`: `containTabFocus` handles visible, enabled, non-inert controls, forward/reverse wrapping, displaced focus and empty modals. Give non-native modal containers `tabIndex={-1}`. Callers own initial focus, dialog opening/closing and Escape. `restoreFocus` skips disconnected or hidden/inert openers.
-* `scroll-lock.ts`: `lockPageScroll(document.body)` returns an idempotent release. Overlapping overlays can close in either order; the final release restores the preceding inline overflow value and priority.
-* `download.ts`: `downloadBlob` attaches a temporary native anchor, removes it even if clicking fails and revokes the object URL after one second. It rejects path/control filenames and never fetches remote URLs. Features must validate and bound export data before passing a Blob.
+- `focus.ts`: `containTabFocus` handles visible, enabled, non-inert controls, forward/reverse wrapping, displaced focus and empty modals. Give non-native modal containers `tabIndex={-1}`. Callers own initial focus, dialog opening/closing and Escape. `restoreFocus` skips disconnected or hidden/inert openers.
+- `scroll-lock.ts`: `lockPageScroll(document.body)` returns an idempotent release. Overlapping overlays can close in either order; the final release restores the preceding inline overflow value and priority.
+- `download.ts`: `downloadBlob` attaches a temporary native anchor, removes it even if clicking fails and revokes the object URL after one second. It rejects path/control filenames and never fetches remote URLs. Features must validate and bound export data before passing a Blob.
 
 Appearance/command/season dialogs and the mobile drawer share focus and scroll behavior. Color/personal-data exports share cleanup. Theme derivation stays in appearance; HTTP/session/rate-limit/Redis helpers retain their existing server owners. UI helpers never perform game writes, authentication or automatic request retries.
 

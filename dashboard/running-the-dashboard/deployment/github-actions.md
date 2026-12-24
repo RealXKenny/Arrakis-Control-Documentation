@@ -1,6 +1,8 @@
 # GitHub Actions
 
-Workflows live in `.github/workflows/`. All third-party actions are pinned to full commit SHAs; the default token is `contents: read` and only the release job, the branch cleanup job and the Visual Checks publish job have `contents: write`. No workflow uses `pull_request_target` or repository secrets. Dependabot proposes weekly updates for GitHub Actions and npm (`.github/dependabot.yml`). A unit test (`tests/unit/release/workflow-security.test.ts`) guards these properties.
+Workflows live in `.github/workflows/`. All third-party actions are pinned to full commit SHAs; the default token is `contents: read`
+and only the release job, the branch cleanup job and the Visual Checks publish job have `contents: write`. No workflow uses `pull_request_target` or repository secrets. Dependabot proposes
+weekly updates for GitHub Actions and npm (`.github/dependabot.yml`). A unit test (`tests/unit/release/workflow-security.test.ts`) guards these properties.
 
 ## `ci.yml` (pull requests and pushes to `main`)
 
@@ -24,7 +26,8 @@ Screenshot comparison of the ten main pages on desktop and phone (#118), on ever
 
 ## `release.yml`
 
-Triggered by a completed `CI` run. It proceeds only if CI **succeeded**, was a **push** to **`main`** of **this repository**; it re-checks that the commit is on `main`, then:
+Triggered by a completed `CI` run. It proceeds only if CI **succeeded**, was a **push** to **`main`** of **this repository**; it re-checks that the commit
+is on `main`, then:
 
 1. Reads `package.json`'s version, skips if the tag already exists, requires a strictly greater stable SemVer than the previous tag.
 2. Extracts the `## Patch Notes vX.Y.Z` section of `CHANGELOG.md` (must exist and be non-empty).
@@ -45,7 +48,8 @@ gh run list --branch <branch>
 gh run watch
 ```
 
-Check every job, especially the two Redis jobs. If `redis cluster integration` passes, add it to `verify.needs` (and to the `CI` job result check) so it gates merges. The `redis:7.4-alpine` tag is moving; pin by digest if your policy requires, noting Dependabot will not update it inside a workflow.
+Check every job, especially the two Redis jobs. If `redis cluster integration` passes, add it to `verify.needs` (and to the `CI` job result check)
+so it gates merges. The `redis:7.4-alpine` tag is moving; pin by digest if your policy requires, noting Dependabot will not update it inside a workflow.
 
 ## Branch protection (recommended)
 

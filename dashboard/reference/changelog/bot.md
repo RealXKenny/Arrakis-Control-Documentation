@@ -2,14 +2,90 @@
 
 <!-- Generated from the bot repository CHANGELOG.md; do not edit manually. -->
 
+## [3.0.3] - 2026-12-23
+
+### Added
+
+- Announcements sent from the dashboard can carry up to 4 pictures, GIFs or videos.
+- Welcome panel: set `WELCOME_PANEL_CHANNEL_ID` and the bot keeps it up to date, with a Translate button.
+- The bot has its own set of desert emoji and uses them in its panels and buttons. It uploads any that are missing when it starts.
+- Live bounty board: set `BOUNTY_BOARD_CHANNEL_ID` for one message that lists every active bounty with its target, reward and poster. Needs dashboard 3.0.3.
+
+### Changed
+
+- Restarts no longer edit panels that already show the right information.
+- Updates now refresh the Pterodactyl egg when its description has no release number or an older one.
+- The Translate buttons use your Discord language when the bot language is set to English, instead of saying the post is already English.
+- **Before updating:** the RabbitMQ certificates no longer ship with the bot. If `RABBITMQ_CA_FILE` points into `certificates/`, upload your own copy (for example `rabbitmq-ca.pem`) and point the setting at it first.
+- Quieter console: a healthy `METRICS` line every 6 hours, single rate limits no longer warn, and repeated chat bridge and Console warnings print once.
+- Text messages from the bot, including command replies, notices and direct messages, now appear in one shared panel style.
+- Twitch live alerts are panels with a preview and a Watch button. `TWITCH_CHANNELS=all` or an empty list announces every Dune: Awakening stream; a list announces only those channels while they play it.
+- Panel artwork is redrawn as desert scenes with dunes, moons and drifting spice.
+- The FAQ's first step now points to the welcome channel.
+
+### Fixed
+
+- The "Players online" channel is no longer renamed by both the stat counters and the live player count, which made its icon flip and filled the audit log.
+- Accept and Decline on a `/duel` challenge could fail with "Unknown interaction", and other buttons could be answered twice.
+- Guild roster posts were not posted when the bot started.
+- Link reminders could not be sent.
+- A button press that Discord had already dropped was logged as an error.
+- The Discord invite link was replaced with the current one.
+- The dashboard changelog synchronization now includes the translation files, so its pull request can pass.
+
+## [3.0.2] - 2026-12-23
+
+### Changed
+
+**Link reminder** (off by default): with `LINK_REMINDER=true`, newer members who have not linked a character get one DM.
+
+- **Two-staff bans** (off by default): with `BAN_SECOND_APPROVAL=true`, `/moderation ban` waits until a second staff member approves it.
+- The chatbot knows much more about the game: the AI model now reads whole wiki articles, not only their opening lines. On a new Pterodactyl server with the AI on, the installer downloads the model during install.
+- The chatbot's `large` AI model is now Qwen 3.5 9B (was Qwen 2.5 7B). With `CHATBOT_AI_MODEL=large` it downloads once, about 5.7 GB. Newer models no longer spend the whole reply on "thinking".
+- Chatbot answer feedback: with `CHATBOT_FEEDBACK=true`, members can rate answers with 👍 or 👎 and staff see the weak ones with `/chat feedback`.
+
+### Added
+
+- `npm run i18n:coverage` reports which bot texts are missing in each language (b202).
+- Snooze one kind of DM for a week from `/notify`, and wake it early the same way (b227).
+- `/gifts`: a secret holiday gift exchange. Members join with a wishlist, staff draw the names, and each member is sent who they are giving to (b238).
+- **Jobs board**: `/job` posts and takes contracts and crafting orders, shared with the dashboard's new Jobs page.
+- **Guild roster posts**: set `GUILD_ROSTER_CHANNEL_ID` and the bot keeps each guild's member list posted there.
+- **Resource report**: set `RESOURCE_REPORT_FILE` for a 30-day record of memory, processor and disk use, to plan hosting.
+- **`/unwrapped`**: your own year in review in Discord.
+- **Faster image cards**: avatars are downloaded once and reused.
+- **Game achievements**: `/achievements` also shows your dungeon runs and specialization levels from the game.
+- **Builds, loans, tournaments and clips**: `/build`, `/loan`, `/tournament` and `/clip`, shared with the dashboard.
+- **Awards and mentors**: `/award` votes in the community awards shared with the dashboard, and `/mentor` opens a help thread and pings your mentor role (`MENTOR_ROLE_ID`).
+- **Holiday giveaway series**: `/giveaway series` schedules one giveaway a day, up to twelve.
+- **Game news**: set `GAME_NEWS_CHANNEL_ID` to get official Dune: Awakening announcements from Steam in one channel.
+- **Task reminders**: members who opt in on the dashboard get due tasks and their goal progress by DM.
+- **Anniversaries**: with `ANNIVERSARY_DATE` set, each year is celebrated in the hall of fame channel.
+- Ticket desk: staff can reply to, claim, close and reopen tickets from the dashboard (3.0.2). Set `TICKET_DESK=false` to turn it off.
+- Chatbot answers (#231) end with a link to the dashboard page that covers the question.
+- `/server queue` (#136): see players online against the server's slots before logging in.
+- Chatbot patch notes (#201): the chatbot answers questions about Funcom's recent patch notes.
+- PvP kill feed (#176): set `PVP_FEED_CHANNEL_ID` to post new PvP kills in Discord.
+- New Year countdown (#240): set `NEW_YEAR_CHANNEL_ID` for a daily post from December 26.
+- Sound presets (#216): `/music sound` offers bass boost, clear highs, nightcore, slowed and 8D.
+- Weekly AutoMod summary (#199): set `AUTOMOD_SUMMARY_CHANNEL_ID` and staff get the week's counts every Monday.
+- Role menus with requirements (#198): `/roles add` takes a `min-level`, and members below it cannot pick that role.
+- Performance alerts (#232): the server health alerts now also say when the bot itself is slow or uses too much memory (`HEALTH_ALERT_REPLY_P95_MS`, `HEALTH_ALERT_BOT_MEMORY_MB`).
+- Moderation report (#332): cases by moderator, and the last 7 or 30 days.
+- Twitch announcements (#193): post when a listed Twitch channel goes live.
+- `/leaderboard rival` (#177): compare your character with another player and see who is ahead.
+- `/leaderboard friends` (#226): a private Solari ranking of only the players you follow.
+- A staff handbook in the guides (#97).
+- Weekly guild wars report (#119): set `GUILD_WARS_REPORT_CHANNEL_ID` for a Monday post of last week's top guilds and fiercest rivalries. Needs dashboard 3.0.2.
+
 ## [3.0.1] - 2026-12-21
 
 ### Added
 
-* Staff ticket tools (#200, #230, #131): `/tickets queue`, `/tickets priority` and `/tickets similar`.
-* Cross-channel spam (#168): with `CROSS_CHANNEL_SPAM_CHANNELS` set, the same message in that many channels is removed and the sender timed out.
-* `/trivia` (#207), `/maintenance` (#197) and `/spotlight` (#192).
-* `/roadmap` now lists entries from the dashboard's roadmap file, which have no GitHub link.
+- Staff ticket tools (#200, #230, #131): `/tickets queue`, `/tickets priority` and `/tickets similar`.
+- Cross-channel spam (#168): with `CROSS_CHANNEL_SPAM_CHANNELS` set, the same message in that many channels is removed and the sender timed out.
+- `/trivia` (#207), `/maintenance` (#197) and `/spotlight` (#192).
+- `/roadmap` now lists entries from the dashboard's roadmap file, which have no GitHub link.
 - Times are now New York time (ET): reminders, game chat, charts, message log dates, the daily cleanup and command counts. Slow mode schedules, the time counter and the daily tip default to America/New_York when no zone is set.
 - Blocked words and floods stay out of game chat (#185, #218): words in `AUTOMOD_BLOCKED_WORDS` are not relayed, and one member can send five messages per ten seconds from a channel.
 - `/friends online` (#217) lists which of the players you follow are in game.

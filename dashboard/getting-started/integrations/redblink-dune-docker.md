@@ -1,6 +1,11 @@
 # RedBlink Dune Docker
 
-> **Attribution.** [dune-awakening-selfhost-docker](https://github.com/Red-Blink/dune-awakening-selfhost-docker) is an independent project by **RedBlink**, MIT licensed, Copyright (c) 2026 RedBlink. Arrakis Control Dashboard incorporates or adapts software from it (see [NOTICE](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/NOTICE.md), [LICENSE](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/LICENSE) and [third-party licenses](../../reference/legal/third_party_licenses.md)). This page is an original explanation based on RedBlink's published `docs/` folder (reviewed November 2026). The RedBlink docs and code are not Arrakis work, and where this page and the RedBlink docs disagree, **RedBlink's docs win** for RedBlink behaviour. Arrakis Control Dashboard is not affiliated with Funcom or the Dune IP owners ([trademarks](../../reference/legal/trademarks.md)).
+> **Attribution.** [dune-awakening-selfhost-docker](https://github.com/Red-Blink/dune-awakening-selfhost-docker) is an
+> independent project by **RedBlink**, MIT licensed, Copyright (c) 2026 RedBlink. Arrakis Control Dashboard incorporates or adapts
+> software from it (see [NOTICE](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/NOTICE.md), [LICENSE](https://github.com/RealXKenny/Arrakis-Control-Dashboard/blob/main/LICENSE) and [third-party licenses](../../reference/legal/third_party_licenses.md)).
+> This page is an original explanation based on RedBlink's published `docs/` folder (reviewed November 2026). The RedBlink docs
+> and code are not Arrakis work, and where this page and the RedBlink docs disagree, **RedBlink's docs win** for RedBlink behaviour.
+> Arrakis Control Dashboard is not affiliated with Funcom or the Dune IP owners ([trademarks](../../reference/legal/trademarks.md)).
 
 ## What each project is
 
@@ -10,7 +15,8 @@
 | Runs    | Docker on a Linux host (`dune` CLI, Compose files `docker-compose*.yml`, raw `docker run` for gameplay) | Node.js 22 (directly or via Pterodactyl)              |
 | Data    | Game Postgres, `runtime/secrets`, `runtime/generated`, `.env`                                           | Redis only                                            |
 
-**The dashboard does not install, update, start, stop or back up the RedBlink stack.** It only calls the Console's HTTP API and Discord adapter with the credentials you give it. Server start/stop/update through the dashboard happens only as Console
+**The dashboard does not install, update, start, stop or back up the RedBlink stack.** It only calls the Console's HTTP API
+and Discord adapter with the credentials you give it. Server start/stop/update through the dashboard happens only as Console
 
 ## How they connect
 
@@ -36,19 +42,24 @@ flowchart LR
 
 ## Install the upstream server
 
-Install and operate RedBlink Dune Docker by following **its** README (one-line installer, requirements and ports tables are there) and its [operator guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/main/docs/operator-guide.md). These are not reproduced here because the one-line installer command is not part of the documentation reviewed for this page.
+Install and operate RedBlink Dune Docker by following **its** README (one-line installer, requirements and ports tables are
+there) and its [operator guide](https://github.com/Red-Blink/dune-awakening-selfhost-docker/blob/main/docs/operator-guide.md).
+These are not reproduced here because the one-line installer command is not part of the documentation reviewed for this page.
 
 Documented upstream facts you will need:
 
-* After install, the installer prints the Web UI URL and a generated admin password; it is also persisted at
-* **Do not expose the Web UI port (`8088` by default) to untrusted users.** Forward it only to trusted administrators.
-* Persistent state: `runtime/secrets/`, `runtime/generated/`, `.env` (git-ignored).
-* The `dune` CLI (`dune status`, `ps`, `servers`, `ports`, `update`, `self-update`, `db backup-system`, …).
-* Optional **encrypted API access**: a TLS front (`dune-tls-front`, default port `8797`) serving the Console API over HTTPS with its own self-signed key that clients pin. The dashboard has no certificate-pinning option; to use it you would need your TLS stack to trust that certificate (not tested here).
+- After install, the installer prints the Web UI URL and a generated admin password; it is also persisted at
+- **Do not expose the Web UI port (`8088` by default) to untrusted users.** Forward it only to trusted administrators.
+- Persistent state: `runtime/secrets/`, `runtime/generated/`, `.env` (git-ignored).
+- The `dune` CLI (`dune status`, `ps`, `servers`, `ports`, `update`, `self-update`, `db backup-system`, …).
+- Optional **encrypted API access**: a TLS front (`dune-tls-front`, default port `8797`) serving the Console API over HTTPS with its
+  own self-signed key that clients pin. The dashboard has no certificate-pinning option; to use it you would need your TLS stack
+  to trust that certificate (not tested here).
 
 ## Create the Console API keys
 
-In the Console, **Settings → API Keys**. New keys have no access; grant per namespace. Create one key for the dashboard. Suggested scopes are in [Dune Console](../configuration/dune-console.md#suggested-key-scopes). The Console never lets an API key reach `settings`, `database`, `setup` or `community`, and write actions in `updates` and `addons` are denied.
+In the Console, **Settings → API Keys**. New keys have no access; grant per namespace. Create one key for the dashboard. Suggested scopes are in [Dune Console](../configuration/dune-console.md#suggested-key-scopes). The Console
+never lets an API key reach `settings`, `database`, `setup` or `community`, and write actions in `updates` and `addons` are denied.
 
 ## Enable the Discord adapter
 
@@ -67,11 +78,14 @@ chmod 600 runtime/secrets/bot-api-token.txt
 docker compose -f docker-compose.web.yml up -d --build redblink-dune-docker-console
 ```
 
-Then set the dashboard's `DUNE_ADAPTER_TOKEN` to the same token. The adapter is disabled by default, read-mostly, bearer-token protected and role-gated; `/broadcast` stays disabled on the stock compose file. Upstream error meanings: `404` adapter not enabled, `401` token mismatch, `503` no token/missing token file.
+Then set the dashboard's `DUNE_ADAPTER_TOKEN` to the same token. The adapter is disabled by default, read-mostly, bearer-token
+protected and role-gated; `/broadcast` stays disabled on the stock compose file. Upstream error meanings:
+`404` adapter not enabled, `401` token mismatch, `503` no token/missing token file.
 
 ## Connect the dashboard
 
-1. Set `DUNE_API_URL` (e.g. `http://127.0.0.1:8088` when on the same host, or `https://…` remotely), and `DUNE_API_KEY` (also used as the adapter token).
+1. Set `DUNE_API_URL` (e.g. `http://127.0.0.1:8088` when on the same host, or `https://…` remotely), and `DUNE_API_KEY`
+   (also used as the adapter token).
 2. If you set `ADMIN_ALLOWED_IPS` on the Console, include the dashboard host.
 3. Start the dashboard; the log should show `Dune Console connection ready`.
 
@@ -95,7 +109,8 @@ curl -sS -H "Authorization: Bearer $DUNE_API_KEY" "$DUNE_API_URL/api/integration
 | Works locally, fails from the dashboard host | `ADMIN_ALLOWED_IPS` or firewall                                       | Allow the dashboard host                                              |
 | Characters not shown                         | No Discord↔character link                                             | Link through the adapter flow (`players/link`, `players/link/verify`) |
 
-More: [Console connection](../../running-the-dashboard/troubleshooting/console-connection.md) and, for game-server problems, the upstream [troubleshooting guides](https://github.com/Red-Blink/dune-awakening-selfhost-docker/tree/main/docs/integrations/discord-integration).
+More: [Console connection](../../running-the-dashboard/troubleshooting/console-connection.md) and, for game-server problems, the upstream
+[troubleshooting guides](https://github.com/Red-Blink/dune-awakening-selfhost-docker/tree/main/docs/integrations/discord-integration).
 
 ## Updating both systems
 
@@ -110,17 +125,24 @@ After a Console update re-check key scopes, the adapter token and that the dashb
 
 ## Backups and maintenance (upstream)
 
-RedBlink documents three different "backups": database backups (Backups page), **encrypted system backups** (database plus `.env`, `runtime/generated/`, `runtime/secrets/`; one GPG AES-256 archive; unrecoverable without its passphrase) and the in-game "pick up base" mechanic. Restores to a different Battlegroup ID require choosing **Adopt Backup ID** or **Keep Current ID**. See [backups](../../running-the-dashboard/administration/backups.md) for how this fits with dashboard backups.
+RedBlink documents three different "backups": database backups (Backups page), **encrypted system backups** (database plus `.env`,
+`runtime/generated/`, `runtime/secrets/`; one GPG AES-256 archive; unrecoverable without its passphrase) and the in-game "pick up base"
+mechanic. Restores to a different Battlegroup ID require choosing **Adopt Backup ID** or **Keep Current ID**. See
+[backups](../../running-the-dashboard/administration/backups.md) for how this fits with dashboard backups.
 
 ## Security
 
-Keep the Console off the public internet; use separate, minimally scoped keys; never reuse the Console admin password, API keys and adapter token as the dashboard's other secrets; ship both projects' logs somewhere safe ([security](../../running-the-dashboard/security/)).
+Keep the Console off the public internet; use separate, minimally scoped keys; never reuse the Console admin password,
+API keys and adapter token as the dashboard's other secrets; ship both projects' logs somewhere safe ([security](../../running-the-dashboard/security/README.md)).
 
 ## Compatibility notes
 
-* Console behaviour changes with RedBlink releases and with Funcom game builds. The RedBlink docs mark game-schema topics as "Observed" for a specific build; the dashboard relies only on the HTTP routes listed in [Dune Console](../configuration/dune-console.md).
-* The exact Console version this dashboard release was developed against is not recorded in the repository. Treat a Console update as a change that needs a connectivity re-check.
-* The adapter is labelled experimental upstream (`"experimental": true` in its health response).
+- Console behaviour changes with RedBlink releases and with Funcom game builds. The RedBlink docs mark game-schema topics as
+  "Observed" for a specific build; the dashboard relies only on the HTTP routes listed in
+  [Dune Console](../configuration/dune-console.md).
+- The exact Console version this dashboard release was developed against is not recorded in the repository. Treat a Console update as a
+  change that needs a connectivity re-check.
+- The adapter is labelled experimental upstream (`"experimental": true` in its health response).
 
 ## Related
 

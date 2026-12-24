@@ -12,7 +12,9 @@ Find the symptom, then follow the guide.
 | `npm ci`, `npm run build`, type or lint errors                           | [Build errors](build-errors.md)             |
 | Slow pages, 429/503, anything else                                       | [Common issues](common-issues.md)           |
 
-Game-server problems (containers, ports, game updates) belong to RedBlink Dune Docker; use `dune status` and the upstream [troubleshooting guides](https://github.com/Red-Blink/dune-awakening-selfhost-docker), then return to [Console connection](console-connection.md) to confirm the dashboard sees the fix.
+Game-server problems (containers, ports, game updates) belong to RedBlink Dune Docker; use `dune status` and the upstream
+[troubleshooting guides](https://github.com/Red-Blink/dune-awakening-selfhost-docker), then return to
+[Console connection](console-connection.md) to confirm the dashboard sees the fix.
 
 ## Collecting information for a report
 
