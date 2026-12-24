@@ -3,6 +3,18 @@
 Highlights of the latest releases. Every change is in the full release notes:
 [dashboard](https://docs.crimson-skies.org/dashboard/changelog/dashboard) · [bot](https://docs.crimson-skies.org/dashboard/changelog/bot).
 
+## Bot and dashboard 3.0.5
+
+### For players
+
+* **Sell Processed Ice.** List it on the in-game exchange and the bot buys it for Solari, when your server has the buyback turned on.
+* **New bot artwork.** Every panel has its own picture.
+* **Christmas trees** on the dashboard are fuller and back in the bottom right corner.
+
+### For server owners
+
+* The ice buyback is off until `ICE_BUYBACK_PRICE` and `GAME_DATABASE_URL` are set.
+
 ## Bot and dashboard 3.0.2
 
 ### For players

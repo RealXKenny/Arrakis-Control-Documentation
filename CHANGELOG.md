@@ -3,6 +3,11 @@
 Each version published here becomes a GitHub release when it reaches `main`. To release, raise `VERSION` and add a
 section below with the same number.
 
+## [3.0.5]
+
+- Documented the Processed Ice buyback, with its settings and the database permissions it needs.
+- Added the bot and dashboard 3.0.5 highlights to What's new.
+
 ## [3.0.3]
 
 - Replaced the expired Discord invite with discord.gg/crimsonskies.
